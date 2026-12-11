@@ -29,3 +29,16 @@ def test_older_trims_slot_in_by_name():
 def test_new_car_url():
     assert new_car_url("Maruti Suzuki", "maruti-suzuki-swift") == "https://www.carwale.com/maruti-suzuki-cars/swift/"
     assert new_car_url("Kia", "kia-sonet") == "https://www.carwale.com/kia-cars/sonet/"
+
+
+def test_numbered_and_diesel_siblings():
+    cur = [{"name": n, "order": i, "from": None} for i, n in enumerate(["MX1", "MX2", "AX5", "AX7"])]
+    assert order_variants(["AX7", "MX3", "MX1", "AX5", "MX2"], cur)[0] == ["MX1", "MX2", "MX3", "AX5", "AX7"]
+    cur = [{"name": n, "order": i, "from": None} for i, n in enumerate(["LXi", "VXi", "ZXi", "ZXi Plus"])]
+    assert order_variants(["ZDi Plus", "LDi", "VXi", "LXi", "ZXi", "ZXi Plus", "VDi"], cur)[0] == ["LXi", "LDi", "VXi", "VDi", "ZXi", "ZXi Plus", "ZDi Plus"]
+
+
+def test_same_number_sibling_does_not_crash():
+    current = [{"name": "S1 Air", "order": 1, "from": 100}, {"name": "S1 Pro", "order": 2, "from": 200}]
+    ordered, info = order_variants(["S1 Pro", "S1 X"], current)
+    assert ordered[0] == "S1 Pro" and info["S1 X"].get("other")

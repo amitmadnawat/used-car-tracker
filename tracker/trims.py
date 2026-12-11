@@ -66,6 +66,39 @@ def _base(name: str) -> str:
     return re.sub(r"\s*\([^)]*\)", "", name).strip().lower()
 
 
+def _sibling_rank(name: str, current: list[dict]) -> float | None:
+    """
+    Two common naming patterns for trims that are no longer sold:
+    * numbered ladders: "MX3" sits between "MX2" and "MX4" (same letters);
+    * diesel twins: "VDi" / "ZDi Plus" sit just after "VXi" / "ZXi Plus"
+      (same first letter, same length, rest of the name identical).
+    """
+    words = _base(name).split()
+    if not words:
+        return None
+    m = re.fullmatch(r"([a-z]+)(\d+)", words[0])
+    if m:
+        letters, num = m.group(1), int(m.group(2))
+        same = []
+        for t in current:
+            tm = re.fullmatch(r"([a-z]+)(\d+)", (_base(t["name"]).split() or [""])[0])
+            if tm and tm.group(1) == letters:
+                same.append((int(tm.group(2)), float(t["order"])))
+        if same:
+            lower = [o for n, o in same if n < num]
+            higher = [o for n, o in same if n > num]
+            if lower:
+                return max(lower) + 0.4
+            if higher:
+                return min(higher) - 0.4
+            # same number as a current trim (e.g. "S1 Pro" vs "S1 Air"): no ladder signal
+    for t in current:
+        tw = _base(t["name"]).split()
+        if len(tw) == len(words) and tw[1:] == words[1:] and len(tw[0]) == len(words[0]) and tw[0][0] == words[0][0] and tw[0] != words[0]:
+            return float(t["order"]) + 0.2
+    return None
+
+
 def order_variants(variants: list[str], current: list[dict]) -> tuple[list[str], dict]:
     """Sort a model's variants and build per-variant info for the website."""
     rank = {t["name"].lower(): float(t["order"]) for t in current}
@@ -90,6 +123,9 @@ def order_variants(variants: list[str], current: list[dict]) -> tuple[list[str],
         elif after:
             keyed.append((0, max(after) + 0.3, v))
             info[v] = {"from": None, "current": False}
+        elif (pos := _sibling_rank(v, current)) is not None:
+            keyed.append((0, pos, v))
+            info[v] = {"from": None, "current": False}
         else:
             keyed.append((1, 0.0, v))  # unknown: older or special edition
             info[v] = {"from": None, "current": False, "other": True}
@@ -102,23 +138,32 @@ def order_variants(variants: list[str], current: list[dict]) -> tuple[list[str],
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--catalogue", type=Path, default=Path("catalogue/catalogue.json"))
+    ap.add_argument("--cache", type=Path, help="optional JSON file to reuse trims already read")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
     cat = json.loads(args.catalogue.read_text(encoding="utf-8"))
     f = Fetcher()
+    cache = json.loads(args.cache.read_text()) if args.cache and args.cache.exists() else {}
     done = failed = 0
     for brand in cat["brands"]:
         for model in brand["models"]:
             slug = model["slugs"].get("carwale")
             if not slug or len(model["variants"]) < 2:
                 continue
-            try:
-                resp = f.get(new_car_url(brand["name"], slug))
-                current = parse_trims(resp.text) if resp.status_code == 200 else []
-            except Exception as exc:  # one model failing must not stop the rest
-                log.warning("%s %s: %s", brand["name"], model["name"], exc)
-                current = []
+            url = new_car_url(brand["name"], slug)
+            if url in cache:
+                current = cache[url]
+            else:
+                try:
+                    resp = f.get(url)
+                    current = parse_trims(resp.text) if resp.status_code == 200 else []
+                except Exception as exc:  # one model failing must not stop the rest
+                    log.warning("%s %s: %s", brand["name"], model["name"], exc)
+                    current = []
+                cache[url] = current
+                if args.cache:
+                    args.cache.write_text(json.dumps(cache))
             if not current:
                 failed += 1
             model["variants"], model["variant_info"] = order_variants(model["variants"], current)
