@@ -133,7 +133,7 @@ def flag_for(w: dict, item: dict, previous_price: int | None, is_new: bool) -> F
 
 def needs_alert(flag: Flag, item: dict, last_alert_price: int | None, notified: bool) -> bool:
     """
-    Should this flag produce a WhatsApp message now?
+    Should this flag produce an alert now?
 
     Alert once when a car first qualifies, and again only if its price falls
     further. Reserved cars are not alerted (they can't be bought right now).

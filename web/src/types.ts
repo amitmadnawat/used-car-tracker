@@ -82,9 +82,11 @@ export interface Profile {
   id: string
   name: string
   email: string
-  whatsapp: string // E.164, e.g. +9198xxxxxxxx
-  whatsappConsent: boolean
-  callmebotKey: string // set after the one-time CallMeBot activation
+  alertEmail: string // where email alerts go (defaults to the sign-in email)
+  emailAlerts: boolean
+  telegramLinked: boolean // the person has started the Telegram bot
+  telegramLinkCode: string // private code in their bot link
+  telegramAlerts: boolean
 }
 
 export interface CatalogueModel {

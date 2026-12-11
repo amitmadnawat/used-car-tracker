@@ -2,6 +2,7 @@
 // built from the marketplaces' own filter menus (see tracker/catalogue_build.py).
 
 import { useMemo, useState } from 'react'
+import { IconBack } from './Icons'
 import type { Catalogue, Priority, Transmission, Watch } from '../types'
 import { BudgetSlider } from './BudgetSlider'
 import { Chips } from './Chips'
@@ -65,7 +66,15 @@ export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, on
 
   return (
     <div className="editor">
-      <h2>{initial ? 'Edit watch' : 'New watch'}</h2>
+      <div className="page-head">
+        <div>
+          <button type="button" className="back" onClick={onCancel}>
+            <IconBack width={18} height={18} /> Back
+          </button>
+          <h1>{initial ? 'Edit watch' : 'New watch'}</h1>
+          <p className="muted">Pick the car, set your price, and choose how often to check.</p>
+        </div>
+      </div>
 
       <section>
         <h3>Car</h3>
@@ -213,14 +222,14 @@ export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, on
         </label>
       </section>
 
-      <div className="actions">
+      <div className="actions sticky">
         {onDelete && (
-          <button type="button" className="danger" onClick={onDelete}>
+          <button type="button" className="ghost danger" onClick={onDelete}>
             Delete
           </button>
         )}
         <span className="spacer" />
-        <button type="button" onClick={onCancel}>
+        <button type="button" className="ghost" onClick={onCancel}>
           Cancel
         </button>
         <button type="button" className="primary" disabled={!canSave} onClick={save}>

@@ -52,3 +52,9 @@ export const PRIORITY_LABEL = {
   normal: 'Normal · twice a day',
   low: 'Low · once a day',
 } as const
+
+/** Compact lakh form for headline numbers: 1076768 -> "₹10.8L". */
+export function lakh(value: number): string {
+  if (value >= 10_000_000) return `₹${(value / 10_000_000).toFixed(2).replace(/\.?0+$/, '')}Cr`
+  return `₹${(value / 100_000).toFixed(1).replace(/\.0$/, '')}L`
+}

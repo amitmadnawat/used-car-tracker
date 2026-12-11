@@ -38,7 +38,7 @@ WATCH = {
     "last_checked_at": None,
 }
 
-PROFILE = {"id": USER, "name": "Test", "whatsapp": "+910000000000", "whatsapp_consent": True, "callmebot_key": "k"}
+PROFILE = {"id": USER, "name": "Test", "alert_email": "test@example.com", "email_alerts": True, "telegram_chat_id": "42", "telegram_alerts": True, "telegram_link_code": "abc123"}
 
 
 @pytest.fixture
@@ -48,8 +48,14 @@ def store():
 
 @pytest.fixture(autouse=True)
 def no_messages(monkeypatch):
-    sent = []
-    monkeypatch.setattr(tracker_run.notify, "send", lambda phone, key, text, dry_run=False: sent.append(text) or True)
+    """Capture alerts instead of sending them. Records one entry per email."""
+    sent, chats = [], []
+    monkeypatch.setenv("SMTP_USER", "x")
+    monkeypatch.setenv("SMTP_PASSWORD", "x")
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "x")
+    monkeypatch.setattr(tracker_run.notify, "link_telegram_chats", lambda store: 0)
+    monkeypatch.setattr(tracker_run.notify, "send_email", lambda to, subj, text, body, dry_run=False: sent.append(text) or True)
+    monkeypatch.setattr(tracker_run.notify, "send_telegram", lambda chat, text, dry_run=False: chats.append(text) or True)
     return sent
 
 
@@ -69,7 +75,7 @@ def test_first_run_saves_flags_and_alerts(store, no_messages, tmp_path):
     assert "cars24:10014478124" in flagged  # ₹9.72L diesel AT 2022: in range
     assert flagged["cars24:10014478124"]["kind"] == "in_range"
     assert "cars24:11108471164" in flagged and flagged["cars24:11108471164"]["kind"] == "close"  # ₹10.77L
-    assert len(no_messages) == 1  # one bundled WhatsApp message
+    assert len(no_messages) == 1  # one bundled email
     assert all(f["notified_at"] for f in store.t["flags"] if f["listing_id"] in flagged)
     assert store.t["watches"][0]["last_checked_at"]
 
@@ -162,3 +168,35 @@ def test_flag_rules():
     assert not needs_alert(f, item, 1050000, True)
     assert needs_alert(f, dict(item, price=1000000), 1050000, True)
     assert not needs_alert(f, dict(item, status="reserved"), None, False)
+
+
+def test_alert_channels_respect_profile_settings(store, no_messages, tmp_path, monkeypatch):
+    chats = []
+    monkeypatch.setattr(tracker_run.notify, "send_telegram", lambda chat, text, dry_run=False: chats.append((chat, text)) or True)
+    store.t["profiles"][0]["email_alerts"] = False
+    tracker_run.run(store, ["high"], fetcher=FakeFetcher(dict(SONET_ROUTES)), quarantine_dir=tmp_path)
+    assert no_messages == [], "email is off for this person"
+    assert len(chats) == 1 and chats[0][0] == "42"
+    assert "View listing" in chats[0][1]
+
+
+def test_no_channel_means_no_alert_but_flags_stay(store, no_messages, tmp_path):
+    store.t["profiles"][0].update(email_alerts=False, telegram_chat_id=None)
+    report = tracker_run.run(store, ["high"], fetcher=FakeFetcher(dict(SONET_ROUTES)), quarantine_dir=tmp_path)
+    assert report.alerts_sent == 0 and store.t["flags"]
+    assert not any(f["notified_at"] for f in store.t["flags"])
+
+
+def test_email_content():
+    from tracker import notify
+    car = {"year": 2022, "make": "Kia", "model": "Sonet", "variant": "GTX Plus 1.5 AT", "price": 972000, "km": 62363, "fuel": "Diesel", "source": "cars24", "url": "https://www.cars24.com/x/", "image_url": None}
+    item = {"listing": car, "flag": {"kind": "in_range", "reasons": ["Price dropped ₹10,000", "₹28,000 under your alert price"]}}
+    text, body = notify.compose_email("Amit", [item], "https://example.org")
+    assert "Hi Amit" in text and "₹9.72 L" in text and "https://www.cars24.com/x/" in body
+    assert notify.subject([item]) == "2022 Sonet at ₹9.72 L"
+
+
+def test_telegram_link_code(store):
+    assert store.link_telegram("abc123", "999") == "Test"
+    assert store.t["profiles"][0]["telegram_chat_id"] == "999"
+    assert store.link_telegram("wrong", "1") is None

@@ -1,6 +1,6 @@
 # Used Car Tracker
 
-A small, private web app that watches India's used car marketplaces for the cars you care about. It flags new listings and price drops at or near your target price, and sends a WhatsApp alert.
+A small, private web app that watches India's used car marketplaces for the cars you care about. It flags new listings and price drops at or near your target price, and sends an alert by email or Telegram.
 
 ---
 
@@ -12,7 +12,7 @@ A small, private web app that watches India's used car marketplaces for the cars
 - **New listings, price drops and removals.** Every listing seen is stored with its price and availability history.
 - **Priorities.** Each watch has its own check frequency: High (about every 4 hours), Normal (around 9 AM and 7 PM IST, the default) or Low (once a day).
 - **Scoring.** Filters decide which cars qualify. A score then ranks flagged cars by price against the alert price and the site's market price, kilometres for age, owners and seller, with the reasons shown on each card.
-- **WhatsApp alerts.** All of a person's alerts from one run are bundled into one message. A car alerts once when it first qualifies, and again only if its price falls further.
+- **Email and Telegram alerts.** All of a person's alerts from one run are bundled into one email and one Telegram message. A car alerts once when it first qualifies, and again only if its price falls further.
 - **Self-checking readers.** Each site's results are validated on every run. Bad data is quarantined and a repair is started automatically.
 - **A few users.** Each person signs in with their own profile, watches and alerts.
 
@@ -24,7 +24,7 @@ A small, private web app that watches India's used car marketplaces for the cars
    flagged cars                     price history, flags                 2. read each model's pages
                                                                          3. validate per site / quarantine
                                                                          4. save listings and changes
-                                                                         5. flag, score, WhatsApp alerts
+                                                                         5. flag, score, send alerts    
 ```
 
 1. **Due watches** are loaded by priority. Watches for the same model and city are grouped, so each page is read once per run however many people watch it.
@@ -59,7 +59,7 @@ A small, private web app that watches India's used car marketplaces for the cars
 | Website | TypeScript, React 19, Vite; installable to the home screen | Cloudflare Pages (free) |
 | Sign-in and database | Supabase: PostgreSQL, Auth, row level security | Supabase free plan |
 | Tracker | Python 3.12, `requests` | GitHub Actions scheduled workflows |
-| Notifications | WhatsApp via [CallMeBot](https://www.callmebot.com/blog/free-api-whatsapp-messages/) (free for personal use) | n/a |
+| Notifications | Email over SMTP (for example Gmail with an app password); Telegram Bot API | Free |
 | Repairs | Claude Code scheduled task working from GitHub issues | Anthropic cloud |
 
 Running cost is ₹0. A scheduled run takes under a minute, which keeps the tracker well inside the GitHub Actions allowance for private repositories. The regular runs also keep the Supabase project active, since free projects pause after a week without activity.
@@ -79,7 +79,7 @@ Running cost is ₹0. A scheduled run takes under a minute, which keeps the trac
 │   ├── validate.py              Per-site checks
 │   ├── flags.py                 Matching, scoring and alert rules
 │   ├── store.py                 Supabase REST access (and an in-memory store for tests)
-│   ├── notify.py                WhatsApp messages
+│   ├── notify.py                Email and Telegram alerts
 │   ├── repair.py                Quarantine of bad pages
 │   ├── run.py                   One scheduled run
 │   ├── health.py                Reader health check (weekly)
@@ -96,7 +96,7 @@ Running cost is ₹0. A scheduled run takes under a minute, which keeps the trac
 
 | Table | Purpose |
 | --- | --- |
-| `profiles` | Name, WhatsApp number, alert consent and CallMeBot key, one row per user |
+| `profiles` | Name, alert email, Telegram link and alert preferences, one row per user |
 | `watches` | Saved searches: filters, price range, alert price, close band, priority |
 | `listings` | One row per car per source, with current price, status and details |
 | `listing_prices` | Price history, marked `live` or `imported` |
@@ -150,16 +150,20 @@ python -m tracker.run --local db.json --dry-run    # a run without a database or
 | `SUPABASE_SECRET_KEY` | GitHub Actions secret | Tracker write access (the project's `sb_secret_…` key) |
 | `SUPABASE_DB_URL` | GitHub Actions secret | Database connection string for migrations |
 | `PRICE_NOTES_JSON` | GitHub Actions secret (optional) | Earlier price notes to import |
+| `SMTP_USER`, `SMTP_PASSWORD` | GitHub Actions secrets | Account that sends alert emails (Gmail address and app password) |
+| `SMTP_HOST`, `SMTP_PORT` | GitHub Actions variables (optional) | Another mail server; default `smtp.gmail.com:465` |
+| `TELEGRAM_BOT_TOKEN` | GitHub Actions secret | Telegram bot that sends alerts |
+| `VITE_TELEGRAM_BOT` | `web/.env.production` | The bot's username, for the Connect Telegram button |
 | `REPAIR_TRIGGER_URL`, `REPAIR_TRIGGER_TOKEN` | GitHub Actions secrets (optional) | Start a repair immediately |
 
-Each person's WhatsApp number and CallMeBot key are entered on the website's Profile page.
+Each person chooses their alert email and connects Telegram on the website's Profile page.
 
 ## Deployment
 
 1. **Supabase.** Create a project. Under Authentication, turn off email confirmation. Add `SUPABASE_DB_URL` as a secret and run the **Database** workflow to create the tables.
 2. **GitHub.** Add the variables and secrets above. The **Tracker** workflow then runs on its schedule. It can also be started by hand from the Actions tab.
 3. **Cloudflare Pages.** Connect the repository with build command `cd web && npm ci && npm run build`, and output directory `web/dist`. The public Supabase settings come from `web/.env.production`.
-4. **WhatsApp.** Each person activates CallMeBot once, following the steps on the Profile page.
+4. **Alerts.** Add the SMTP secrets for email. For Telegram, create a bot with @BotFather, add its token as `TELEGRAM_BOT_TOKEN` and its username as `VITE_TELEGRAM_BOT`.
 
 ## Roadmap
 
@@ -167,7 +171,7 @@ Each person's WhatsApp number and CallMeBot key are entered on the website's Pro
 - [x] Website with watches, budget slider, flagged cars, preview mode
 - [x] Cars24 and CarWale readers with validation, quarantine and tests
 - [x] Database schema with row level security
-- [x] Scheduled runs, price history, flags and WhatsApp alerts
+- [x] Scheduled runs, price history, flags, email and Telegram alerts
 - [ ] Production deployment
 - [ ] CarDekho and OLX readers with cross-site de-duplication
 - [ ] Manual entry of listings from other sources

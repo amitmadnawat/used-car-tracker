@@ -14,7 +14,7 @@ export interface DataStore {
   readonly mode: 'demo' | 'live'
   currentUser(): Promise<{ id: string; email: string } | null>
   signIn(email: string, password: string): Promise<void>
-  signUp(email: string, password: string, name: string, whatsapp: string): Promise<void>
+  signUp(email: string, password: string, name: string): Promise<void>
   signOut(): Promise<void>
   getProfile(): Promise<Profile | null>
   saveProfile(p: Profile): Promise<void>
@@ -69,14 +69,14 @@ class DemoStore implements DataStore {
 
   async signIn(email: string) {
     const s = this.load()
-    if (!s) await this.signUp(email, '', email.split('@')[0], '')
+    if (!s) await this.signUp(email, '', email.split('@')[0])
   }
 
-  async signUp(email: string, _password: string, name: string, whatsapp: string) {
+  async signUp(email: string, _password: string, name: string) {
     const res = await fetch(`${import.meta.env.BASE_URL}demo/watches.json`)
     const watches: Watch[] = res.ok ? await res.json() : []
     this.save({
-      profile: { id: newId(), name, email, whatsapp, whatsappConsent: false, callmebotKey: '' },
+      profile: { id: newId(), name, email, alertEmail: email, emailAlerts: true, telegramLinked: false, telegramLinkCode: newId().replace(/-/g, ''), telegramAlerts: true },
       watches,
     })
   }
@@ -250,8 +250,8 @@ class SupabaseStore implements DataStore {
     if (error) throw error
   }
 
-  async signUp(email: string, password: string, name: string, whatsapp: string) {
-    const { error } = await this.db.auth.signUp({ email, password, options: { data: { name, whatsapp } } })
+  async signUp(email: string, password: string, name: string) {
+    const { error } = await this.db.auth.signUp({ email, password, options: { data: { name } } })
     if (error) throw error
   }
 
@@ -268,20 +268,21 @@ class SupabaseStore implements DataStore {
       id,
       name: data.name ?? '',
       email: user.user?.email ?? '',
-      whatsapp: data.whatsapp ?? '',
-      whatsappConsent: !!data.whatsapp_consent,
-      callmebotKey: data.callmebot_key ?? '',
+      alertEmail: data.alert_email || user.user?.email || '',
+      emailAlerts: !!data.email_alerts,
+      telegramLinked: !!data.telegram_chat_id,
+      telegramLinkCode: data.telegram_link_code ?? '',
+      telegramAlerts: !!data.telegram_alerts,
     }
   }
 
   async saveProfile(p: Profile) {
-    const { error } = await this.db.from('profiles').upsert({
-      id: p.id,
-      name: p.name,
-      whatsapp: p.whatsapp,
-      whatsapp_consent: p.whatsappConsent,
-      callmebot_key: p.callmebotKey,
-    })
+    // Only these columns are editable by the person; the Telegram chat id
+    // and link code are managed by the tracker.
+    const { error } = await this.db
+      .from('profiles')
+      .update({ name: p.name, alert_email: p.alertEmail, email_alerts: p.emailAlerts, telegram_alerts: p.telegramAlerts })
+      .eq('id', p.id)
     if (error) throw error
   }
 

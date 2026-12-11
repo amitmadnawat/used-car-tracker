@@ -1,6 +1,6 @@
 """
 One tracker run: read the sites for every watch that is due, save what changed,
-flag good matches and send WhatsApp alerts.
+flag good matches and send email and Telegram alerts.
 
     python -m tracker.run                 # normal scheduled run (uses Supabase)
     python -m tracker.run --tiers high    # only High priority watches
@@ -61,7 +61,7 @@ class RunReport:
         return (
             f"{self.groups} models, {self.pages} pages read, {self.new} new cars, "
             f"{self.price_changes} price changes, {self.removed} gone, {self.flags} flagged, "
-            f"{self.alerts_sent} WhatsApp alerts sent ({self.alerts_failed} failed), "
+            f"{self.alerts_sent} people alerted ({self.alerts_failed} failed), "
             f"{len(self.problems)} problems"
         )
 
@@ -145,7 +145,7 @@ def save_source(store, res: SourceResult, existing: dict[str, dict], seen_at: st
 
 
 def update_flags(store, watches: list[dict], listings: list[dict], new_ids: set[str], report: RunReport) -> list[dict]:
-    """Recompute flags for these watches. Returns items that need a WhatsApp alert."""
+    """Recompute flags for these watches. Returns items that need an alert."""
     history = store.price_history([r["id"] for r in listings])
     existing = {(f["watch_id"], f["listing_id"]): f for f in store.flags_for([w["id"] for w in watches])}
     upserts, keep, to_alert = [], set(), []
@@ -171,6 +171,7 @@ def update_flags(store, watches: list[dict], listings: list[dict], new_ids: set[
 
 
 def send_alerts(store, to_alert: list[dict], dry_run: bool, report: RunReport) -> None:
+    """One email and/or one Telegram message per person, listing their cars."""
     by_user: dict[str, list[dict]] = {}
     for it in to_alert:
         by_user.setdefault(it["watch"]["user_id"], []).append(it)
@@ -178,24 +179,31 @@ def send_alerts(store, to_alert: list[dict], dry_run: bool, report: RunReport) -
     site = os.environ.get("SITE_URL")
     for user_id, items in by_user.items():
         p = profiles.get(user_id) or {}
-        if not (p.get("whatsapp_consent") and p.get("whatsapp") and p.get("callmebot_key")):
-            continue  # no consent or not activated yet: shown on the website only
         items.sort(key=lambda it: -it["flag"]["score"])
-        ok = notify.send(p["whatsapp"], p["callmebot_key"], notify.compose(p.get("name", ""), items, site), dry_run)
-        if ok:
+        name = (p.get("name") or "").split(" ")[0]
+        delivered = attempted = False
+        if p.get("email_alerts") and p.get("alert_email") and (notify.email_configured() or dry_run):
+            attempted = True
+            text, body = notify.compose_email(name, items, site)
+            delivered |= notify.send_email(p["alert_email"], notify.subject(items), text, body, dry_run)
+        if p.get("telegram_alerts") and p.get("telegram_chat_id") and (notify.telegram_configured() or dry_run):
+            attempted = True
+            delivered |= notify.send_telegram(p["telegram_chat_id"], notify.compose_telegram(name, items, site), dry_run)
+        if not attempted:
+            continue  # no channel set up: the cars still show on the website
+        if delivered:
             report.alerts_sent += 1
             when = now_iso()
-            store.upsert_flags([
-                {**it["flag"], "notified_at": when, "last_alert_price": it["listing"]["price"]} for it in items
-            ])
+            store.upsert_flags([{**it["flag"], "notified_at": when, "last_alert_price": it["listing"]["price"]} for it in items])
         else:
             report.alerts_failed += 1
-            report.problems.append(f"WhatsApp alert to user {user_id[:8]} failed")
+            report.problems.append(f"Alert to user {user_id[:8]} failed on every channel")
 
 
 def run(store, tiers: list[str], fetcher: Fetcher | None = None, dry_run: bool = False, quarantine_dir: Path | None = None) -> RunReport:
     report = RunReport()
     fetcher = fetcher or Fetcher()
+    notify.link_telegram_chats(store)
     catalogue = load_catalogue()
     watches = due_watches(store.active_watches(), tiers)
     log.info("Tiers %s: %d watches due", tiers, len(watches))
@@ -240,7 +248,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tiers", help="comma list of priorities to check (default: from the time of day)")
     ap.add_argument("--local", type=Path, help="use a local JSON file instead of Supabase")
-    ap.add_argument("--dry-run", action="store_true", help="log WhatsApp messages instead of sending")
+    ap.add_argument("--dry-run", action="store_true", help="log alerts instead of sending")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 

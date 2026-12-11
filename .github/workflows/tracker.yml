@@ -1,5 +1,5 @@
 # Reads the marketplaces for every watch that is due, saves changes, flags
-# matches and sends WhatsApp alerts. Which priorities each run serves is decided
+# matches and sends email and Telegram alerts. Which priorities each run serves is decided
 # by tracker/run.py from the time (see TIERS_BY_HOUR there).
 name: Tracker
 
@@ -41,6 +41,11 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SITE_URL: ${{ vars.SITE_URL }}
           PRICE_NOTES_JSON: ${{ secrets.PRICE_NOTES_JSON }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python -m tracker.run ${{ github.event.inputs.tiers && format('--tiers {0}', github.event.inputs.tiers) || '' }}
 
       # --- Self-repair: only when a page failed its checks -------------------

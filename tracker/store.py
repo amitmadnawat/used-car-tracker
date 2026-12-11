@@ -52,6 +52,14 @@ class MemoryStore:
         ids = set(user_ids)
         return {p["id"]: p for p in self.t["profiles"] if p["id"] in ids}
 
+    def link_telegram(self, code: str, chat_id: str) -> str | None:
+        """Attach a Telegram chat to the profile with this link code. Returns the name, or None."""
+        for p in self.t["profiles"]:
+            if code and p.get("telegram_link_code") == code:
+                p["telegram_chat_id"] = chat_id
+                return p.get("name", "")
+        return None
+
     def mark_checked(self, watch_ids: list[str], when: str) -> None:
         for w in self.t["watches"]:
             if w["id"] in watch_ids:
@@ -171,6 +179,20 @@ class SupabaseStore(MemoryStore):
         if not ids:
             return {}
         return {p["id"]: p for p in self._get("profiles", {"id": self._in(ids), "select": "*"})}
+
+    def link_telegram(self, code: str, chat_id: str) -> str | None:
+        if not code or not code.isalnum():
+            return None
+        r = self.s.patch(
+            f"{self.url}/profiles",
+            params={"telegram_link_code": f"eq.{code}", "select": "name"},
+            headers={"Prefer": "return=representation"},
+            data=json.dumps({"telegram_chat_id": chat_id}),
+            timeout=30,
+        )
+        r.raise_for_status()
+        rows = r.json()
+        return rows[0].get("name", "") if rows else None
 
     def mark_checked(self, watch_ids: list[str], when: str) -> None:
         if watch_ids:
