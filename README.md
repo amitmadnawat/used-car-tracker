@@ -1,5 +1,7 @@
 # Used Car Tracker
 
+**Live site:** https://used-car-tracker.pages.dev
+
 A small, private web app that watches India's used car marketplaces for the cars you care about. It flags new listings and price drops at or near your target price, and sends an alert by email or Telegram.
 
 ---
@@ -146,7 +148,7 @@ python -m tracker.run --local db.json --dry-run    # a run without a database or
 | --- | --- | --- |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | `web/.env.production` | Website connection to Supabase (project URL and publishable key; public values) |
 | `SUPABASE_URL` | GitHub Actions variable (defaults to the project URL in `tracker.yml`) | Supabase project URL |
-| `SITE_URL` | GitHub Actions variable | Website link included in alerts |
+| `SITE_URL` | GitHub Actions variable (defaults to the production site in `tracker.yml`) | Website link included in alerts |
 | `SUPABASE_SECRET_KEY` | GitHub Actions secret | Tracker write access (the project's `sb_secret_…` key) |
 | `SUPABASE_DB_URL` | GitHub Actions secret | Database connection string for migrations |
 | `PRICE_NOTES_JSON` | GitHub Actions secret (optional) | Earlier price notes to import |
@@ -172,7 +174,7 @@ Each person chooses their alert email and connects Telegram on the website's Pro
 - [x] Cars24 and CarWale readers with validation, quarantine and tests
 - [x] Database schema with row level security
 - [x] Scheduled runs, price history, flags, email and Telegram alerts
-- [ ] Production deployment
+- [x] Production deployment (Cloudflare Pages)
 - [ ] CarDekho and OLX readers with cross-site de-duplication
 - [ ] Manual entry of listings from other sources
 - [ ] More cities
