@@ -1,6 +1,6 @@
 # Used Car Tracker
 
-**Live site:** https://used-car-tracker.pages.dev
+**Live site:** https://used-car-tracker.amitmadnawat.workers.dev
 
 A small, private web app that watches India's used car marketplaces for the cars you care about. It flags new listings and price drops at or near your target price, and sends an alert by email or Telegram.
 
@@ -21,7 +21,7 @@ A small, private web app that watches India's used car marketplaces for the cars
 ## How it works
 
 ```
- Website (Cloudflare Pages)  ──►  Supabase (sign-in + database)  ◄──  Tracker (GitHub Actions, scheduled)
+ Website (Cloudflare)        ──►  Supabase (sign-in + database)  ◄──  Tracker (GitHub Actions, scheduled)
    watches, filters,                profiles, watches, listings,         1. load watches that are due
    flagged cars                     price history, flags                 2. read each model's pages
                                                                          3. validate per site / quarantine
@@ -58,7 +58,7 @@ A small, private web app that watches India's used car marketplaces for the cars
 
 | Part | Technology | Hosting |
 | --- | --- | --- |
-| Website | TypeScript, React 19, Vite; installable to the home screen | Cloudflare Pages (free) |
+| Website | TypeScript, React 19, Vite; installable to the home screen | Cloudflare Workers static assets (free) |
 | Sign-in and database | Supabase: PostgreSQL, Auth, row level security | Supabase free plan |
 | Tracker | Python 3.12, `requests` | GitHub Actions scheduled workflows |
 | Notifications | Email over SMTP (for example Gmail with an app password); Telegram Bot API | Free |
@@ -164,7 +164,7 @@ Each person chooses their alert email and connects Telegram on the website's Pro
 
 1. **Supabase.** Create a project. Under Authentication, turn off email confirmation. Add `SUPABASE_DB_URL` as a secret and run the **Database** workflow to create the tables.
 2. **GitHub.** Add the variables and secrets above. The **Tracker** workflow then runs on its schedule. It can also be started by hand from the Actions tab.
-3. **Cloudflare Pages.** Connect the repository with build command `cd web && npm ci && npm run build`, and output directory `web/dist`. The public Supabase settings come from `web/.env.production`.
+3. **Cloudflare.** Import the repository under Workers & Pages. Set the build command to `cd web && npm ci && npm run build` and keep the deploy command `npx wrangler deploy`; `wrangler.jsonc` points Cloudflare at `web/dist`. The public Supabase settings come from `web/.env.production`.
 4. **Alerts.** Add the SMTP secrets for email. For Telegram, create a bot with @BotFather, add its token as `TELEGRAM_BOT_TOKEN` and its username as `VITE_TELEGRAM_BOT`.
 
 ## Roadmap
@@ -174,7 +174,7 @@ Each person chooses their alert email and connects Telegram on the website's Pro
 - [x] Cars24 and CarWale readers with validation, quarantine and tests
 - [x] Database schema with row level security
 - [x] Scheduled runs, price history, flags, email and Telegram alerts
-- [x] Production deployment (Cloudflare Pages)
+- [x] Production deployment (Cloudflare)
 - [ ] CarDekho and OLX readers with cross-site de-duplication
 - [ ] Manual entry of listings from other sources
 - [ ] More cities

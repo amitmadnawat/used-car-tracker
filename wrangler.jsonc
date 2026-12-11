@@ -1,0 +1,12 @@
+// Cloudflare deployment settings for the website.
+// Cloudflare builds the site with: cd web && npm ci && npm run build
+// and serves the built files in web/dist as static assets.
+{
+  "name": "used-car-tracker",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web/dist",
+    // Unknown paths load the app (it has a single page).
+    "not_found_handling": "single-page-application"
+  }
+}

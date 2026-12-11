@@ -39,7 +39,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://dqngcpjdpnurlyhygvfl.supabase.co' }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://used-car-tracker.pages.dev' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://used-car-tracker.amitmadnawat.workers.dev' }}
           PRICE_NOTES_JSON: ${{ secrets.PRICE_NOTES_JSON }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
