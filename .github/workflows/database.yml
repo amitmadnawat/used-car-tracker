@@ -4,7 +4,7 @@ name: Database
 on:
   push:
     branches: [main]
-    paths: ["supabase/migrations/**"]
+    paths: ["supabase/migrations/**", ".github/workflows/database.yml"]
   workflow_dispatch:
 
 permissions:
@@ -22,4 +22,4 @@ jobs:
       - name: Apply migrations
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-        run: supabase db push --db-url "$SUPABASE_DB_URL" --include-all
+        run: supabase db push --remote="$SUPABASE_DB_URL" --include-all --yes
