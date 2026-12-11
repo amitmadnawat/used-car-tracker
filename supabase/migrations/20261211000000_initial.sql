@@ -203,11 +203,14 @@ alter table public.source_runs enable row level security;
 -- No policies: only the tracker (service role) reads or writes this table.
 
 -- ---------------------------------------------------------------------------
--- Data API access. New Supabase projects don't expose tables automatically,
--- so grant exactly what each role needs. Row level security (above) still
+-- Data API access. Whether or not the project exposes new tables
+-- automatically, start from nothing and grant exactly what each role needs. Row level security (above) still
 -- decides which rows each signed-in person can see. Visitors who are not
 -- signed in (anon) get nothing.
 -- ---------------------------------------------------------------------------
+
+revoke all on all tables in schema public from anon, authenticated;
+revoke all on all sequences in schema public from anon, authenticated;
 
 grant usage on schema public to authenticated, service_role;
 
