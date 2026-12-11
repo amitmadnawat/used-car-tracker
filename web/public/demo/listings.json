@@ -1,0 +1,1775 @@
+[
+ {
+  "id": "cars24:10281518117",
+  "source": "cars24",
+  "sourceId": "10281518117",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-10281518117/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htk Plus 1.2",
+  "year": 2022,
+  "price": 632062,
+  "originalPrice": 704562,
+  "km": 123192,
+  "fuel": "Petrol",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Hosur Road, Chikku Lakshmaiah Layout, Koramangala, Bangalore",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/44ab8f44-b027-4f7f-b3b0-a7861ca5e209/fa55f53a-9277-40f1-ade8-b50fa6690312/2669c1b3-9a34-408d-9bb3-6b364a37fd80/slot/1.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "ORIGINAL_PAINT"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 632062,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10295718115",
+  "source": "cars24",
+  "sourceId": "10295718115",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2020-cars-bangalore-10295718115/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htk Plus 1.2",
+  "year": 2020,
+  "price": 673000,
+  "originalPrice": 653000,
+  "km": 72405,
+  "fuel": "Petrol",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Devarachikkana Halli Bengaluru Karnataka",
+  "sellerType": "individual",
+  "sellerName": "Verified Direct Seller",
+  "status": "available",
+  "imageUrl": "https://marketplace-cdn.cars24.com/visio/prod/10295718115/mainimage/FrontRightSide-Transparent/shadowBackground/1795693646080OZIXAR.png",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 673000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10292410159",
+  "source": "cars24",
+  "sourceId": "10292410159",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2020-cars-bangalore-10292410159/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htx 1.0 Imt",
+  "year": 2020,
+  "price": 677000,
+  "originalPrice": 670000,
+  "km": 53518,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 3,
+  "area": "Telecom Layout Near park Bengaluru",
+  "sellerType": "individual",
+  "sellerName": "Verified Direct Seller",
+  "status": "available",
+  "imageUrl": "https://marketplace-cdn.cars24.com/visio/prod/10292410159/mainimage/FrontRightSide-Transparent/shadowBackground/1795537111632XFFR60.png",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "LOW_RUNNING_COST"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 677000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10259573150",
+  "source": "cars24",
+  "sourceId": "10259573150",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2021-cars-bangalore-10259573150/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htx 1.0 Imt",
+  "year": 2021,
+  "price": 692063,
+  "originalPrice": 718221,
+  "km": 56945,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 1,
+  "area": "Bellahalli, Bengaluru",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/3c9166b7-4052-4f3a-8d63-e5e4078bb1d1/23a0c155-9c2a-43be-abf4-5da9d069db74/682a4b9c-1146-4670-bf56-9408dbd43d30/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "ORIGINAL_PAINT"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 692063,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:26550974115",
+  "source": "cars24",
+  "sourceId": "26550974115",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-26550974115/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Gtx Plus 1.0 Dct",
+  "year": 2022,
+  "price": 716043,
+  "originalPrice": 769231,
+  "km": 102253,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 3,
+  "area": "Nexus Whitefield",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/76f03afd-5f3f-4388-8e3b-26b7981c9d79/667f32e9-d6f9-4d94-b920-98216ecfc65f/5515c898-5ecb-4166-8030-a31a743135c8/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "LOW_RUNNING_COST"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 716043,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:fhzbru9p",
+  "source": "carwale",
+  "sourceId": "fhzbru9p",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/fhzbru9p/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTX 1.0 iMT [2020-2021]",
+  "year": 2020,
+  "price": 745000,
+  "originalPrice": null,
+  "km": 29400,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 1,
+  "area": "Mysore Road",
+  "sellerType": "dealer",
+  "sellerName": "BMW Deutsche motoren",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202611/4951922_146184_1795599028573.jpeg?qp=80",
+  "marketPrice": 750452,
+  "newPrice": 1190937,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 745000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10200115189",
+  "source": "cars24",
+  "sourceId": "10200115189",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-10200115189/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htk 1.2",
+  "year": 2022,
+  "price": 748000,
+  "originalPrice": 748000,
+  "km": 24102,
+  "fuel": "Petrol",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Banaswadi Bengaluru Karnataka",
+  "sellerType": "individual",
+  "sellerName": "Verified Direct Seller",
+  "status": "available",
+  "imageUrl": "https://marketplace-cdn.cars24.com/visio/prod/10200115189/mainimage/FrontRightSide-Transparent/shadowBackground/1795851267580J5YUX6.png",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "LEATHER_SEATS"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 748000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:8908ie4k",
+  "source": "carwale",
+  "sourceId": "8908ie4k",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/8908ie4k/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTK Plus 1.2",
+  "year": 2022,
+  "price": 795000,
+  "originalPrice": null,
+  "km": 9100,
+  "fuel": "Petrol",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "",
+  "sellerType": "individual",
+  "sellerName": "Subramanyan Sivakumar",
+  "status": "available",
+  "imageUrl": null,
+  "marketPrice": 848675,
+  "newPrice": 1129505,
+  "features": [
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting",
+   "Body Coloured Door Handles"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 795000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:4e4wxfye",
+  "source": "carwale",
+  "sourceId": "4e4wxfye",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/4e4wxfye/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTX 1.0 DCT",
+  "year": 2021,
+  "price": 820000,
+  "originalPrice": null,
+  "km": 21228,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "Arekere",
+  "sellerType": "dealer",
+  "sellerName": "Truwo",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202612/4978427_184981_1796744742330.jpg?qp=80",
+  "marketPrice": 942702,
+  "newPrice": 1423756,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Chrome Finish on Exterior Door Handles"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 820000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10298513180",
+  "source": "cars24",
+  "sourceId": "10298513180",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2021-cars-bangalore-10298513180/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htx 1.5",
+  "year": 2021,
+  "price": 831750,
+  "originalPrice": 59447,
+  "km": 89975,
+  "fuel": "Diesel",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Bellahalli, Bengaluru",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/m/f0f6e94c-57f4-4d17-9071-f5dbcb7709b5/9d49c918-e89f-4916-859f-5fba97190583/708269a2-0002-4359-ba13-5d10054ed64c/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "SUNROOF"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 831750,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10234716112",
+  "source": "cars24",
+  "sourceId": "10234716112",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2024-cars-bangalore-10234716112/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htk (O) 1.2 Petrol Mt",
+  "year": 2024,
+  "price": 848012,
+  "originalPrice": 59402,
+  "km": 27849,
+  "fuel": "Petrol",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Bellahalli, Bengaluru",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/9c7404c4-c36c-449d-8b92-12285aee78f2/7291d7ef-17f5-4231-91ec-8a96ede0cfe5/58a09a8f-5d08-4e04-b7fe-88f822736340/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "AS_GOOD_AS_NEW"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 848012,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:jf1rhcit",
+  "source": "carwale",
+  "sourceId": "jf1rhcit",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/jf1rhcit/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTK Plus 1.2",
+  "year": 2022,
+  "price": 850000,
+  "originalPrice": null,
+  "km": 20855,
+  "fuel": "Petrol",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "BTM Layout",
+  "sellerType": "dealer",
+  "sellerName": "AUTOBAHN CARS AND WHEELS",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202612/4970512_62319_1_1796368429463.jpg?qp=80",
+  "marketPrice": 830486,
+  "newPrice": 1129505,
+  "features": [
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 850000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:w9do3sbi",
+  "source": "carwale",
+  "sourceId": "w9do3sbi",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/w9do3sbi/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.0 iMT Dual Tone",
+  "year": 2022,
+  "price": 859000,
+  "originalPrice": null,
+  "km": 39562,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 2,
+  "area": "Kadugodi",
+  "sellerType": "dealer",
+  "sellerName": "Spinny Car Hub Whitefield Rd",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202611/4959184_140756_1_1796032694664.jpg?qp=80",
+  "marketPrice": 899362,
+  "newPrice": 1599160,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 859000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10236114158",
+  "source": "cars24",
+  "sourceId": "10236114158",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2023-cars-bangalore-10236114158/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htx 1.0 Dct",
+  "year": 2023,
+  "price": 865942,
+  "originalPrice": 965942,
+  "km": 82622,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "Whitefield Main Road, Bhoruka Tech Park, Bengaluru",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/m/3a2a842b-eb45-4752-b803-935524d1a084/3d47293d-c14d-4679-9250-6317e52f540f/a281def7-c554-4de7-bac8-dee73f260f2f/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "AS_GOOD_AS_NEW"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 865942,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10224510189",
+  "source": "cars24",
+  "sourceId": "10224510189",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-10224510189/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htx 1.5",
+  "year": 2022,
+  "price": 870945,
+  "originalPrice": 872687,
+  "km": 86196,
+  "fuel": "Diesel",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Bellahalli, Bengaluru",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/6b6a5280-2968-4264-97c3-ad710feacbbd/f6b5ecd1-233a-4b3a-ab87-71b794aaf032/adcb3fce-4745-4cba-8e06-40cfd94ba298/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "NEW_TYRES"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 870945,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:pi2exu3m",
+  "source": "carwale",
+  "sourceId": "pi2exu3m",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/pi2exu3m/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTX 1.5 AT",
+  "year": 2021,
+  "price": 900000,
+  "originalPrice": null,
+  "km": 62361,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "Arekere",
+  "sellerType": "dealer",
+  "sellerName": "Truwo",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202609/4817563_184981_1789684090573.jpg?qp=80",
+  "marketPrice": 986512,
+  "newPrice": 1504890,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 900000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10235216187",
+  "source": "cars24",
+  "sourceId": "10235216187",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2021-cars-bangalore-10235216187/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Gtx Plus 1.0 Dct",
+  "year": 2021,
+  "price": 902385,
+  "originalPrice": 950285,
+  "km": 55925,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "GT World Mall, Bengaluru",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/d5307625-96c6-4228-8006-67a55165a974/d3ef1508-5803-4478-86df-1f601d6d8f5c/6888ccd1-2781-485e-b05c-670d6224fc96/slot/1.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "ORIGINAL_PAINT"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 902385,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:59ifinlj",
+  "source": "carwale",
+  "sourceId": "59ifinlj",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/59ifinlj/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.0 DCT Dual Tone",
+  "year": 2020,
+  "price": 908000,
+  "originalPrice": null,
+  "km": 20582,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "Singasandra",
+  "sellerType": "dealer",
+  "sellerName": "PreCarMart",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202611/4946366_71832_1795158951839.jpeg?qp=80",
+  "marketPrice": 923135,
+  "newPrice": 1645831,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 908000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:aw58mvu1",
+  "source": "carwale",
+  "sourceId": "aw58mvu1",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/aw58mvu1/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.5 AT [2020-2021]",
+  "year": 2020,
+  "price": 910000,
+  "originalPrice": null,
+  "km": 73000,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "Arekere",
+  "sellerType": "dealer",
+  "sellerName": "Truwo",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202612/4974637_184981_1796620657994.jpg?qp=80",
+  "marketPrice": 932271,
+  "newPrice": 1620670,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 910000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:xhi3jajr",
+  "source": "carwale",
+  "sourceId": "xhi3jajr",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/xhi3jajr/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.5 AT [2020-2021]",
+  "year": 2020,
+  "price": 912000,
+  "originalPrice": null,
+  "km": 48000,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "Adugodi",
+  "sellerType": "dealer",
+  "sellerName": "Standard Auto Since 1949",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202609/4825627_10546_1_1789995649612.jpg?qp=80",
+  "marketPrice": 950271,
+  "newPrice": 1620670,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 912000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:9n87la7b",
+  "source": "carwale",
+  "sourceId": "9n87la7b",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/9n87la7b/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTK (O) Petrol 1.2L 5 Speed Manual",
+  "year": 2024,
+  "price": 925000,
+  "originalPrice": null,
+  "km": 25218,
+  "fuel": "Petrol",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Banashankari List",
+  "sellerType": "dealer",
+  "sellerName": "Premier Cars",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202610/4921273_6370_1_1793112510802.jpg?qp=80",
+  "marketPrice": 841662,
+  "newPrice": 1069583,
+  "features": [
+   "Rear Middle Three Point Seatbelt",
+   "Boot Open Warning",
+   "Reflectors with Rear Bumper",
+   "Front & Rear Skid Plate"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 925000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:uz48v5p4",
+  "source": "carwale",
+  "sourceId": "uz48v5p4",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/uz48v5p4/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.0 iMT",
+  "year": 2021,
+  "price": 929000,
+  "originalPrice": null,
+  "km": 28733,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 1,
+  "area": "Bannerghatta Road",
+  "sellerType": "dealer",
+  "sellerName": "Spinny Car Hub Vega Mall",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202612/4977535_140759_1_1796722974417.jpg?qp=80",
+  "marketPrice": 968538,
+  "newPrice": 1554534,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 929000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10290812181",
+  "source": "cars24",
+  "sourceId": "10290812181",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-10290812181/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htx 1.5",
+  "year": 2022,
+  "price": 930021,
+  "originalPrice": 930021,
+  "km": 60634,
+  "fuel": "Diesel",
+  "transmission": "MT",
+  "owners": 2,
+  "area": "Bengaluru Karnataka India",
+  "sellerType": "individual",
+  "sellerName": "Verified Direct Seller",
+  "status": "available",
+  "imageUrl": "https://marketplace-cdn.cars24.com/visio/prod/10290812181/mainimage/FrontRightSide-Transparent/shadowBackground/1795599953878G5NBJX.png",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "SUNROOF"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 930021,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10297292132",
+  "source": "cars24",
+  "sourceId": "10297292132",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2023-cars-bangalore-10297292132/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Gtx Plus 1.0 Imt",
+  "year": 2023,
+  "price": 950000,
+  "originalPrice": 980000,
+  "km": 31816,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 1,
+  "area": "Sy 65/5 11 sai sree layout parappana Agrahara Landmark: near Royal bakery Bangalore",
+  "sellerType": "individual",
+  "sellerName": "Verified Direct Seller",
+  "status": "available",
+  "imageUrl": "https://marketplace-cdn.cars24.com/visio/prod/10297292132/mainimage/FrontRightSide-Transparent/shadowBackground/1795329398558KTMYIX.png",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "AS_GOOD_AS_NEW"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 950000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:x964xbbl",
+  "source": "carwale",
+  "sourceId": "x964xbbl",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/x964xbbl/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTK Plus 1.2",
+  "year": 2022,
+  "price": 950000,
+  "originalPrice": null,
+  "km": 26000,
+  "fuel": "Petrol",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Banaswadi",
+  "sellerType": "dealer",
+  "sellerName": "Road Pulse Empreo",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202610/4900208_153328_1_1792113128938.jpg?qp=80",
+  "marketPrice": 819991,
+  "newPrice": 1129505,
+  "features": [
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting",
+   "Body Coloured Door Handles"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 950000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:z8aitjtc",
+  "source": "carwale",
+  "sourceId": "z8aitjtc",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/z8aitjtc/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.0 iMT",
+  "year": 2021,
+  "price": 956000,
+  "originalPrice": null,
+  "km": 12331,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 1,
+  "area": "Kadugodi",
+  "sellerType": "dealer",
+  "sellerName": "Spinny Car Hub Whitefield Rd",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202612/4977201_140756_1_1796717791499.jpg?qp=80",
+  "marketPrice": 987529,
+  "newPrice": 1554534,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 956000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:lemoithu",
+  "source": "carwale",
+  "sourceId": "lemoithu",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/lemoithu/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTK Plus 1.2 Petrol MT",
+  "year": 2023,
+  "price": 960000,
+  "originalPrice": null,
+  "km": 22720,
+  "fuel": "Petrol",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Devanahalli Road",
+  "sellerType": "dealer",
+  "sellerName": "Viva Magna Wheelers Pvt Ltd",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202611/4935592_18481_1_1794279619445.jpg?qp=80",
+  "marketPrice": 878207,
+  "newPrice": 1160163,
+  "features": [
+   "Rear Middle Three Point Seatbelt",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Body Coloured Door Handles"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 960000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10218572163",
+  "source": "cars24",
+  "sourceId": "10218572163",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-10218572163/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htx 1.0 Imt",
+  "year": 2022,
+  "price": 963000,
+  "originalPrice": 963000,
+  "km": 28807,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 1,
+  "area": "null Bangalore Karnataka",
+  "sellerType": "individual",
+  "sellerName": "Verified Direct Seller",
+  "status": "available",
+  "imageUrl": "https://marketplace-cdn.cars24.com/visio/prod/10218572163/mainimage/FrontRightSide-Transparent/shadowBackground/1791784450207I4XWQD.png",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "LOW_RUNNING_COST"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 963000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10014478124",
+  "source": "cars24",
+  "sourceId": "10014478124",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-10014478124/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Gtx Plus 1.5 At",
+  "year": 2022,
+  "price": 972278,
+  "originalPrice": 1029639,
+  "km": 62363,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "Bellandur, Bangalore",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/m/06f64cb5-edc9-4d95-8b6d-84d69cf27699/f1695518-774e-43d3-b4a8-ef607650ddda/6ecbc9e4-1feb-4540-9c15-0a6b35b890d8/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "SUNROOF"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 972278,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:6l66w2h8",
+  "source": "carwale",
+  "sourceId": "6l66w2h8",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/6l66w2h8/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.0 iMT",
+  "year": 2023,
+  "price": 975000,
+  "originalPrice": null,
+  "km": 35000,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 1,
+  "area": "Arekere",
+  "sellerType": "dealer",
+  "sellerName": "Truwo",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202612/4974658_184981_1796577551956.jpg?qp=80",
+  "marketPrice": 1043356,
+  "newPrice": 1586903,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 975000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10206318137",
+  "source": "cars24",
+  "sourceId": "10206318137",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-10206318137/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Htx 1.5",
+  "year": 2022,
+  "price": 980000,
+  "originalPrice": 980000,
+  "km": 52022,
+  "fuel": "Diesel",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "India Thanisandra Bengaluru",
+  "sellerType": "individual",
+  "sellerName": "Verified Direct Seller",
+  "status": "available",
+  "imageUrl": "https://marketplace-cdn.cars24.com/visio/prod/10206318137/mainimage/FrontRightSide-Transparent/shadowBackground/1796970014691DM81NT.png",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "SUNROOF"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 980000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:b716j8qb",
+  "source": "carwale",
+  "sourceId": "b716j8qb",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/b716j8qb/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTX 1.0 DCT",
+  "year": 2022,
+  "price": 995000,
+  "originalPrice": null,
+  "km": 32500,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "Basapura",
+  "sellerType": "dealer",
+  "sellerName": "Top Gear Cars",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202610/4922970_121648_1_1793257004772.jpg?qp=80",
+  "marketPrice": 1002402,
+  "newPrice": 1459431,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Chrome Finish on Exterior Door Handles"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 995000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10221375125",
+  "source": "cars24",
+  "sourceId": "10221375125",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2023-cars-bangalore-10221375125/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Gtx Plus 1.5 At",
+  "year": 2023,
+  "price": 1034131,
+  "originalPrice": 1053707,
+  "km": 117816,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "Bellandur, Bangalore",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/m/52734a12-6559-45ee-8e84-2e1c3491d6ee/63a17321-6222-4093-bb4f-6eac48a89cf5/3d2beae6-ca25-4277-bad2-91dd44675f39/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "AS_GOOD_AS_NEW"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1034131,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:k327cvjk",
+  "source": "carwale",
+  "sourceId": "k327cvjk",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/k327cvjk/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTX 1.0 Turbo Petrol DCT [2024-2025]",
+  "year": 2024,
+  "price": 1050000,
+  "originalPrice": null,
+  "km": 28000,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "",
+  "sellerType": "individual",
+  "sellerName": "Subodh ",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/image/used/6wm3nfefmhll.jpeg?qp=80",
+  "marketPrice": 1183669,
+  "newPrice": 1553002,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Rear Middle Three Point Seatbelt",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear) & Reading Lamp"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1050000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10293214136",
+  "source": "cars24",
+  "sourceId": "10293214136",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-10293214136/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Gtx Plus 1.5 At",
+  "year": 2022,
+  "price": 1050864,
+  "originalPrice": 66482,
+  "km": 55926,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "Bellandur, Bangalore",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/87fa085f-8461-464b-80cd-909537a80a16/8a3d94bb-4de3-433a-913b-ea59f70e5fb1/d62e9512-1cfe-4ce0-ae6d-8d656a9e0e57/slot/1.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "ORIGINAL_PAINT"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1050864,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:uh7lvvvx",
+  "source": "carwale",
+  "sourceId": "uh7lvvvx",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/uh7lvvvx/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTX 1.0 Turbo Petrol DCT [2024-2025]",
+  "year": 2024,
+  "price": 1060000,
+  "originalPrice": null,
+  "km": 39600,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "Begur",
+  "sellerType": "dealer",
+  "sellerName": "Sireesh Auto Pvt Ltd",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202611/4929564_34515_1_1793863317190.jpg?qp=80",
+  "marketPrice": 1156433,
+  "newPrice": 1553002,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Rear Middle Three Point Seatbelt",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1060000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:11108471164",
+  "source": "cars24",
+  "sourceId": "11108471164",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-11108471164/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Gtx Plus 1.5 At",
+  "year": 2022,
+  "price": 1076768,
+  "originalPrice": 1131807,
+  "km": 37532,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "Vaishnavi Sapphire Centre, Yeswanthpur",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/9cf511f9-d4b0-4fb5-9a78-397c53a7921e/18f0d82e-5b92-4980-b40c-bc36defb4091/98ea8640-cb79-4d99-8450-48c4de57a801/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "SUNROOF"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1076768,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:ks0616tl",
+  "source": "carwale",
+  "sourceId": "ks0616tl",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/ks0616tl/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.0 iMT",
+  "year": 2023,
+  "price": 1078589,
+  "originalPrice": null,
+  "km": 32693,
+  "fuel": "Petrol",
+  "transmission": "IMT",
+  "owners": 1,
+  "area": "Bettahalsoor",
+  "sellerType": "dealer",
+  "sellerName": "Spinny Park Yelahanka",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202611/4959233_140753_1_1796033181685.jpg?qp=80",
+  "marketPrice": 1043356,
+  "newPrice": 1586903,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1078589,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:gmkix029",
+  "source": "carwale",
+  "sourceId": "gmkix029",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/gmkix029/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.5 AT",
+  "year": 2021,
+  "price": 1095000,
+  "originalPrice": null,
+  "km": 27451,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "Banashankari List",
+  "sellerType": "dealer",
+  "sellerName": "Premier Cars",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202608/4771380_6370_1_1788008257203.jpg?qp=80",
+  "marketPrice": 1148356,
+  "newPrice": 1714926,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1095000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10084392165",
+  "source": "cars24",
+  "sourceId": "10084392165",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2023-cars-bangalore-10084392165/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Gtx Plus 1.0 Dct",
+  "year": 2023,
+  "price": 1101910,
+  "originalPrice": 66340,
+  "km": 27498,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "Nexus Whitefield",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/da644d86-a978-425c-b390-3513658d1af6/ab1b6af4-4785-482b-a44e-518f4b3f8f0b/1639209f-e607-4114-b058-2b674282004d/slot/1.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "AS_GOOD_AS_NEW"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1101910,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:4t59eow2",
+  "source": "carwale",
+  "sourceId": "4t59eow2",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/4t59eow2/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTX 1.0 Turbo Petrol DCT [2024-2025]",
+  "year": 2024,
+  "price": 1112000,
+  "originalPrice": null,
+  "km": 8896,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "Singasandra",
+  "sellerType": "dealer",
+  "sellerName": "PreCarMart",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202612/4968525_71832_1796636879135.jpeg?qp=80",
+  "marketPrice": 1226466,
+  "newPrice": 1553002,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Rear Middle Three Point Seatbelt",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear) & Reading Lamp"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1112000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10233712136",
+  "source": "cars24",
+  "sourceId": "10233712136",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2022-cars-bangalore-10233712136/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "X Line 1.5 At",
+  "year": 2022,
+  "price": 1138090,
+  "originalPrice": 1173240,
+  "km": 44274,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 2,
+  "area": "Gandhi Nagar",
+  "sellerType": "platform",
+  "sellerName": "Cars24 Owned Stock",
+  "status": "available",
+  "imageUrl": "https://media.cars24.com/hello-ar/dev/transformed/uploads/c8a8e4a8-ad63-4fb9-bd02-a12b643d5463/ab01631a-d32c-4726-893f-d91b79810355/34bd8b68-0503-431b-9db3-1227d46281ae/slot/2.jpg",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "TOP_MODEL"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1138090,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10281418130",
+  "source": "cars24",
+  "sourceId": "10281418130",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2023-cars-bangalore-10281418130/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "Gtx Plus 1.0 Dct",
+  "year": 2023,
+  "price": 1150000,
+  "originalPrice": 1130000,
+  "km": 29413,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "Banaswadi Bengaluru Karnataka",
+  "sellerType": "individual",
+  "sellerName": "Verified Direct Seller",
+  "status": "available",
+  "imageUrl": "https://marketplace-cdn.cars24.com/visio/prod/10281418130/mainimage/FrontRightSide-Transparent/shadowBackground/1796187890646N1MWLP.png",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "AS_GOOD_AS_NEW"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1150000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:eknt1yif",
+  "source": "carwale",
+  "sourceId": "eknt1yif",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/eknt1yif/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.5",
+  "year": 2022,
+  "price": 1195000,
+  "originalPrice": null,
+  "km": 34414,
+  "fuel": "Diesel",
+  "transmission": "MT",
+  "owners": 1,
+  "area": "Banaswadi",
+  "sellerType": "dealer",
+  "sellerName": "Road Pulse Empreo",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202611/4926642_153328_1_1793475517882.jpg?qp=80",
+  "marketPrice": 1147779,
+  "newPrice": 1660979,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet",
+   "Cabin Lamp (Front and Rear)",
+   "Ambient Interior Lighting"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1195000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "cars24:10288718126",
+  "source": "cars24",
+  "sourceId": "10288718126",
+  "url": "https://www.cars24.com/buy-used-kia-sonet-2024-cars-bangalore-10288718126/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "\t Htx 1.0 Turbo Dct",
+  "year": 2024,
+  "price": 1200000,
+  "originalPrice": 1200000,
+  "km": 27504,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 2,
+  "area": "Wilson Garden Bengaluru Karnataka",
+  "sellerType": "individual",
+  "sellerName": "Verified Direct Seller",
+  "status": "available",
+  "imageUrl": "https://marketplace-cdn.cars24.com/visio/prod/10288718126/mainimage/FrontRightSide-Transparent/shadowBackground/1796801647399HRP66J.png",
+  "marketPrice": null,
+  "newPrice": null,
+  "features": [
+   "AS_GOOD_AS_NEW"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1200000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:o0cm1qbe",
+  "source": "carwale",
+  "sourceId": "o0cm1qbe",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/o0cm1qbe/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.0 Turbo Petrol DCT [2024-2025]",
+  "year": 2024,
+  "price": 1315000,
+  "originalPrice": null,
+  "km": 22949,
+  "fuel": "Petrol",
+  "transmission": "DCT",
+  "owners": 1,
+  "area": "Anand Nagar",
+  "sellerType": "dealer",
+  "sellerName": "TKS Mobility Private Limited",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202611/4950632_174432_1795506238333.jpeg?qp=80",
+  "marketPrice": 1310781,
+  "newPrice": 1810593,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Lane Departure Prevention with Warning",
+   "Rear Middle Three Point Seatbelt",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1315000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:qt4p1wrq",
+  "source": "carwale",
+  "sourceId": "qt4p1wrq",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/qt4p1wrq/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "HTX Diesel 1.5L Turbo Automatic (TC)",
+  "year": 2025,
+  "price": 1340000,
+  "originalPrice": null,
+  "km": 17000,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "HAL",
+  "sellerType": "individual",
+  "sellerName": "chethan",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/image/used/atfvsu66hx1z.jpeg?qp=80",
+  "marketPrice": 1202438,
+  "newPrice": 1530765,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Rear Middle Three Point Seatbelt",
+   "Boot Open Warning",
+   "Reflectors with Rear Bumper",
+   "Front & Rear Skid Plate"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1340000,
+    "origin": "live"
+   }
+  ]
+ },
+ {
+  "id": "carwale:3vasy91r",
+  "source": "carwale",
+  "sourceId": "3vasy91r",
+  "url": "https://www.carwale.com/used/bangalore/kia-sonet/3vasy91r/",
+  "make": "Kia",
+  "model": "Sonet",
+  "variant": "GTX Plus 1.5 Diesel AT",
+  "year": 2023,
+  "price": 1345000,
+  "originalPrice": null,
+  "km": 18549,
+  "fuel": "Diesel",
+  "transmission": "TC_AT",
+  "owners": 1,
+  "area": "Banashankari List",
+  "sellerType": "dealer",
+  "sellerName": "Premier Cars",
+  "status": "available",
+  "imageUrl": "https://imgd.aeplcdn.com/400x300/vimages/202608/4743216_6370_1_1786888402303.jpg?qp=80",
+  "marketPrice": 1287807,
+  "newPrice": 1820494,
+  "features": [
+   "Electrically Adjustable Sunroof",
+   "Rear Middle Three Point Seatbelt",
+   "Automatic Climate Control Air Conditioner (Front AC: Single Zone with Fan speed control, Second row AC: Blower with vents)",
+   "12V Power Outlet"
+  ],
+  "firstSeen": "2026-12-11",
+  "lastSeen": "2026-12-11",
+  "history": [
+   {
+    "date": "2026-12-11",
+    "price": 1345000,
+    "origin": "live"
+   }
+  ]
+ }
+]

@@ -1,0 +1,178 @@
+# Used Car Tracker
+
+A small, private web app that watches India's used car marketplaces for the cars you care about. It flags new listings and price drops at or near your target price, and sends a WhatsApp alert.
+
+---
+
+## Features
+
+- **Watches.** Describe a car with marketplace-style filters: city, brand, model, variant, year range, fuel, transmission type, body type, kilometres, owners, seller type, colour and must-have features.
+- **Car catalogue.** The dropdowns cover the top 20 brands sold in India (under ₹50 lakh) with their models and variants from the last 20 years. The catalogue is built from the marketplaces' own filter menus, so names match the sites, and it refreshes weekly.
+- **Budget slider with an alert marker.** Set the price range you're interested in, then drag a marker to the price that should trigger an alert. A configurable "close" band (for example 10% above the marker) catches cars that are nearly there.
+- **New listings, price drops and removals.** Every listing seen is stored with its price and availability history.
+- **Priorities.** Each watch has its own check frequency: High (about every 4 hours), Normal (around 9 AM and 7 PM IST, the default) or Low (once a day).
+- **Scoring.** Filters decide which cars qualify. A score then ranks flagged cars by price against the alert price and the site's market price, kilometres for age, owners and seller, with the reasons shown on each card.
+- **WhatsApp alerts.** All of a person's alerts from one run are bundled into one message. A car alerts once when it first qualifies, and again only if its price falls further.
+- **Self-checking readers.** Each site's results are validated on every run. Bad data is quarantined and a repair is started automatically.
+- **A few users.** Each person signs in with their own profile, watches and alerts.
+
+## How it works
+
+```
+ Website (Cloudflare Pages)  ──►  Supabase (sign-in + database)  ◄──  Tracker (GitHub Actions, scheduled)
+   watches, filters,                profiles, watches, listings,         1. load watches that are due
+   flagged cars                     price history, flags                 2. read each model's pages
+                                                                         3. validate per site / quarantine
+                                                                         4. save listings and changes
+                                                                         5. flag, score, WhatsApp alerts
+```
+
+1. **Due watches** are loaded by priority. Watches for the same model and city are grouped, so each page is read once per run however many people watch it.
+2. **Model pages only.** For each model the tracker opens that model's city page on each source (for example "used Kia Sonet in Bangalore"). It never reads all-cars pages. The listing data is embedded in the page as JSON, so a plain HTTP request is enough. No browser automation is needed.
+   - **Cars24** shows up to 20 cars per page. When a model has more, the tracker reads the model-and-year pages for the years its watches ask for.
+   - **CarWale** returns about 24 cars per page. Further cars come from the site's own "load more" endpoint, followed until every car has been seen.
+3. **Validation** (`tracker/validate.py`) checks that listing data was found, that required fields are present, that prices, years and kilometres are plausible, that transmissions are recognised, that the cars are the requested model, and that known cars haven't jumped in price implausibly since the last run. If a page fails, nothing from it is saved.
+4. **Storage.** Listings are keyed by source and listing ID. A price or status change adds a row to its history. A car missing from two complete checks in a row is marked as gone.
+5. **Flags and alerts** follow the rules in `tracker/flags.py`. The website mirrors them in `web/src/lib/flags.ts`.
+
+## Sources
+
+| Source | Status | Notes |
+| --- | --- | --- |
+| Cars24 | Active | States reserved ("booked") status. Generic "AT" variants are resolved to a specific transmission type from `reference/transmissions.json`. |
+| CarWale | Active | States the exact transmission type, CarWale's market valuation and the new car's on-road price. CarTrade shows the same stock. |
+| CarDekho | Planned | Also carries Cars24 stock, so its listings will need de-duplication. |
+| OLX | Planned | Listing cards omit fuel and transmission. |
+| Manual entry | Planned | For sources that are not read automatically. |
+
+### Responsible use
+
+- Only public pages are read, for a handful of specific models, a few times a day, for personal use.
+- Sources whose terms forbid automated access are never read automatically. They are available only through manual entry.
+- Requests to a site are sequential and spaced 2–4 seconds apart.
+- Test fixtures hold only the small slice of embedded listing data the readers parse, never whole pages. Photos are not stored.
+
+## Tech stack
+
+| Part | Technology | Hosting |
+| --- | --- | --- |
+| Website | TypeScript, React 19, Vite; installable to the home screen | Cloudflare Pages (free) |
+| Sign-in and database | Supabase: PostgreSQL, Auth, row level security | Supabase free plan |
+| Tracker | Python 3.12, `requests` | GitHub Actions scheduled workflows |
+| Notifications | WhatsApp via [CallMeBot](https://www.callmebot.com/blog/free-api-whatsapp-messages/) (free for personal use) | n/a |
+| Repairs | Claude Code scheduled task working from GitHub issues | Anthropic cloud |
+
+Running cost is ₹0. A scheduled run takes under a minute, which keeps the tracker well inside the GitHub Actions allowance for private repositories. The regular runs also keep the Supabase project active, since free projects pause after a week without activity.
+
+## Repository layout
+
+```
+.
+├── web/                         React website
+│   ├── src/App.tsx              Sign-in and the four tabs: Flagged, Watches, All tracked, Profile
+│   ├── src/components/          Watch editor, budget slider, car card, chips, sparkline
+│   ├── src/lib/                 Data store (Supabase or preview), flag rules, formatting
+│   └── public/demo/             Sample data for preview mode
+├── tracker/                     Python tracker
+│   ├── sources/                 One reader per marketplace (cars24.py, carwale.py)
+│   ├── collect.py               Reads every listing of a model from each site
+│   ├── validate.py              Per-site checks
+│   ├── flags.py                 Matching, scoring and alert rules
+│   ├── store.py                 Supabase REST access (and an in-memory store for tests)
+│   ├── notify.py                WhatsApp messages
+│   ├── repair.py                Quarantine of bad pages
+│   ├── run.py                   One scheduled run
+│   ├── health.py                Reader health check (weekly)
+│   ├── catalogue_build.py       Builds catalogue/catalogue.json from the sites' filters
+│   ├── demo_data.py             Builds the website's preview data from saved pages
+│   └── tests/                   Tests against saved page data in tests/fixtures/
+├── catalogue/catalogue.json     Brands, models, variants and filter options
+├── reference/                   Transmission rules and variant features
+├── supabase/migrations/         Database schema and security rules
+└── .github/workflows/           Tracker schedule, CI, database migrations, weekly check
+```
+
+## Data model
+
+| Table | Purpose |
+| --- | --- |
+| `profiles` | Name, WhatsApp number, alert consent and CallMeBot key, one row per user |
+| `watches` | Saved searches: filters, price range, alert price, close band, priority |
+| `listings` | One row per car per source, with current price, status and details |
+| `listing_prices` | Price history, marked `live` or `imported` |
+| `listing_status` | Availability history (available, reserved, sold, removed) |
+| `flags` | Listings matching a watch, with reasons, score and the last alerted price |
+| `source_runs` | Per-page read results and problems, used by checks and repairs |
+
+Row level security lets each person see only their own profile, watches and flags. Listings are readable by any signed-in user. Only the tracker writes listings, using the service role key.
+
+## Reference data
+
+- `reference/transmissions.json` maps variants that a site labels only "AT" to the specific type (torque converter, DCT, CVT), by model, fuel and engine.
+- `reference/features.json` lists known equipment per variant and year, used for must-have features that listings rarely state.
+- Optional price notes (prices recorded before tracking began) are kept outside the repository, in a local `reference/price-notes.json` or the `PRICE_NOTES_JSON` secret. They are attached as `imported` history only to the exact listing they were recorded for, and only after the tracker has seen that listing live.
+
+## Self-repair
+
+1. A page that fails validation is quarantined. Its data is not saved, and the raw page and a report are written to `quarantine/`.
+2. The tracker workflow uploads `quarantine/` as a run artifact and opens (or updates) a GitHub issue labelled `repair`.
+3. A Claude Code scheduled task picks up open `repair` issues. It adds the page's listing data as a test fixture (`python -m tracker.tests.slim_fixture` keeps only the embedded data, not the whole page), fixes the reader until every test passes on both old and new pages, commits the fix and closes the issue with a summary. If `REPAIR_TRIGGER_URL` is set, the workflow starts this at once.
+4. The weekly check rebuilds the catalogue and probes every source, even ones no watch used that week.
+
+## Getting started
+
+### Website (preview mode)
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Without Supabase settings, the site runs in preview mode on real listings saved in `web/public/demo/`, and watches are kept in the browser.
+
+### Tracker
+
+```bash
+pip install -r tracker/requirements.txt
+python -m pytest -q tracker/tests                  # tests on saved pages
+python -m tracker.health                           # live check of every reader
+python -m tracker.run --local db.json --dry-run    # a run without a database or messages
+```
+
+### Configuration
+
+| Name | Where | Purpose |
+| --- | --- | --- |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Cloudflare Pages build settings | Website connection to Supabase (public values) |
+| `SUPABASE_URL` | GitHub Actions variable | Supabase project URL |
+| `SITE_URL` | GitHub Actions variable | Website link included in alerts |
+| `SUPABASE_SERVICE_ROLE_KEY` | GitHub Actions secret | Tracker write access |
+| `SUPABASE_DB_URL` | GitHub Actions secret | Database connection string for migrations |
+| `PRICE_NOTES_JSON` | GitHub Actions secret (optional) | Earlier price notes to import |
+| `REPAIR_TRIGGER_URL`, `REPAIR_TRIGGER_TOKEN` | GitHub Actions secrets (optional) | Start a repair immediately |
+
+Each person's WhatsApp number and CallMeBot key are entered on the website's Profile page.
+
+## Deployment
+
+1. **Supabase.** Create a project. Under Authentication, turn off email confirmation. Add `SUPABASE_DB_URL` as a secret and run the **Database** workflow to create the tables.
+2. **GitHub.** Add the variables and secrets above. The **Tracker** workflow then runs on its schedule. It can also be started by hand from the Actions tab.
+3. **Cloudflare Pages.** Connect the repository with build command `cd web && npm ci && npm run build`, output directory `web/dist`, and the two `VITE_` variables.
+4. **WhatsApp.** Each person activates CallMeBot once, following the steps on the Profile page.
+
+## Roadmap
+
+- [x] Car catalogue from the marketplaces' filters
+- [x] Website with watches, budget slider, flagged cars, preview mode
+- [x] Cars24 and CarWale readers with validation, quarantine and tests
+- [x] Database schema with row level security
+- [x] Scheduled runs, price history, flags and WhatsApp alerts
+- [ ] Production deployment
+- [ ] CarDekho and OLX readers with cross-site de-duplication
+- [ ] Manual entry of listings from other sources
+- [ ] More cities
+
+## Licence
+
+Private project. All rights reserved.

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
+
+# Tracker output
+tracker/out/
+quarantine/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Personal price notes (kept outside the repository; see tracker/import_notes.py)
+reference/price-notes.json

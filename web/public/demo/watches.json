@@ -1,0 +1,31 @@
+[
+ {
+  "id": "demo-sonet",
+  "name": "Second car: Kia Sonet diesel automatic",
+  "active": true,
+  "priority": "high",
+  "city": "Bangalore",
+  "make": "Kia",
+  "model": "Sonet",
+  "variants": [],
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "fuels": [
+   "Diesel"
+  ],
+  "transmissions": [
+   "TC_AT"
+  ],
+  "bodyTypes": [],
+  "kmMax": 65000,
+  "ownersMax": 2,
+  "sellerTypes": [],
+  "colours": [],
+  "mustHave": [],
+  "priceMin": 800000,
+  "priceMax": 1400000,
+  "alertPrice": 1000000,
+  "closeBandPct": 10,
+  "createdAt": "2026-12-11"
+ }
+]

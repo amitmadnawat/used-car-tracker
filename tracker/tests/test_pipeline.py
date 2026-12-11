@@ -1,0 +1,164 @@
+"""End-to-end runs against saved pages, with an in-memory database."""
+
+import json
+from dataclasses import replace
+
+import pytest
+
+from tracker import import_notes, run as tracker_run
+from tracker.flags import close_limit, flag_for, needs_alert, rupees
+from tracker.sources import cars24
+from tracker.store import MemoryStore
+from tracker.tests.conftest import FIXTURES, FakeFetcher, SONET_ROUTES
+from tracker.validate import check_against_history, check_page
+
+USER = "00000000-0000-0000-0000-000000000001"
+
+WATCH = {
+    "id": "w1",
+    "user_id": USER,
+    "name": "Sonet diesel AT",
+    "active": True,
+    "priority": "high",
+    "city": "Bangalore",
+    "make": "Kia",
+    "model": "Sonet",
+    "variants": [],
+    "year_from": 2022,
+    "year_to": 2022,
+    "fuels": ["Diesel"],
+    "transmissions": ["TC_AT"],
+    "km_max": 65000,
+    "owners_max": 2,
+    "seller_types": [],
+    "price_min": 800000,
+    "price_max": 1400000,
+    "alert_price": 1000000,
+    "close_band_pct": 10,
+    "last_checked_at": None,
+}
+
+PROFILE = {"id": USER, "name": "Test", "whatsapp": "+910000000000", "whatsapp_consent": True, "callmebot_key": "k"}
+
+
+@pytest.fixture
+def store():
+    return MemoryStore(data={"watches": [dict(WATCH)], "profiles": [dict(PROFILE)]})
+
+
+@pytest.fixture(autouse=True)
+def no_messages(monkeypatch):
+    sent = []
+    monkeypatch.setattr(tracker_run.notify, "send", lambda phone, key, text, dry_run=False: sent.append(text) or True)
+    return sent
+
+
+def test_rupee_format():
+    assert rupees(1077000) == "₹10,77,000"
+    assert rupees(912000) == "₹9,12,000"
+
+
+def test_first_run_saves_flags_and_alerts(store, no_messages, tmp_path):
+    report = tracker_run.run(store, ["high"], fetcher=FakeFetcher(dict(SONET_ROUTES)), quarantine_dir=tmp_path)
+    assert report.problems == []
+    ids = {r["id"] for r in store.t["listings"]}
+    # Cars24: model page (20) + 2022 page; CarWale: page + one load-more batch.
+    assert "cars24:11108471164" in ids and "carwale:xhi3jajr" in ids
+    assert report.new == len(ids)
+    flagged = {f["listing_id"]: f for f in store.t["flags"]}
+    assert "cars24:10014478124" in flagged  # ₹9.72L diesel AT 2022: in range
+    assert flagged["cars24:10014478124"]["kind"] == "in_range"
+    assert "cars24:11108471164" in flagged and flagged["cars24:11108471164"]["kind"] == "close"  # ₹10.77L
+    assert len(no_messages) == 1  # one bundled WhatsApp message
+    assert all(f["notified_at"] for f in store.t["flags"] if f["listing_id"] in flagged)
+    assert store.t["watches"][0]["last_checked_at"]
+
+
+def test_imported_notes_only_on_exact_listing(store, tmp_path, monkeypatch):
+    notes = {"listings": [
+        {"source": "cars24", "listing_id": "10014478124", "price_history": [{"date": "2026-12-09", "price": 982000}, {"date": "2099-01-01", "price": 1}]},
+        {"source": "cars24", "listing_id": "not-on-site", "price_history": [{"date": "2026-12-09", "price": 900000}]},
+    ]}
+    monkeypatch.setenv("PRICE_NOTES_JSON", json.dumps(notes))
+    monkeypatch.setattr(import_notes, "NOTES", tmp_path / "absent.json")
+    tracker_run.run(store, ["high"], fetcher=FakeFetcher(dict(SONET_ROUTES)), quarantine_dir=tmp_path)
+    imported = [p for p in store.t["listing_prices"] if p["origin"] == "imported"]
+    # Only the earlier note, only on the exact listing, never creating listings.
+    assert [(p["listing_id"], p["price"]) for p in imported] == [("cars24:10014478124", 982000)]
+    assert not any(r["id"] == "cars24:not-on-site" for r in store.t["listings"])
+
+
+def test_second_run_no_repeat_alert_then_price_drop_alerts(store, no_messages, tmp_path):
+    f = FakeFetcher(dict(SONET_ROUTES))
+    tracker_run.run(store, ["high"], fetcher=f, quarantine_dir=tmp_path)
+    tracker_run.run(store, ["high"], fetcher=FakeFetcher(dict(SONET_ROUTES)), quarantine_dir=tmp_path)
+    assert len(no_messages) == 1, "unchanged cars must not be alerted twice"
+
+    # Simulate a price drop on one flagged car by editing the saved pages.
+    routes = dict(SONET_ROUTES)
+    for fragment in ("buy-used-kia-sonet-2022-cars-bangalore", "buy-used-kia-sonet-cars-bangalore"):
+        page = (FIXTURES / routes[fragment]).read_text()
+        routes[fragment] = page.replace("1076768", "1049000")
+    report = tracker_run.run(store, ["high"], fetcher=FakeFetcher(routes), quarantine_dir=tmp_path)
+    assert report.price_changes >= 1
+    assert len(no_messages) == 2
+    assert "Price dropped" in no_messages[-1]
+
+
+def test_broken_page_is_quarantined_not_saved(store, tmp_path):
+    routes = dict(SONET_ROUTES)
+    routes["/used/bangalore/kia-sonet/"] = "changed_layout.html"  # page without listing data
+    report = tracker_run.run(store, ["high"], fetcher=FakeFetcher(routes), quarantine_dir=tmp_path)
+    assert report.problems
+    assert not any(r["source"] == "carwale" for r in store.t["listings"])
+    assert any(r["source"] == "cars24" for r in store.t["listings"]), "a healthy site still saves"
+    assert (tmp_path / "report.md").exists()
+    assert any(p.suffix == ".html" for p in tmp_path.iterdir())
+
+
+def test_missing_cars_marked_removed_after_two_complete_checks(store, tmp_path):
+    tracker_run.run(store, ["high"], fetcher=FakeFetcher(dict(SONET_ROUTES)), quarantine_dir=tmp_path)
+    # Pretend one 2022 car vanished: remove its id from the page twice.
+    store.t["listings"].append({**next(r for r in store.t["listings"] if r["source"] == "cars24"), "id": "cars24:gone", "source_id": "gone", "status": "available", "year": 2022})
+    for _ in range(2):
+        tracker_run.run(store, ["high"], fetcher=FakeFetcher(dict(SONET_ROUTES)), quarantine_dir=tmp_path)
+    gone = next(r for r in store.t["listings"] if r["id"] == "cars24:gone")
+    assert gone["status"] == "removed"
+
+
+def test_priority_tiers():
+    ws = [dict(WATCH, id="h", priority="high", last_checked_at="x"), dict(WATCH, id="n", priority="normal", last_checked_at="x"), dict(WATCH, id="new", priority="low", last_checked_at=None)]
+    assert [w["id"] for w in tracker_run.due_watches(ws, ["high"])] == ["h", "new"]
+    from datetime import datetime
+    assert tracker_run.tiers_for_now(datetime(2026, 1, 1, 3, 30)) == ["high", "normal", "low"]
+    assert tracker_run.tiers_for_now(datetime(2026, 1, 1, 13, 30)) == ["high", "normal"]
+    assert tracker_run.tiers_for_now(datetime(2026, 1, 1, 7, 30)) == ["high"]
+
+
+def test_checks_catch_bad_data(html):
+    page = cars24.parse_search(html("cars24_sonet_2022_blr.html"), "Kia", "Sonet")
+    good = page.listings
+    assert check_page(good, page.total, "Kia", "Sonet") == []
+    assert check_page([], 11, "Kia", "Sonet")
+    in_paise = [replace(x, price=x.price * 100) for x in good]
+    assert any("outside" in p for p in check_page(in_paise, 11, "Kia", "Sonet"))
+    same = [replace(x, price=500000) for x in good]
+    assert any("same price" in p for p in check_page(same, 11, "Kia", "Sonet"))
+    prev = {f"cars24:{x.source_id}": x.price for x in good}
+    emi = [replace(x, price=x.price // 50) for x in good]
+    assert check_against_history(emi, prev)
+    assert check_against_history(good, prev) == []
+
+
+def test_flag_rules():
+    item = {"id": "x", "make": "Kia", "model": "Sonet", "year": 2022, "fuel": "Diesel", "transmission": "TC_AT", "km": 30000, "owners": 1, "price": 1050000, "status": "available"}
+    assert close_limit(WATCH) == 1100000
+    f = flag_for(WATCH, item, previous_price=1090000, is_new=False)
+    assert f.kind == "close" and any("dropped" in r for r in f.reasons)
+    assert flag_for(WATCH, dict(item, price=1200000), None, False) is None
+    assert flag_for(WATCH, dict(item, transmission="DCT"), None, False) is None
+    assert flag_for(WATCH, dict(item, price=950000), None, True).kind == "in_range"
+    assert needs_alert(f, item, None, False)
+    assert not needs_alert(f, item, 1050000, True)
+    assert needs_alert(f, dict(item, price=1000000), 1050000, True)
+    assert not needs_alert(f, dict(item, status="reserved"), None, False)

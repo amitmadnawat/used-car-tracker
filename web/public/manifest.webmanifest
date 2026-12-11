@@ -1,0 +1,10 @@
+{
+  "name": "Used Car Tracker",
+  "short_name": "Car Tracker",
+  "description": "Watch used car listings and get alerts when prices reach your target.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f6feb",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,119 @@
+// Shared data shapes for the website. They mirror the database tables
+// described in supabase/migrations and the tracker's Listing model.
+
+export type Priority = 'high' | 'normal' | 'low'
+
+export type Transmission = 'TC_AT' | 'DCT' | 'CVT' | 'AMT' | 'EV' | 'AT_UNKNOWN' | 'IMT' | 'MT'
+
+/** A saved search: "tell me when a car like this is at or near this price". */
+export interface Watch {
+  id: string
+  name: string
+  active: boolean
+  priority: Priority
+  city: string
+  make: string
+  model: string
+  variants: string[] // empty = any variant
+  yearFrom: number
+  yearTo: number
+  fuels: string[] // empty = any
+  transmissions: Transmission[] // empty = any
+  bodyTypes: string[]
+  kmMax: number | null
+  ownersMax: number | null // 1 = first owner only
+  sellerTypes: string[]
+  colours: string[]
+  mustHave: string[] // features the car must have (checked against the reference catalogue)
+  priceMin: number // the slider's range, in rupees
+  priceMax: number
+  alertPrice: number // the movable marker: alert at or below this
+  closeBandPct: number // also flag up to this % above the marker
+  createdAt: string
+}
+
+export interface PricePoint {
+  date: string // YYYY-MM-DD
+  price: number
+  origin: 'live' | 'imported' // imported = from the owner's earlier notes
+}
+
+export interface Listing {
+  id: string // "<source>:<source_id>"
+  source: string
+  sourceId: string
+  url: string
+  make: string
+  model: string
+  variant: string
+  year: number | null
+  price: number | null
+  originalPrice?: number | null
+  km: number | null
+  fuel: string | null
+  transmission: Transmission
+  owners: number | null
+  area: string | null
+  sellerType: string | null
+  sellerName?: string | null
+  status: 'available' | 'reserved' | 'sold' | 'removed'
+  imageUrl?: string | null
+  marketPrice?: number | null
+  newPrice?: number | null
+  features: string[]
+  firstSeen: string
+  lastSeen: string
+  history: PricePoint[]
+}
+
+export type FlagKind = 'in_range' | 'close'
+
+/** Why a listing showed up for a watch. */
+export interface Flag {
+  watchId: string
+  listingId: string
+  kind: FlagKind
+  reasons: string[] // "New listing", "Price dropped ₹45,000", ...
+  score: number
+  createdAt: string
+}
+
+export interface Profile {
+  id: string
+  name: string
+  email: string
+  whatsapp: string // E.164, e.g. +9198xxxxxxxx
+  whatsappConsent: boolean
+  callmebotKey: string // set after the one-time CallMeBot activation
+}
+
+export interface CatalogueModel {
+  name: string
+  listings: number
+  variants: string[]
+  slugs: { carwale: string | null; cars24: string | null }
+}
+
+export interface CatalogueBrand {
+  name: string
+  listings: number
+  luxury: boolean
+  models: CatalogueModel[]
+}
+
+export interface Catalogue {
+  generated: string
+  brands: CatalogueBrand[]
+  filters: {
+    fuel: string[]
+    transmission: { value: Transmission; label: string }[]
+    body_type: string[]
+    owners: { value: number; label: string }[]
+    seller_type: { value: string; label: string }[]
+    colour: string[]
+    km_max: number[]
+    year_range: [number, number]
+    price_range: [number, number]
+    features: string[]
+  }
+}

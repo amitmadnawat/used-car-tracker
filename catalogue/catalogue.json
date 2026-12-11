@@ -1,0 +1,6605 @@
+{
+ "generated": "2026-12-11",
+ "sources": [
+  "carwale",
+  "cars24"
+ ],
+ "cities": [
+  "Bangalore"
+ ],
+ "brands": [
+  {
+   "name": "Maruti Suzuki",
+   "listings": 7360,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Swift",
+     "listings": 976,
+     "variants": [
+      "LDi",
+      "LXi",
+      "LXi (O)",
+      "Limited",
+      "VDi",
+      "VXi",
+      "VXi (O)",
+      "VXi ABS",
+      "VXi RS",
+      "ZDi",
+      "ZDi Plus",
+      "ZXi",
+      "ZXi Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-swift",
+      "cars24": "maruti-swift"
+     }
+    },
+    {
+     "name": "Wagon R",
+     "listings": 905,
+     "variants": [
+      "AX",
+      "LX",
+      "LXI",
+      "LXi",
+      "LXi (O)",
+      "VXI",
+      "VXI (O)",
+      "VXI+",
+      "VXI+ (O)",
+      "VXi (O)",
+      "Vxi (ABS)",
+      "ZXi",
+      "ZXi Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-wagon-r",
+      "cars24": "maruti-wagon-r"
+     }
+    },
+    {
+     "name": "Ertiga",
+     "listings": 753,
+     "variants": [
+      "LDi",
+      "LXI (O)",
+      "LXi",
+      "Lxi",
+      "VDI",
+      "VDi",
+      "VXI",
+      "VXi",
+      "ZDI +",
+      "ZDi",
+      "ZDi Plus",
+      "ZXI+",
+      "ZXi",
+      "ZXi Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-ertiga",
+      "cars24": "maruti-ertiga"
+     }
+    },
+    {
+     "name": "Baleno",
+     "listings": 731,
+     "variants": [
+      "Alpha",
+      "Delta",
+      "RS",
+      "Sigma",
+      "Zeta"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-baleno",
+      "cars24": "maruti-baleno"
+     }
+    },
+    {
+     "name": "Vitara Brezza",
+     "listings": 494,
+     "variants": [
+      "LDi",
+      "LDi (O)",
+      "LXi",
+      "VDi",
+      "VDi (O)",
+      "VXi",
+      "ZDi",
+      "ZDi Plus",
+      "ZDi+",
+      "ZXi",
+      "Zxi Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-vitara-brezza",
+      "cars24": "maruti-vitara-brezza"
+     }
+    },
+    {
+     "name": "DZire",
+     "listings": 437,
+     "variants": [
+      "LDi",
+      "LXi",
+      "VDi",
+      "VXi",
+      "ZDi",
+      "ZDi Plus",
+      "ZXi",
+      "ZXi Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-dzire",
+      "cars24": "maruti-dzire"
+     }
+    },
+    {
+     "name": "Celerio",
+     "listings": 406,
+     "variants": [
+      "LXi",
+      "LXi (O)",
+      "VXi",
+      "VXi (O)",
+      "ZXi",
+      "ZXi (O)",
+      "ZXi (Opt)",
+      "ZXi Opt",
+      "ZXi Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-celerio",
+      "cars24": "maruti-celerio"
+     }
+    },
+    {
+     "name": "Ciaz",
+     "listings": 390,
+     "variants": [
+      "Alpha",
+      "Delta",
+      "S",
+      "Sigma",
+      "VDi",
+      "VDi (O)",
+      "VDi +",
+      "VDi+",
+      "VXi",
+      "VXi (O)",
+      "VXi+",
+      "ZDi",
+      "ZDi (O)",
+      "ZDi+",
+      "ZXi",
+      "Zeta",
+      "Zxi+"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-ciaz",
+      "cars24": "maruti-ciaz"
+     }
+    },
+    {
+     "name": "Swift DZire",
+     "listings": 295,
+     "variants": [
+      "Automatic",
+      "LDI",
+      "LDi",
+      "LXI",
+      "LXI (O)",
+      "LXi",
+      "VDI",
+      "VXI",
+      "ZDI",
+      "ZXI"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-swift-dzire",
+      "cars24": "maruti-swift-dzire"
+     }
+    },
+    {
+     "name": "Grand Vitara",
+     "listings": 274,
+     "variants": [
+      "Alpha",
+      "Alpha (O)",
+      "Alpha Plus",
+      "Alpha Plus (O)",
+      "Delta",
+      "Delta Plus",
+      "Sigma",
+      "Zeta",
+      "Zeta Plus",
+      "Zeta Plus (O)"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-grand-vitara",
+      "cars24": "maruti-grand-vitara"
+     }
+    },
+    {
+     "name": "Alto 800",
+     "listings": 262,
+     "variants": [
+      "LX",
+      "LX (O)",
+      "LXi (O)",
+      "Lx",
+      "Lxi",
+      "STD",
+      "VXi",
+      "VXi (O)",
+      "Vxi Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-alto-800",
+      "cars24": "maruti-alto-800"
+     }
+    },
+    {
+     "name": "XL6",
+     "listings": 252,
+     "variants": [
+      "Alpha",
+      "Alpha Plus",
+      "Zeta"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-xl6",
+      "cars24": "maruti-xl6"
+     }
+    },
+    {
+     "name": "Alto",
+     "listings": 209,
+     "variants": [
+      "AX",
+      "LX",
+      "LXi",
+      "Std",
+      "VXi",
+      "VXi (O)"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-alto",
+      "cars24": "maruti-alto"
+     }
+    },
+    {
+     "name": "Eeco",
+     "listings": 155,
+     "variants": [
+      "AC",
+      "AC (O)",
+      "STD",
+      "STD (O)"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-eeco",
+      "cars24": "maruti-eeco"
+     }
+    },
+    {
+     "name": "Ignis",
+     "listings": 139,
+     "variants": [
+      "Alpha",
+      "Delta",
+      "Sigma",
+      "Zeta"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-ignis",
+      "cars24": "maruti-ignis"
+     }
+    },
+    {
+     "name": "S-Cross",
+     "listings": 132,
+     "variants": [
+      "Alpha",
+      "Delta",
+      "Sigma",
+      "Zeta",
+      "Zeta LE"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-s-cross",
+      "cars24": "maruti-s-cross"
+     }
+    },
+    {
+     "name": "Ritz",
+     "listings": 101,
+     "variants": [
+      "LXi",
+      "Lxi",
+      "VDi",
+      "VDi ABS",
+      "Vdi",
+      "Vxi",
+      "Zxi"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-ritz",
+      "cars24": "maruti-ritz"
+     }
+    },
+    {
+     "name": "Fronx",
+     "listings": 100,
+     "variants": [
+      "Alpha",
+      "Delta",
+      "Delta Plus",
+      "Delta Plus (O)",
+      "Sigma",
+      "Zeta"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-fronx",
+      "cars24": "maruti-fronx"
+     }
+    },
+    {
+     "name": "S-Presso",
+     "listings": 65,
+     "variants": [
+      "LXi",
+      "LXi (O)",
+      "VXi",
+      "VXi (O)",
+      "VXi Plus",
+      "VXi Plus (O)",
+      "Vxi Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-s-presso",
+      "cars24": "maruti-s-presso"
+     }
+    },
+    {
+     "name": "Alto K10",
+     "listings": 45,
+     "variants": [
+      "LXi",
+      "LXi (O)",
+      "VXi",
+      "VXi (O)",
+      "VXi Plus",
+      "VXi Plus (O)"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-alto-k10",
+      "cars24": "maruti-alto-k10"
+     }
+    },
+    {
+     "name": "SX4",
+     "listings": 41,
+     "variants": [
+      "VDI",
+      "VXi",
+      "ZDI",
+      "ZXi",
+      "ZXi (Opt)"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-sx4",
+      "cars24": "maruti-sx4"
+     }
+    },
+    {
+     "name": "A-Star",
+     "listings": 37,
+     "variants": [
+      "LXi",
+      "VXI",
+      "VXi",
+      "ZXI",
+      "ZXI (Opt)"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-a-star",
+      "cars24": "maruti-a-star"
+     }
+    },
+    {
+     "name": "Celerio X",
+     "listings": 26,
+     "variants": [
+      "VXi (O)",
+      "Vxi",
+      "ZXi (O)",
+      "ZXi (Opt)",
+      "Zxi"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-celerio-x",
+      "cars24": "maruti-celerio-x"
+     }
+    },
+    {
+     "name": "Jimny",
+     "listings": 23,
+     "variants": [
+      "Alpha",
+      "Zeta"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-jimny",
+      "cars24": "maruti-jimny"
+     }
+    },
+    {
+     "name": "Invicto",
+     "listings": 21,
+     "variants": [
+      "Alpha Plus",
+      "Zeta Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-invicto",
+      "cars24": "maruti-invicto"
+     }
+    },
+    {
+     "name": "Estilo",
+     "listings": 18,
+     "variants": [
+      "LX",
+      "LXi",
+      "VXi",
+      "VXi ABS"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-estilo",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Omni",
+     "listings": 17,
+     "variants": [
+      "5 STR",
+      "5-STR",
+      "8 STR",
+      "E",
+      "LPG"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-omni",
+      "cars24": "maruti-omni"
+     }
+    },
+    {
+     "name": "Victoris",
+     "listings": 14,
+     "variants": [
+      "LXi",
+      "VXi",
+      "ZXi",
+      "ZXi (O)",
+      "ZXi Plus",
+      "ZXi Plus (O)"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-victoris",
+      "cars24": "maruti-victoris"
+     }
+    },
+    {
+     "name": "800",
+     "listings": 9,
+     "variants": [
+      "AC",
+      "DX",
+      "Std"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-800",
+      "cars24": "maruti-800"
+     }
+    },
+    {
+     "name": "Zen",
+     "listings": 8,
+     "variants": [
+      "2 Door",
+      "Classic",
+      "LX",
+      "LXi",
+      "VXi"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-zen",
+      "cars24": null
+     }
+    },
+    {
+     "name": "e Vitara",
+     "listings": 6,
+     "variants": [
+      "Alpha",
+      "Zeta"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-e-vitara",
+      "cars24": "maruti-e-vitara"
+     }
+    },
+    {
+     "name": "Baleno Sedan",
+     "listings": 5,
+     "variants": [
+      "LXi",
+      "VXi"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-baleno-sedan",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Gypsy",
+     "listings": 5,
+     "variants": [
+      "King HT",
+      "King ST",
+      "MG410W ST"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-gypsy",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Esteem",
+     "listings": 4,
+     "variants": [
+      "LXi",
+      "VX",
+      "VXi"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-esteem",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Grand Vitara 2015",
+     "listings": 4,
+     "variants": [
+      "2.0",
+      "2.4"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-grand-vitara-2015",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Versa",
+     "listings": 1,
+     "variants": [
+      "DX"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-versa",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Wagon R 1.0",
+     "listings": 34,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "maruti-wagon-r-1-0"
+     }
+    },
+    {
+     "name": "New Wagon-R",
+     "listings": 20,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "maruti-new-wagon-r"
+     }
+    },
+    {
+     "name": "Brezza",
+     "listings": 9,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "maruti-brezza"
+     }
+    },
+    {
+     "name": "Omni E",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "maruti-omni-e"
+     }
+    },
+    {
+     "name": "Zen Estilo",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "maruti-zen-estilo"
+     }
+    },
+    {
+     "name": "Wagon R Stingray",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "maruti-wagon-r-stingray"
+     }
+    },
+    {
+     "name": "Kizashi",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "maruti-kizashi"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hyundai",
+   "listings": 6342,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Creta",
+     "listings": 1562,
+     "variants": [
+      "Base",
+      "E",
+      "E Plus",
+      "EX",
+      "EX (O)",
+      "King Edition",
+      "S",
+      "S (O)",
+      "S (O) Knight",
+      "S Plus",
+      "S Plus Knight",
+      "SX",
+      "SX (O)",
+      "SX (O) 7",
+      "SX (O) Adventure",
+      "SX (O) Executive",
+      "SX (O) Knight",
+      "SX (O) knight",
+      "SX 7",
+      "SX Adventure",
+      "SX Executive",
+      "SX Plus",
+      "SX Tech"
+     ],
+     "slugs": {
+      "carwale": "hyundai-creta",
+      "cars24": "hyundai-creta"
+     }
+    },
+    {
+     "name": "Elite i20",
+     "listings": 759,
+     "variants": [
+      "Asta",
+      "Asta (O)",
+      "Era",
+      "Magna",
+      "Magna Executive",
+      "Magna Plus",
+      "Sportz",
+      "Sportz (O)",
+      "Sportz (O) Knight Edition",
+      "Sportz Plus"
+     ],
+     "slugs": {
+      "carwale": "hyundai-elite-i20",
+      "cars24": "hyundai-elite-i20"
+     }
+    },
+    {
+     "name": "Grand i10",
+     "listings": 634,
+     "variants": [
+      "Asta",
+      "Asta (O)",
+      "Era",
+      "Magna",
+      "Sportz",
+      "Sportz (O)"
+     ],
+     "slugs": {
+      "carwale": "hyundai-grand-i10",
+      "cars24": "hyundai-grand-i10"
+     }
+    },
+    {
+     "name": "Verna",
+     "listings": 576,
+     "variants": [
+      "1.6",
+      "Base",
+      "CX",
+      "E",
+      "EX",
+      "HX 6 Plus",
+      "S",
+      "S Plus",
+      "SX",
+      "SX (O",
+      "SX (O)",
+      "SX (O) Turbo",
+      "SX Opt",
+      "SX Plus",
+      "SX Turbo",
+      "VGT",
+      "VTVT",
+      "VTVT S (O)"
+     ],
+     "slugs": {
+      "carwale": "hyundai-verna",
+      "cars24": "hyundai-verna"
+     }
+    },
+    {
+     "name": "Venue",
+     "listings": 464,
+     "variants": [
+      "E",
+      "E Plus",
+      "HX 2",
+      "HX 5",
+      "HX 5 Plus",
+      "HX 6T",
+      "HX 8",
+      "S",
+      "S (O)",
+      "S (O) Knight",
+      "S (O) Plus",
+      "S Plus",
+      "S(O)",
+      "SX",
+      "SX (O)",
+      "SX (O) Knight",
+      "SX Knight",
+      "SX Plus"
+     ],
+     "slugs": {
+      "carwale": "hyundai-venue",
+      "cars24": "hyundai-venue"
+     }
+    },
+    {
+     "name": "i10",
+     "listings": 454,
+     "variants": [
+      "Asta",
+      "D-Lite",
+      "Era",
+      "Magna",
+      "Sportz",
+      "Sportz (O)"
+     ],
+     "slugs": {
+      "carwale": "hyundai-i10",
+      "cars24": "hyundai-i10"
+     }
+    },
+    {
+     "name": "Grand i10 NIOS",
+     "listings": 295,
+     "variants": [
+      "Asta",
+      "Corporate",
+      "Era",
+      "Magna",
+      "Magna Corporate",
+      "Sportz",
+      "Sportz (O)"
+     ],
+     "slugs": {
+      "carwale": "hyundai-grand-i10-nios",
+      "cars24": "hyundai-grand-i10-nios"
+     }
+    },
+    {
+     "name": "Santro",
+     "listings": 210,
+     "variants": [
+      "AT",
+      "Asta",
+      "Dlite",
+      "Era",
+      "GL",
+      "GL Plus",
+      "GLS",
+      "GS",
+      "LE",
+      "LP",
+      "LS",
+      "Magna",
+      "Magna Corporate",
+      "Non-AC",
+      "Sportz",
+      "Sportz SE",
+      "XE",
+      "XG",
+      "XK",
+      "XL",
+      "XO",
+      "XP",
+      "XS"
+     ],
+     "slugs": {
+      "carwale": "hyundai-santro",
+      "cars24": null
+     }
+    },
+    {
+     "name": "i20",
+     "listings": 202,
+     "variants": [
+      "Asta",
+      "Asta (O)",
+      "Era",
+      "Magna",
+      "Magna (O)",
+      "Sportz",
+      "Sportz (O)"
+     ],
+     "slugs": {
+      "carwale": "hyundai-i20",
+      "cars24": "hyundai-i20"
+     }
+    },
+    {
+     "name": "Alcazar",
+     "listings": 180,
+     "variants": [
+      "Platinum",
+      "Platinum (O)",
+      "Prestige",
+      "Prestige (O)",
+      "Signature",
+      "Signature (O)"
+     ],
+     "slugs": {
+      "carwale": "hyundai-alcazar",
+      "cars24": "hyundai-alcazar"
+     }
+    },
+    {
+     "name": "Aura",
+     "listings": 166,
+     "variants": [
+      "Corporate",
+      "E",
+      "S",
+      "SX",
+      "SX (O)",
+      "SX Plus"
+     ],
+     "slugs": {
+      "carwale": "hyundai-aura",
+      "cars24": "hyundai-aura"
+     }
+    },
+    {
+     "name": "Xcent",
+     "listings": 150,
+     "variants": [
+      "Base",
+      "E",
+      "E Plus",
+      "S",
+      "S (O)",
+      "SX",
+      "SX (O)"
+     ],
+     "slugs": {
+      "carwale": "hyundai-xcent",
+      "cars24": "hyundai-xcent"
+     }
+    },
+    {
+     "name": "Eon",
+     "listings": 136,
+     "variants": [
+      "D-Lite",
+      "D-Lite +",
+      "Era",
+      "Era +",
+      "Magna",
+      "Magna +",
+      "Magna + (O)",
+      "Magna O",
+      "Sportz"
+     ],
+     "slugs": {
+      "carwale": "hyundai-eon",
+      "cars24": "hyundai-eon"
+     }
+    },
+    {
+     "name": "Tucson",
+     "listings": 133,
+     "variants": [
+      "2WD",
+      "GL",
+      "GLS",
+      "Platinum",
+      "Signature",
+      "gls"
+     ],
+     "slugs": {
+      "carwale": "hyundai-tucson",
+      "cars24": "hyundai-tucson"
+     }
+    },
+    {
+     "name": "Exter",
+     "listings": 75,
+     "variants": [
+      "EX (O)",
+      "S",
+      "S (O)",
+      "S Plus",
+      "SX",
+      "SX (O)",
+      "SX (O) Connect",
+      "SX Knight"
+     ],
+     "slugs": {
+      "carwale": "hyundai-exter",
+      "cars24": "hyundai-exter"
+     }
+    },
+    {
+     "name": "i20 N Line",
+     "listings": 75,
+     "variants": [
+      "N6",
+      "N8"
+     ],
+     "slugs": {
+      "carwale": "hyundai-i20-n-line",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Elantra",
+     "listings": 72,
+     "variants": [
+      "Base",
+      "CRDi",
+      "GLS",
+      "S",
+      "SX",
+      "SX (O)"
+     ],
+     "slugs": {
+      "carwale": "hyundai-elantra",
+      "cars24": null
+     }
+    },
+    {
+     "name": "i20 Active",
+     "listings": 70,
+     "variants": [
+      "Base",
+      "S",
+      "SX",
+      "SX (O)"
+     ],
+     "slugs": {
+      "carwale": "hyundai-i20-active",
+      "cars24": "hyundai-i20-active"
+     }
+    },
+    {
+     "name": "Creta Electric",
+     "listings": 23,
+     "variants": [
+      "Excellence",
+      "Excellence LR"
+     ],
+     "slugs": {
+      "carwale": "hyundai-creta-electric",
+      "cars24": "hyundai-creta-electric"
+     }
+    },
+    {
+     "name": "Venue N Line",
+     "listings": 22,
+     "variants": [
+      "N10",
+      "N6",
+      "N8"
+     ],
+     "slugs": {
+      "carwale": "hyundai-venue-n-line",
+      "cars24": "hyundai-venue-n-line"
+     }
+    },
+    {
+     "name": "Creta N Line",
+     "listings": 19,
+     "variants": [
+      "N10",
+      "N8"
+     ],
+     "slugs": {
+      "carwale": "hyundai-creta-n-line",
+      "cars24": "hyundai-creta-n-line"
+     }
+    },
+    {
+     "name": "Ioniq 5",
+     "listings": 16,
+     "variants": [
+      "RWD"
+     ],
+     "slugs": {
+      "carwale": "hyundai-ioniq-5",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Santa Fe",
+     "listings": 15,
+     "variants": [
+      "2.2"
+     ],
+     "slugs": {
+      "carwale": "hyundai-santa-fe",
+      "cars24": "hyundai-santa-fe"
+     }
+    },
+    {
+     "name": "Getz",
+     "listings": 14,
+     "variants": [
+      "GL",
+      "GLE",
+      "GLS",
+      "GVS"
+     ],
+     "slugs": {
+      "carwale": "hyundai-getz",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Kona Electric",
+     "listings": 8,
+     "variants": [
+      "Premium"
+     ],
+     "slugs": {
+      "carwale": "hyundai-kona-electric",
+      "cars24": "hyundai-kona-electric"
+     }
+    },
+    {
+     "name": "Sonata",
+     "listings": 6,
+     "variants": [
+      "2.0",
+      "2.4",
+      "GDi"
+     ],
+     "slugs": {
+      "carwale": "hyundai-sonata",
+      "cars24": "hyundai-sonata"
+     }
+    },
+    {
+     "name": "Accent",
+     "listings": 5,
+     "variants": [
+      "Executive",
+      "GLE"
+     ],
+     "slugs": {
+      "carwale": "hyundai-accent",
+      "cars24": "hyundai-accent"
+     }
+    },
+    {
+     "name": "Genesis",
+     "listings": 1,
+     "variants": [
+      "3.8"
+     ],
+     "slugs": {
+      "carwale": "hyundai-genesis",
+      "cars24": null
+     }
+    },
+    {
+     "name": "New I20",
+     "listings": 30,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "hyundai-new-i20"
+     }
+    },
+    {
+     "name": "New Santro",
+     "listings": 15,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "hyundai-new-santro"
+     }
+    },
+    {
+     "name": "New Elantra",
+     "listings": 6,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "hyundai-new-elantra"
+     }
+    },
+    {
+     "name": "New I20 N Line",
+     "listings": 5,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "hyundai-new-i20-n-line"
+     }
+    },
+    {
+     "name": "Santro Xing",
+     "listings": 3,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "hyundai-santro-xing"
+     }
+    },
+    {
+     "name": "Xcent Prime",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "hyundai-xcent-prime"
+     }
+    },
+    {
+     "name": "GRAND i10 PRIME",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "hyundai-grand-i10-prime"
+     }
+    },
+    {
+     "name": "Sonata Transform",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "hyundai-sonata-transform"
+     }
+    },
+    {
+     "name": "prime",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "hyundai-prime"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Toyota",
+   "listings": 2895,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Innova Crysta",
+     "listings": 792,
+     "variants": [
+      "G",
+      "G Plus",
+      "GX",
+      "GX Edtion",
+      "GX Plus",
+      "Touring Sport",
+      "V",
+      "VX",
+      "ZX"
+     ],
+     "slugs": {
+      "carwale": "toyota-innova-crysta",
+      "cars24": "toyota-innova-crysta"
+     }
+    },
+    {
+     "name": "Fortuner",
+     "listings": 580,
+     "variants": [
+      "3.0",
+      "4X2",
+      "4x2",
+      "4x4",
+      "Celebratory Edition",
+      "Leader Edition",
+      "Sportivo"
+     ],
+     "slugs": {
+      "carwale": "toyota-fortuner",
+      "cars24": "toyota-fortuner"
+     }
+    },
+    {
+     "name": "Innova",
+     "listings": 207,
+     "variants": [
+      "E",
+      "EV",
+      "EV PS",
+      "G",
+      "G1",
+      "G2",
+      "G4",
+      "GX",
+      "V",
+      "VX",
+      "ZX"
+     ],
+     "slugs": {
+      "carwale": "toyota-innova",
+      "cars24": "toyota-innova"
+     }
+    },
+    {
+     "name": "Innova Hycross",
+     "listings": 207,
+     "variants": [
+      "G-SLF",
+      "GX",
+      "GX (O)",
+      "VX",
+      "VX (O)",
+      "ZX",
+      "ZX (O)"
+     ],
+     "slugs": {
+      "carwale": "toyota-innova-hycross",
+      "cars24": "toyota-innova-hycross"
+     }
+    },
+    {
+     "name": "Corolla Altis",
+     "listings": 166,
+     "variants": [
+      "Aero",
+      "G",
+      "GL",
+      "J",
+      "J(S)",
+      "J+",
+      "JS",
+      "Petrol",
+      "VL"
+     ],
+     "slugs": {
+      "carwale": "toyota-corolla-altis",
+      "cars24": "toyota-corolla-altis"
+     }
+    },
+    {
+     "name": "Glanza",
+     "listings": 163,
+     "variants": [
+      "E",
+      "G",
+      "S",
+      "V"
+     ],
+     "slugs": {
+      "carwale": "toyota-glanza",
+      "cars24": "toyota-glanza"
+     }
+    },
+    {
+     "name": "Urban Cruiser Hyryder",
+     "listings": 152,
+     "variants": [
+      "E",
+      "G",
+      "G (O)",
+      "S",
+      "V"
+     ],
+     "slugs": {
+      "carwale": "toyota-urban-cruiser-hyryder",
+      "cars24": "toyota-urban-cruiser-hyryder"
+     }
+    },
+    {
+     "name": "Etios",
+     "listings": 115,
+     "variants": [
+      "G",
+      "G SP",
+      "GD",
+      "GD SP",
+      "GX",
+      "TRD Sportivo",
+      "V",
+      "VD",
+      "VX",
+      "VX Xclusive",
+      "VXD",
+      "X-Edition",
+      "Xclusive"
+     ],
+     "slugs": {
+      "carwale": "toyota-etios",
+      "cars24": "toyota-etios"
+     }
+    },
+    {
+     "name": "Fortuner Legender",
+     "listings": 92,
+     "variants": [
+      "4X2",
+      "4X4"
+     ],
+     "slugs": {
+      "carwale": "toyota-fortuner-legender",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Camry",
+     "listings": 87,
+     "variants": [
+      "2.5",
+      "Elegant",
+      "Hybrid",
+      "W1",
+      "W3",
+      "W4"
+     ],
+     "slugs": {
+      "carwale": "toyota-camry",
+      "cars24": "toyota-camry"
+     }
+    },
+    {
+     "name": "Yaris",
+     "listings": 59,
+     "variants": [
+      "G",
+      "J",
+      "V",
+      "V OPT",
+      "VX"
+     ],
+     "slugs": {
+      "carwale": "toyota-yaris",
+      "cars24": "toyota-yaris"
+     }
+    },
+    {
+     "name": "Etios Liva",
+     "listings": 48,
+     "variants": [
+      "G",
+      "G SP",
+      "GD",
+      "TRD Sportivo",
+      "V",
+      "VX"
+     ],
+     "slugs": {
+      "carwale": "toyota-etios-liva",
+      "cars24": "toyota-etios-liva"
+     }
+    },
+    {
+     "name": "Urban Cruiser",
+     "listings": 45,
+     "variants": [
+      "High Grade",
+      "Mid Grade",
+      "Premium Grade"
+     ],
+     "slugs": {
+      "carwale": "toyota-urban-cruiser",
+      "cars24": "toyota-urban-cruiser"
+     }
+    },
+    {
+     "name": "Land Cruiser",
+     "listings": 37,
+     "variants": [
+      "300",
+      "GR-S",
+      "V8",
+      "VX",
+      "ZX"
+     ],
+     "slugs": {
+      "carwale": "toyota-land-cruiser",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Vellfire",
+     "listings": 36,
+     "variants": [
+      "Executive Lounge",
+      "VIP Executive Lounge"
+     ],
+     "slugs": {
+      "carwale": "toyota-vellfire",
+      "cars24": "toyota-vellfire"
+     }
+    },
+    {
+     "name": "Urban Cruiser Taisor",
+     "listings": 32,
+     "variants": [
+      "E",
+      "G",
+      "S Plus",
+      "V"
+     ],
+     "slugs": {
+      "carwale": "toyota-urban-cruiser-taisor",
+      "cars24": "toyota-urban-cruiser-taisor"
+     }
+    },
+    {
+     "name": "Rumion",
+     "listings": 24,
+     "variants": [
+      "G",
+      "S",
+      "V"
+     ],
+     "slugs": {
+      "carwale": "toyota-rumion",
+      "cars24": "toyota-rumion"
+     }
+    },
+    {
+     "name": "Hilux",
+     "listings": 19,
+     "variants": [
+      "Black Edition",
+      "High"
+     ],
+     "slugs": {
+      "carwale": "toyota-hilux",
+      "cars24": "toyota-hilux"
+     }
+    },
+    {
+     "name": "Cresta",
+     "listings": 10,
+     "variants": [
+      "Suffire"
+     ],
+     "slugs": {
+      "carwale": "toyota-cresta",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Prado",
+     "listings": 9,
+     "variants": [
+      "TX",
+      "VX"
+     ],
+     "slugs": {
+      "carwale": "toyota-prado",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Corolla",
+     "listings": 5,
+     "variants": [
+      "AE",
+      "H1",
+      "H2",
+      "H5",
+      "HE"
+     ],
+     "slugs": {
+      "carwale": "toyota-corolla",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Commuter",
+     "listings": 2,
+     "variants": [
+      "HiAce",
+      "Luxury Van"
+     ],
+     "slugs": {
+      "carwale": "toyota-commuter",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Qualis",
+     "listings": 2,
+     "variants": [
+      "B5",
+      "Fleet"
+     ],
+     "slugs": {
+      "carwale": "toyota-qualis",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Corona",
+     "listings": 1,
+     "variants": [
+      "Diesel"
+     ],
+     "slugs": {
+      "carwale": "toyota-corona",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Cressida",
+     "listings": 1,
+     "variants": [
+      "2.4"
+     ],
+     "slugs": {
+      "carwale": "toyota-cressida",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Majesta",
+     "listings": 1,
+     "variants": [
+      "V8"
+     ],
+     "slugs": {
+      "carwale": "toyota-majesta",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Prius",
+     "listings": 1,
+     "variants": [
+      "Z8"
+     ],
+     "slugs": {
+      "carwale": "toyota-prius",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Tundra",
+     "listings": 1,
+     "variants": [
+      "Twin Cabin"
+     ],
+     "slugs": {
+      "carwale": "toyota-tundra",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Ventury",
+     "listings": 1,
+     "variants": [
+      "2.7"
+     ],
+     "slugs": {
+      "carwale": "toyota-ventury",
+      "cars24": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "Mercedes-Benz",
+   "listings": 2866,
+   "luxury": true,
+   "models": [
+    {
+     "name": "E-Class",
+     "listings": 530,
+     "variants": [
+      "220",
+      "230",
+      "4 MATIC",
+      "450 4MATIC LWB",
+      "4matic-plus",
+      "CDI",
+      "Classic",
+      "E 200",
+      "E 220",
+      "E 220 D",
+      "E 250",
+      "E 350",
+      "E 350d AMG Line",
+      "E200",
+      "E200 LWB",
+      "E220",
+      "E220 CDI",
+      "E220d LWB",
+      "E250",
+      "E350",
+      "E350 avantgarde",
+      "Edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-e-class",
+      "cars24": "mercedes-benz-e-class"
+     }
+    },
+    {
+     "name": "C-Class",
+     "listings": 401,
+     "variants": [
+      "200",
+      "220",
+      "220d",
+      "250",
+      "250 CDI Avantagarde",
+      "300d--amg-line",
+      "43 AMG",
+      "63 S AMG",
+      "C 200",
+      "C 220d",
+      "C 300",
+      "Edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-c-class",
+      "cars24": "mercedes-benz-c-class"
+     }
+    },
+    {
+     "name": "GLS",
+     "listings": 256,
+     "variants": [
+      "350",
+      "400",
+      "450",
+      "450 4MATIC",
+      "450d 4MATIC",
+      "Grand Edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-gls",
+      "cars24": "mercedes-benz-gls"
+     }
+    },
+    {
+     "name": "GLE",
+     "listings": 254,
+     "variants": [
+      "250",
+      "300",
+      "300d 4MATIC LWB",
+      "350",
+      "400",
+      "450",
+      "450 4MATIC LWB",
+      "450d 4MATIC LWB",
+      "AMG Line"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-gle",
+      "cars24": "mercedes-benz-gle"
+     }
+    },
+    {
+     "name": "GLA",
+     "listings": 250,
+     "variants": [
+      "200",
+      "220",
+      "220 AMG Line",
+      "220d 4MATIC",
+      "45-amg",
+      "AMG Line",
+      "Edition",
+      "edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-gla",
+      "cars24": null
+     }
+    },
+    {
+     "name": "GLC",
+     "listings": 239,
+     "variants": [
+      "200",
+      "220",
+      "220d 4MATIC",
+      "300",
+      "300 4MATIC",
+      "Edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-glc",
+      "cars24": null
+     }
+    },
+    {
+     "name": "S-Class",
+     "listings": 223,
+     "variants": [
+      "300",
+      "320",
+      "350",
+      "400",
+      "450",
+      "500",
+      "Edition",
+      "Maybach 500",
+      "Maybach S 560",
+      "S 350d",
+      "S 400d 4MATIC",
+      "S 450 4MATIC",
+      "S 580"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-s-class",
+      "cars24": "mercedes-benz-s-class"
+     }
+    },
+    {
+     "name": "CLA",
+     "listings": 100,
+     "variants": [
+      "200",
+      "45",
+      "45-amg"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-cla",
+      "cars24": null
+     }
+    },
+    {
+     "name": "A-Class Limousine",
+     "listings": 64,
+     "variants": [
+      "200",
+      "200d"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-a-class-limousine",
+      "cars24": "mercedes-benz-a-class-limousine"
+     }
+    },
+    {
+     "name": "GL-Class",
+     "listings": 46,
+     "variants": [
+      "350",
+      "63-amg",
+      "Edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-gl-class",
+      "cars24": "mercedes-benz-gl-class"
+     }
+    },
+    {
+     "name": "M-Class",
+     "listings": 46,
+     "variants": [
+      "250",
+      "320",
+      "350"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-m-class",
+      "cars24": "mercedes-benz-m-class"
+     }
+    },
+    {
+     "name": "G-Class",
+     "listings": 43,
+     "variants": [
+      "AMG G63",
+      "G 350",
+      "G 400 d AMG Line",
+      "G 400d",
+      "G 450 d AMG Line",
+      "G63 AMG",
+      "Grand Edition",
+      "edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-g-class",
+      "cars24": null
+     }
+    },
+    {
+     "name": "V-Class",
+     "listings": 41,
+     "variants": [
+      "220D",
+      "Elite",
+      "Exclusive",
+      "V 300",
+      "V 300 Avantgarde Extra",
+      "V 300 d"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-v-class",
+      "cars24": null
+     }
+    },
+    {
+     "name": "E-Class All-Terrain",
+     "listings": 39,
+     "variants": [
+      "E 220"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-e-class-all-terrain",
+      "cars24": null
+     }
+    },
+    {
+     "name": "GLE Coupe",
+     "listings": 30,
+     "variants": [
+      "43 4MATIC",
+      "43-amg",
+      "450-amg",
+      "53-amg"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-gle-coupe",
+      "cars24": null
+     }
+    },
+    {
+     "name": "EQS",
+     "listings": 26,
+     "variants": [
+      "580 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqs",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG GLC 43 Coupe",
+     "listings": 25,
+     "variants": [
+      "4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-glc-43-coupe",
+      "cars24": null
+     }
+    },
+    {
+     "name": "GLC Coupe",
+     "listings": 25,
+     "variants": [
+      "300",
+      "43-amg"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-glc-coupe",
+      "cars24": null
+     }
+    },
+    {
+     "name": "B-class",
+     "listings": 23,
+     "variants": [
+      "180",
+      "200",
+      "B180",
+      "Edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-b-class",
+      "cars24": "mercedes-benz-b-class"
+     }
+    },
+    {
+     "name": "EQB",
+     "listings": 22,
+     "variants": [
+      "300 4MATIC",
+      "350 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqb",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG GLA 35",
+     "listings": 14,
+     "variants": [
+      "4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-gla-35",
+      "cars24": null
+     }
+    },
+    {
+     "name": "200",
+     "listings": 11,
+     "variants": [
+      "Diesel",
+      "Petrol"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-200",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG A35",
+     "listings": 11,
+     "variants": [
+      "4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-a35",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG GLE Coupe",
+     "listings": 11,
+     "variants": [
+      "53",
+      "53 4Matic Plus"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-gle-coupe",
+      "cars24": null
+     }
+    },
+    {
+     "name": "A-Class",
+     "listings": 10,
+     "variants": [
+      "180",
+      "200",
+      "edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-a-class",
+      "cars24": "mercedes-benz-a-class"
+     }
+    },
+    {
+     "name": "C-Class Cabriolet",
+     "listings": 10,
+     "variants": [
+      "300"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-c-class-cabriolet",
+      "cars24": null
+     }
+    },
+    {
+     "name": "EQS SUV",
+     "listings": 10,
+     "variants": [
+      "450 5 seater",
+      "580 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqs-suv",
+      "cars24": null
+     }
+    },
+    {
+     "name": "SLK-Class",
+     "listings": 10,
+     "variants": [
+      "200",
+      "350"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-slk-class",
+      "cars24": null
+     }
+    },
+    {
+     "name": "CLS",
+     "listings": 9,
+     "variants": [
+      "300d",
+      "320 CDI",
+      "350"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-cls",
+      "cars24": null
+     }
+    },
+    {
+     "name": "GLB",
+     "listings": 9,
+     "variants": [
+      "200",
+      "200 Progressive Line",
+      "220D",
+      "220d 4MATIC AMG Line"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-glb",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Maybach GLS",
+     "listings": 9,
+     "variants": [
+      "600",
+      "600 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-maybach-gls",
+      "cars24": null
+     }
+    },
+    {
+     "name": "EQE SUV",
+     "listings": 8,
+     "variants": [
+      "500 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqe-suv",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Maybach EQS SUV",
+     "listings": 7,
+     "variants": [
+      "680"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-maybach-eqs-suv",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG E53 PHEV",
+     "listings": 6,
+     "variants": [
+      "Performance Edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-e53-phev",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG SL55 Roadster",
+     "listings": 6,
+     "variants": [
+      "4MATIC Plus"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-sl55-roadster",
+      "cars24": null
+     }
+    },
+    {
+     "name": "CLE cabriolet",
+     "listings": 6,
+     "variants": [
+      "300 AMG Line"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-cle-cabriolet",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Maybach S-Class",
+     "listings": 5,
+     "variants": [
+      "S 580 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-maybach-s-class",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG E53 Cabriolet",
+     "listings": 4,
+     "variants": [
+      "4MATIC Plus"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-e53-cabriolet",
+      "cars24": null
+     }
+    },
+    {
+     "name": " AMG GT",
+     "listings": 3,
+     "variants": [
+      "R",
+      "S"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-gt",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG GT 63 S 4MATIC Plus",
+     "listings": 3,
+     "variants": [
+      "Limousine"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-gt-63-s-4matic-plus",
+      "cars24": null
+     }
+    },
+    {
+     "name": "EQA",
+     "listings": 3,
+     "variants": [
+      "250 Plus"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqa",
+      "cars24": null
+     }
+    },
+    {
+     "name": "C-Coupe",
+     "listings": 2,
+     "variants": [
+      "43"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-c-coupe",
+      "cars24": null
+     }
+    },
+    {
+     "name": "CLA EV",
+     "listings": 2,
+     "variants": [
+      "250 Plus"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-cla-ev",
+      "cars24": null
+     }
+    },
+    {
+     "name": "E-Class Cabriolet",
+     "listings": 2,
+     "variants": [
+      "E 400"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-e-class-cabriolet",
+      "cars24": null
+     }
+    },
+    {
+     "name": "EQC",
+     "listings": 2,
+     "variants": [
+      "400"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqc",
+      "cars24": null
+     }
+    },
+    {
+     "name": "SLC",
+     "listings": 2,
+     "variants": [
+      "43-amg"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-slc",
+      "cars24": null
+     }
+    },
+    {
+     "name": "190",
+     "listings": 1,
+     "variants": [
+      "110"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-190",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG A45 S",
+     "listings": 1,
+     "variants": [
+      "4matic-plus"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-a45-s",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG C 43",
+     "listings": 1,
+     "variants": [
+      "4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-c-43",
+      "cars24": null
+     }
+    },
+    {
+     "name": "AMG EQS",
+     "listings": 1,
+     "variants": [
+      "53 4MATIC Plus"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-eqs",
+      "cars24": null
+     }
+    },
+    {
+     "name": "MB-Class",
+     "listings": 1,
+     "variants": [
+      "100"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-mb-class",
+      "cars24": null
+     }
+    },
+    {
+     "name": "R-Class",
+     "listings": 1,
+     "variants": [
+      "350"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-r-class",
+      "cars24": null
+     }
+    },
+    {
+     "name": "SL",
+     "listings": 1,
+     "variants": [
+      "500"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-sl",
+      "cars24": null
+     }
+    },
+    {
+     "name": "W123",
+     "listings": 1,
+     "variants": [
+      "200"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-w123",
+      "cars24": null
+     }
+    },
+    {
+     "name": "GLA Class",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mercedes-benz-gla-class"
+     }
+    },
+    {
+     "name": "Glc Class",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mercedes-benz-glc-class"
+     }
+    },
+    {
+     "name": "CLA Class",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mercedes-benz-cla-class"
+     }
+    },
+    {
+     "name": "Ml Class",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mercedes-benz-ml-class"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Tata",
+   "listings": 2812,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Nexon",
+     "listings": 615,
+     "variants": [
+      "Creative",
+      "Creative Plus",
+      "Creative Plus (PS)",
+      "Creative Plus (S)",
+      "Fearless",
+      "Fearless (S)",
+      "Fearless Plus",
+      "Fearless Plus (PS)",
+      "Fearless Plus (S)",
+      "Fearless Plus (S) Purple",
+      "Fearless Plus A (PS)",
+      "Fearless Plus S",
+      "KRAZ",
+      "KRAZ Plus",
+      "Pure",
+      "Pure Plus",
+      "Pure Plus (S)",
+      "Pure S",
+      "Smart",
+      "Smart (O)",
+      "Smart Plus",
+      "Smart Plus (S)",
+      "XE",
+      "XM",
+      "XM (S)",
+      "XM Plus (S)",
+      "XMA",
+      "XMA (S)",
+      "XMA Plus (S)",
+      "XT",
+      "XT Plus",
+      "XZ",
+      "XZ Plus",
+      "XZ Plus (HS)",
+      "XZ Plus (L)",
+      "XZ Plus (O)",
+      "XZ Plus (Premium)",
+      "XZ Plus (S)",
+      "XZ Plus LUX",
+      "XZ Plus LUXS",
+      "XZA Plus",
+      "XZA Plus (HS)",
+      "XZA Plus (L)",
+      "XZA Plus (O)",
+      "XZA Plus (Premium)",
+      "XZA Plus (S)",
+      "XZA Plus LUXS"
+     ],
+     "slugs": {
+      "carwale": "tata-nexon",
+      "cars24": "tata-nexon"
+     }
+    },
+    {
+     "name": "Tiago",
+     "listings": 404,
+     "variants": [
+      "Creative",
+      "Creative Plus",
+      "Limited Edition",
+      "Pure",
+      "Wizz",
+      "XB",
+      "XE",
+      "XE (O)",
+      "XM",
+      "XM (O)",
+      "XT",
+      "XT (O)",
+      "XTA",
+      "XZ",
+      "XZ Plus",
+      "XZA",
+      "XZA Plus"
+     ],
+     "slugs": {
+      "carwale": "tata-tiago",
+      "cars24": "tata-tiago"
+     }
+    },
+    {
+     "name": "Harrier",
+     "listings": 294,
+     "variants": [
+      "Adventure",
+      "Adventure Plus",
+      "Adventure Plus A",
+      "Adventure X Plus",
+      "Fearless",
+      "Fearless Plus",
+      "Fearless Ultra",
+      "Fearless X Plus",
+      "Pure (O)",
+      "Pure Plus",
+      "Pure Plus (S)",
+      "Pure X",
+      "Pure X Dark Edition",
+      "Smart",
+      "XE",
+      "XM",
+      "XMA",
+      "XMS",
+      "XT",
+      "XT Plus",
+      "XTA Plus",
+      "XZ",
+      "XZ Plus",
+      "XZ Plus (O)",
+      "XZ S"
+     ],
+     "slugs": {
+      "carwale": "tata-harrier",
+      "cars24": "tata-harrier"
+     }
+    },
+    {
+     "name": "Altroz",
+     "listings": 236,
+     "variants": [
+      "Accomplished Plus S",
+      "Accomplished S",
+      "Creative",
+      "Creative S",
+      "Pure",
+      "Pure S",
+      "Racer R1",
+      "Racer R2",
+      "Racer R3",
+      "XE",
+      "XM",
+      "XM (S)",
+      "XM Plus",
+      "XM Plus (S)",
+      "XT",
+      "XZ",
+      "XZ (O)",
+      "XZ LUX",
+      "XZ Plus",
+      "XZ Plus (O) (S)",
+      "XZ Plus (S)",
+      "XZ Plus (S) LUX"
+     ],
+     "slugs": {
+      "carwale": "tata-altroz",
+      "cars24": "tata-altroz"
+     }
+    },
+    {
+     "name": "Safari",
+     "listings": 221,
+     "variants": [
+      "Accomplished",
+      "Accomplished Plus",
+      "Accomplished Ultra",
+      "Accomplished X Dark",
+      "Accomplished X Plus",
+      "Accomplished X Plus Dark",
+      "Adventure",
+      "Adventure Plus",
+      "Adventure Plus A",
+      "Adventure X Plus",
+      "Adventure X Plus Dark",
+      "EX",
+      "GX",
+      "LX",
+      "Pure",
+      "Pure (O)",
+      "Pure Plus",
+      "Smart (O)",
+      "VX",
+      "XM",
+      "XMA",
+      "XMAS",
+      "XMS",
+      "XT",
+      "XT Plus",
+      "XTA Plus",
+      "XZ",
+      "XZ Plus",
+      "XZ Plus 6 S",
+      "XZA",
+      "XZA Plus",
+      "XZA Plus 6S",
+      "XZA Plus Adventure"
+     ],
+     "slugs": {
+      "carwale": "tata-safari",
+      "cars24": "tata-safari"
+     }
+    },
+    {
+     "name": "Punch",
+     "listings": 217,
+     "variants": [
+      "Accomplished",
+      "Accomplished Plus",
+      "Accomplished Plus (S)",
+      "Adventure",
+      "Adventure (S)",
+      "Adventure Plus",
+      "Creative",
+      "Creative Plus",
+      "Pure",
+      "Pure (O)",
+      "Pure Plus"
+     ],
+     "slugs": {
+      "carwale": "tata-punch",
+      "cars24": "tata-punch"
+     }
+    },
+    {
+     "name": "Nexon EV",
+     "listings": 186,
+     "variants": [
+      "Creative",
+      "Creative Plus",
+      "Empowered",
+      "Empowered Plus",
+      "Fearless",
+      "Fearless Plus",
+      "Fearless Plus S",
+      "XM",
+      "XZ Plus",
+      "XZ Plus LUX",
+      "XZ Plus Lux"
+     ],
+     "slugs": {
+      "carwale": "tata-nexon-ev",
+      "cars24": "tata-nexon-ev"
+     }
+    },
+    {
+     "name": "Tigor",
+     "listings": 149,
+     "variants": [
+      "XE",
+      "XM",
+      "XMA",
+      "XT",
+      "XTA",
+      "XZ",
+      "XZ (O)",
+      "XZ Plus",
+      "XZ+",
+      "XZA",
+      "XZA+"
+     ],
+     "slugs": {
+      "carwale": "tata-tigor",
+      "cars24": "tata-tigor"
+     }
+    },
+    {
+     "name": "Hexa",
+     "listings": 87,
+     "variants": [
+      "XE",
+      "XM",
+      "XM Plus",
+      "XMA",
+      "XT",
+      "XTA"
+     ],
+     "slugs": {
+      "carwale": "tata-hexa",
+      "cars24": "tata-hexa"
+     }
+    },
+    {
+     "name": "Nano",
+     "listings": 61,
+     "variants": [
+      "Base",
+      "CX",
+      "LX",
+      "Twist XE",
+      "Twist XT",
+      "Twist XTA",
+      "XM",
+      "XTA"
+     ],
+     "slugs": {
+      "carwale": "tata-nano",
+      "cars24": "tata-nano"
+     }
+    },
+    {
+     "name": "Zest",
+     "listings": 58,
+     "variants": [
+      "XE",
+      "XM",
+      "XMA",
+      "XMS",
+      "XT"
+     ],
+     "slugs": {
+      "carwale": "tata-zest",
+      "cars24": "tata-zest"
+     }
+    },
+    {
+     "name": "Tiago EV",
+     "listings": 52,
+     "variants": [
+      "XE",
+      "XT",
+      "XZ Plus",
+      "XZ Plus Tech"
+     ],
+     "slugs": {
+      "carwale": "tata-tiago-ev",
+      "cars24": "tata-tiago-ev"
+     }
+    },
+    {
+     "name": "Curvv ICE",
+     "listings": 46,
+     "variants": [
+      "Accomplished Plus A",
+      "Accomplished S",
+      "Creative",
+      "Creative Plus S",
+      "Creative S",
+      "Pure Plus",
+      "Pure Plus S",
+      "Smart"
+     ],
+     "slugs": {
+      "carwale": "tata-curvv-ice",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Tigor EV",
+     "listings": 44,
+     "variants": [
+      "XE",
+      "XM",
+      "XM Plus",
+      "XT",
+      "XT Plus",
+      "XZ Plus",
+      "XZ Plus LUX"
+     ],
+     "slugs": {
+      "carwale": "tata-tigor-ev",
+      "cars24": "tata-tigor-ev"
+     }
+    },
+    {
+     "name": "Punch EV",
+     "listings": 22,
+     "variants": [
+      "Adventure",
+      "Adventure S",
+      "Empowered Plus",
+      "Empowered Plus S",
+      "Empowered S"
+     ],
+     "slugs": {
+      "carwale": "tata-punch-ev",
+      "cars24": "tata-punch-ev"
+     }
+    },
+    {
+     "name": "Sierra",
+     "listings": 22,
+     "variants": [
+      "Accomplished Plus",
+      "Adventure Plus",
+      "Pure",
+      "Pure Plus",
+      "Pure Plus L",
+      "Smart Plus"
+     ],
+     "slugs": {
+      "carwale": "tata-sierra",
+      "cars24": "tata-sierra"
+     }
+    },
+    {
+     "name": "Manza",
+     "listings": 13,
+     "variants": [
+      "Aqua",
+      "Aura",
+      "Aura Plus",
+      "Elan",
+      "VX"
+     ],
+     "slugs": {
+      "carwale": "tata-manza",
+      "cars24": "tata-manza"
+     }
+    },
+    {
+     "name": "Vista",
+     "listings": 13,
+     "variants": [
+      "Aqua",
+      "Aura Plus",
+      "LX",
+      "VX"
+     ],
+     "slugs": {
+      "carwale": "tata-vista",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Curvv EV",
+     "listings": 12,
+     "variants": [
+      "Accomplished",
+      "Accomplished Plus (S)",
+      "Empowered Plus",
+      "Empowered Plus A"
+     ],
+     "slugs": {
+      "carwale": "tata-curvv-ev",
+      "cars24": "tata-curvv-ev"
+     }
+    },
+    {
+     "name": "Harrier EV",
+     "listings": 12,
+     "variants": [
+      "Adventure",
+      "Adventure S",
+      "Empowered",
+      "Fearless Plus"
+     ],
+     "slugs": {
+      "carwale": "tata-harrier-ev",
+      "cars24": "tata-harrier-ev"
+     }
+    },
+    {
+     "name": "Indica",
+     "listings": 9,
+     "variants": [
+      "DL",
+      "DLG",
+      "LGI",
+      "LS",
+      "LX"
+     ],
+     "slugs": {
+      "carwale": "tata-indica",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Bolt",
+     "listings": 8,
+     "variants": [
+      "XE",
+      "XM",
+      "XMS",
+      "XT"
+     ],
+     "slugs": {
+      "carwale": "tata-bolt",
+      "cars24": "tata-bolt"
+     }
+    },
+    {
+     "name": "Indigo",
+     "listings": 7,
+     "variants": [
+      "GLS",
+      "GLX",
+      "LX"
+     ],
+     "slugs": {
+      "carwale": "tata-indigo",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Tiago NRG",
+     "listings": 6,
+     "variants": [
+      "Diesel",
+      "Petrol"
+     ],
+     "slugs": {
+      "carwale": "tata-tiago-nrg",
+      "cars24": "tata-tiago-nrg"
+     }
+    },
+    {
+     "name": "B-class",
+     "listings": 5,
+     "variants": [],
+     "slugs": {
+      "carwale": "tata-b-class",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Aria",
+     "listings": 4,
+     "variants": [
+      "Pleasure",
+      "Prestige",
+      "Pride",
+      "Pure LX"
+     ],
+     "slugs": {
+      "carwale": "tata-aria",
+      "cars24": "tata-aria"
+     }
+    },
+    {
+     "name": "Grande",
+     "listings": 3,
+     "variants": [
+      "CX",
+      "EX"
+     ],
+     "slugs": {
+      "carwale": "tata-grande",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Estate",
+     "listings": 2,
+     "variants": [
+      "Std"
+     ],
+     "slugs": {
+      "carwale": "tata-estate",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Sierra EV",
+     "listings": 1,
+     "variants": [
+      "Adventure"
+     ],
+     "slugs": {
+      "carwale": "tata-sierra-ev",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Sumo",
+     "listings": 1,
+     "variants": [
+      "EX"
+     ],
+     "slugs": {
+      "carwale": "tata-sumo",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Tigor JTP",
+     "listings": 1,
+     "variants": [
+      "Base"
+     ],
+     "slugs": {
+      "carwale": "tata-tigor-jtp",
+      "cars24": "tata-tigor-jtp"
+     }
+    },
+    {
+     "name": "Xenon",
+     "listings": 1,
+     "variants": [
+      "EX"
+     ],
+     "slugs": {
+      "carwale": "tata-xenon",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Curvv",
+     "listings": 8,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-curvv"
+     }
+    },
+    {
+     "name": "Indica Vista",
+     "listings": 4,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-indica-vista"
+     }
+    },
+    {
+     "name": "Venture",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-venture"
+     }
+    },
+    {
+     "name": "Tigor Buzz",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-tigor-buzz"
+     }
+    },
+    {
+     "name": "Sumo Gold",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-sumo-gold"
+     }
+    },
+    {
+     "name": "Indigo ECS",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-indigo-ecs"
+     }
+    },
+    {
+     "name": "Indigo CS",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-indigo-cs"
+     }
+    },
+    {
+     "name": "Indica EV2",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-indica-ev2"
+     }
+    },
+    {
+     "name": "Tiago Jtp",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-tiago-jtp"
+     }
+    },
+    {
+     "name": "Indica V2",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-indica-v2"
+     }
+    },
+    {
+     "name": "Movus",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-movus"
+     }
+    },
+    {
+     "name": "Safari Storme",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-safari-storme"
+     }
+    },
+    {
+     "name": "Magic",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "tata-magic"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Mahindra",
+   "listings": 2542,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Thar",
+     "listings": 561,
+     "variants": [
+      "AC",
+      "AX",
+      "AX (O)",
+      "Base",
+      "LX",
+      "LXT"
+     ],
+     "slugs": {
+      "carwale": "mahindra-thar",
+      "cars24": "mahindra-thar"
+     }
+    },
+    {
+     "name": "XUV500",
+     "listings": 437,
+     "variants": [
+      "Sportz",
+      "W10",
+      "W11",
+      "W11 (O)",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W8",
+      "W9",
+      "Xclusive"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xuv500",
+      "cars24": "mahindra-xuv500"
+     }
+    },
+    {
+     "name": "XUV700",
+     "listings": 425,
+     "variants": [
+      "AX3",
+      "AX5",
+      "AX5 Select",
+      "AX7",
+      "AX7 Luxury Pack",
+      "MX"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xuv700",
+      "cars24": "mahindra-xuv700"
+     }
+    },
+    {
+     "name": "Scorpio N",
+     "listings": 203,
+     "variants": [
+      "Z2",
+      "Z4",
+      "Z6",
+      "Z8",
+      "Z8 L",
+      "Z8 S",
+      "Z8 T"
+     ],
+     "slugs": {
+      "carwale": "mahindra-scorpio-n",
+      "cars24": "mahindra-scorpio-n"
+     }
+    },
+    {
+     "name": "XUV300",
+     "listings": 160,
+     "variants": [
+      "W4",
+      "W6",
+      "W8",
+      "W8 (O)",
+      "W8(O)"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xuv300",
+      "cars24": "mahindra-xuv300"
+     }
+    },
+    {
+     "name": "Scorpio",
+     "listings": 138,
+     "variants": [
+      "2.6",
+      "4WD",
+      "Adventure LE",
+      "EX",
+      "LX",
+      "M2DI",
+      "S",
+      "S10",
+      "S11",
+      "S3",
+      "S4 Plus",
+      "S5",
+      "S6 Plus",
+      "S7",
+      "S8",
+      "S9",
+      "SLE",
+      "SLX",
+      "VLS",
+      "VLX",
+      "slx"
+     ],
+     "slugs": {
+      "carwale": "mahindra-scorpio",
+      "cars24": "mahindra-scorpio"
+     }
+    },
+    {
+     "name": "Thar Roxx",
+     "listings": 106,
+     "variants": [
+      "AX3 L",
+      "AX5 L",
+      "AX7 L",
+      "MX1",
+      "MX3",
+      "MX5",
+      "Star Edition"
+     ],
+     "slugs": {
+      "carwale": "mahindra-thar-roxx",
+      "cars24": "mahindra-thar-roxx"
+     }
+    },
+    {
+     "name": "TUV300",
+     "listings": 71,
+     "variants": [
+      "T10",
+      "T10 (O)",
+      "T4",
+      "T4 Plus",
+      "T6",
+      "T6 Plus",
+      "T8"
+     ],
+     "slugs": {
+      "carwale": "mahindra-tuv300",
+      "cars24": "mahindra-tuv300"
+     }
+    },
+    {
+     "name": "XUV 3XO",
+     "listings": 56,
+     "variants": [
+      "AX5",
+      "AX5L",
+      "AX7",
+      "AX7L",
+      "MX1",
+      "MX2",
+      "MX2 Pro",
+      "MX3",
+      "MX3 Pro",
+      "REVX A",
+      "REVX M (O)"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xuv-3xo",
+      "cars24": "mahindra-xuv-3xo"
+     }
+    },
+    {
+     "name": "Bolero",
+     "listings": 51,
+     "variants": [
+      "B4",
+      "B6",
+      "B6 (O)",
+      "Camper",
+      "DI AC",
+      "N10",
+      "N8",
+      "Power Plus SLE",
+      "Power Plus SLX",
+      "Power Plus ZLX",
+      "SLE",
+      "SLX",
+      "XL",
+      "ZLX"
+     ],
+     "slugs": {
+      "carwale": "mahindra-bolero",
+      "cars24": "mahindra-bolero"
+     }
+    },
+    {
+     "name": "KUV100",
+     "listings": 51,
+     "variants": [
+      "K2",
+      "K2 Plus",
+      "K2 Plus D",
+      "K4",
+      "K4 Plus",
+      "K6",
+      "K6 Plus",
+      "K6+",
+      "K8"
+     ],
+     "slugs": {
+      "carwale": "mahindra-kuv100",
+      "cars24": "mahindra-kuv100"
+     }
+    },
+    {
+     "name": "Marazzo",
+     "listings": 50,
+     "variants": [
+      "M2",
+      "M4",
+      "M6",
+      "M6 Plus",
+      "M8"
+     ],
+     "slugs": {
+      "carwale": "mahindra-marazzo",
+      "cars24": "mahindra-marazzo"
+     }
+    },
+    {
+     "name": "Be 6",
+     "listings": 44,
+     "variants": [
+      "Batman Edition",
+      "Formula E",
+      "Pack One",
+      "Pack One Above",
+      "Pack Three",
+      "Pack Three Select",
+      "Pack Two",
+      "Sporteq"
+     ],
+     "slugs": {
+      "carwale": "mahindra-be-6",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Alturas G4",
+     "listings": 34,
+     "variants": [
+      "2WD",
+      "4WD"
+     ],
+     "slugs": {
+      "carwale": "mahindra-alturas-g4",
+      "cars24": "mahindra-alturas-g4"
+     }
+    },
+    {
+     "name": "XEV 9e",
+     "listings": 32,
+     "variants": [
+      "Pack One",
+      "Pack Three",
+      "Pack Three Select",
+      "Pack Two"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xev-9e",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Bolero Neo",
+     "listings": 20,
+     "variants": [
+      "N10 (O)",
+      "N10 R",
+      "N4",
+      "N8"
+     ],
+     "slugs": {
+      "carwale": "mahindra-bolero-neo",
+      "cars24": "mahindra-bolero-neo"
+     }
+    },
+    {
+     "name": "XUV 7XO",
+     "listings": 19,
+     "variants": [
+      "AX7",
+      "AX7 L",
+      "AX7 T"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xuv-7xo",
+      "cars24": "mahindra-xuv-7xo"
+     }
+    },
+    {
+     "name": "XUV400",
+     "listings": 18,
+     "variants": [
+      "EL PRO"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xuv400",
+      "cars24": "mahindra-xuv400"
+     }
+    },
+    {
+     "name": "Xylo",
+     "listings": 18,
+     "variants": [
+      "D2",
+      "D4",
+      "E4",
+      "E8",
+      "Edition",
+      "H8",
+      "H9"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xylo",
+      "cars24": "mahindra-xylo"
+     }
+    },
+    {
+     "name": "Quanto",
+     "listings": 12,
+     "variants": [
+      "C4",
+      "C6",
+      "C8"
+     ],
+     "slugs": {
+      "carwale": "mahindra-quanto",
+      "cars24": "mahindra-quanto"
+     }
+    },
+    {
+     "name": "XEV9S",
+     "listings": 7,
+     "variants": [
+      "Pack Three",
+      "Pack Three Above",
+      "Pack Two Above"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xev9s",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Jeep",
+     "listings": 6,
+     "variants": [
+      "CJ 500 D",
+      "CL 550 MDI",
+      "Classic",
+      "MM 540"
+     ],
+     "slugs": {
+      "carwale": "mahindra-jeep",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Logan/Verito",
+     "listings": 6,
+     "variants": [
+      "D2",
+      "D4",
+      "D6",
+      "D6 Executive"
+     ],
+     "slugs": {
+      "carwale": "mahindra-logan-verito",
+      "cars24": null
+     }
+    },
+    {
+     "name": "e2o Plus",
+     "listings": 6,
+     "variants": [
+      "P4",
+      "P6"
+     ],
+     "slugs": {
+      "carwale": "mahindra-e2o-plus",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Armada",
+     "listings": 4,
+     "variants": [
+      "ac",
+      "grand"
+     ],
+     "slugs": {
+      "carwale": "mahindra-armada",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Bolero Neo Plus",
+     "listings": 3,
+     "variants": [
+      "N10 (O)",
+      "P10"
+     ],
+     "slugs": {
+      "carwale": "mahindra-bolero-neo-plus",
+      "cars24": "mahindra-bolero-neo-plus"
+     }
+    },
+    {
+     "name": "TUV300 PLUS",
+     "listings": 2,
+     "variants": [],
+     "slugs": {
+      "carwale": "mahindra-tuv300-plus",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Marshal",
+     "listings": 1,
+     "variants": [
+      "DI"
+     ],
+     "slugs": {
+      "carwale": "mahindra-marshal",
+      "cars24": null
+     }
+    },
+    {
+     "name": "NuvoSport",
+     "listings": 1,
+     "variants": [
+      "N8"
+     ],
+     "slugs": {
+      "carwale": "mahindra-nuvosport",
+      "cars24": "mahindra-nuvosport"
+     }
+    },
+    {
+     "name": "Kuv 100 Nxt",
+     "listings": 2,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-kuv-100-nxt"
+     }
+    },
+    {
+     "name": "Verito Vibe CS",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-verito-vibe-cs"
+     }
+    },
+    {
+     "name": "Verito",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-verito"
+     }
+    },
+    {
+     "name": "BE 6e",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-be-6e"
+     }
+    },
+    {
+     "name": "E2O",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-e2o"
+     }
+    },
+    {
+     "name": "E Verito",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-e-verito"
+     }
+    },
+    {
+     "name": "Xuv 3Xo Ev",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-xuv-3xo-ev"
+     }
+    },
+    {
+     "name": "Scorpio Classic",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-scorpio-classic"
+     }
+    },
+    {
+     "name": "Supro",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-supro"
+     }
+    },
+    {
+     "name": "Tuv 300 Plus",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-tuv-300-plus"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Honda",
+   "listings": 2270,
+   "luxury": false,
+   "models": [
+    {
+     "name": "City",
+     "listings": 948,
+     "variants": [
+      "Anniversary",
+      "CVT",
+      "Corporate",
+      "DX",
+      "E",
+      "EXi",
+      "GXi",
+      "S",
+      "SV",
+      "SV Edge",
+      "V",
+      "V (AVN)",
+      "VTEC",
+      "VX",
+      "VX (O)",
+      "VX (O) BL",
+      "ZX"
+     ],
+     "slugs": {
+      "carwale": "honda-city",
+      "cars24": "honda-city"
+     }
+    },
+    {
+     "name": "Amaze",
+     "listings": 462,
+     "variants": [
+      "Ace",
+      "E",
+      "E Opt",
+      "EX",
+      "Exclusive",
+      "S",
+      "S Opt",
+      "S Plus",
+      "SX",
+      "V",
+      "VX",
+      "VX (O)",
+      "ZX"
+     ],
+     "slugs": {
+      "carwale": "honda-amaze",
+      "cars24": "honda-amaze"
+     }
+    },
+    {
+     "name": "Jazz",
+     "listings": 241,
+     "variants": [
+      "Active",
+      "E",
+      "Edition",
+      "S",
+      "SV",
+      "Select",
+      "V",
+      "VX",
+      "X",
+      "ZX"
+     ],
+     "slugs": {
+      "carwale": "honda-jazz",
+      "cars24": "honda-jazz"
+     }
+    },
+    {
+     "name": "Brio",
+     "listings": 155,
+     "variants": [
+      "E",
+      "EX",
+      "S",
+      "S (O)MT",
+      "S(O)",
+      "S(O)MT",
+      "V",
+      "VX",
+      "VX (O)"
+     ],
+     "slugs": {
+      "carwale": "honda-brio",
+      "cars24": "honda-brio"
+     }
+    },
+    {
+     "name": "WR-V",
+     "listings": 147,
+     "variants": [
+      "Edge",
+      "Edge Plus",
+      "S",
+      "S Alive",
+      "SV",
+      "VX"
+     ],
+     "slugs": {
+      "carwale": "honda-wr-v",
+      "cars24": "honda-wr-v"
+     }
+    },
+    {
+     "name": "Elevate",
+     "listings": 62,
+     "variants": [
+      "SV",
+      "V",
+      "VX",
+      "ZX"
+     ],
+     "slugs": {
+      "carwale": "honda-elevate",
+      "cars24": "honda-elevate"
+     }
+    },
+    {
+     "name": "CR-V",
+     "listings": 55,
+     "variants": [
+      "1.6",
+      "2.0",
+      "2.4",
+      "2WD",
+      "AT"
+     ],
+     "slugs": {
+      "carwale": "honda-cr-v",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Civic",
+     "listings": 54,
+     "variants": [
+      "1.8S",
+      "1.8V",
+      "E",
+      "S",
+      "Sport",
+      "V",
+      "VX",
+      "ZX"
+     ],
+     "slugs": {
+      "carwale": "honda-civic",
+      "cars24": "honda-civic"
+     }
+    },
+    {
+     "name": "BR-V",
+     "listings": 51,
+     "variants": [
+      "E",
+      "S",
+      "V",
+      "VX"
+     ],
+     "slugs": {
+      "carwale": "honda-br-v",
+      "cars24": "honda-br-v"
+     }
+    },
+    {
+     "name": "Mobilio",
+     "listings": 46,
+     "variants": [
+      "E",
+      "RS",
+      "RS(O)",
+      "S",
+      "V",
+      "V (O)"
+     ],
+     "slugs": {
+      "carwale": "honda-mobilio",
+      "cars24": "honda-mobilio"
+     }
+    },
+    {
+     "name": "Accord",
+     "listings": 34,
+     "variants": [
+      "2.4",
+      "3.0",
+      "3.0 V6",
+      "EX",
+      "Elegance",
+      "Inspire"
+     ],
+     "slugs": {
+      "carwale": "honda-accord",
+      "cars24": "honda-accord"
+     }
+    },
+    {
+     "name": "City Hybrid eHEV",
+     "listings": 15,
+     "variants": [
+      "ZX"
+     ],
+     "slugs": {
+      "carwale": "honda-city-hybrid-ehev",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Crv",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "honda-crv"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Kia",
+   "listings": 1895,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Seltos",
+     "listings": 903,
+     "variants": [
+      "Anniversary Edition",
+      "GTK",
+      "GTX",
+      "GTX (A)",
+      "GTX (O)",
+      "GTX Plus",
+      "GTX Plus (S)",
+      "HTE",
+      "HTE (O)",
+      "HTK",
+      "HTK (O)",
+      "HTK Plus",
+      "HTK Plus (O)",
+      "HTX",
+      "HTX (A)",
+      "HTX (O)",
+      "HTX Plus",
+      "X Line",
+      "X Line (S)"
+     ],
+     "slugs": {
+      "carwale": "kia-seltos",
+      "cars24": "kia-seltos"
+     }
+    },
+    {
+     "name": "Sonet",
+     "listings": 451,
+     "variants": [
+      "Anniversary Edition",
+      "Edition",
+      "GTX",
+      "GTX Plus",
+      "Gravity",
+      "HTE",
+      "HTE (O)",
+      "HTK",
+      "HTK (O)",
+      "HTK Plus",
+      "HTK Plus (O)",
+      "HTX",
+      "HTX Plus",
+      "X Line"
+     ],
+     "slugs": {
+      "carwale": "kia-sonet",
+      "cars24": "kia-sonet"
+     }
+    },
+    {
+     "name": "Carens",
+     "listings": 271,
+     "variants": [
+      "Gravity",
+      "Luxury",
+      "Luxury (O)",
+      "Luxury Plus",
+      "Premium",
+      "Premium (O)",
+      "Prestige",
+      "Prestige (O)",
+      "Prestige Plus",
+      "Prestige Plus (O)",
+      "X Line"
+     ],
+     "slugs": {
+      "carwale": "kia-carens",
+      "cars24": "kia-carens"
+     }
+    },
+    {
+     "name": "Carnival",
+     "listings": 179,
+     "variants": [
+      "Limousine",
+      "Limousine Plus",
+      "Premium",
+      "Prestige"
+     ],
+     "slugs": {
+      "carwale": "kia-carnival",
+      "cars24": "kia-carnival"
+     }
+    },
+    {
+     "name": "Syros",
+     "listings": 50,
+     "variants": [
+      "HTK",
+      "HTK (O)",
+      "HTK EX",
+      "HTK Plus",
+      "HTX",
+      "HTX Plus",
+      "HTX Plus (O)"
+     ],
+     "slugs": {
+      "carwale": "kia-syros",
+      "cars24": "kia-syros"
+     }
+    },
+    {
+     "name": "Carens Clavis",
+     "listings": 23,
+     "variants": [
+      "HTE (O)",
+      "HTE EX",
+      "HTK",
+      "HTK Plus",
+      "HTX",
+      "HTX Plus"
+     ],
+     "slugs": {
+      "carwale": "kia-carens-clavis",
+      "cars24": "kia-carens-clavis"
+     }
+    },
+    {
+     "name": "EV6",
+     "listings": 17,
+     "variants": [
+      "GT Line",
+      "GT Line AWD"
+     ],
+     "slugs": {
+      "carwale": "kia-ev6",
+      "cars24": "kia-ev6"
+     }
+    },
+    {
+     "name": "EV9",
+     "listings": 1,
+     "variants": [
+      "GT-Line"
+     ],
+     "slugs": {
+      "carwale": "kia-ev9",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Carens Clavis EV",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "kia-carens-clavis-ev"
+     }
+    }
+   ]
+  },
+  {
+   "name": "BMW",
+   "listings": 1817,
+   "luxury": true,
+   "models": [
+    {
+     "name": "X1",
+     "listings": 357,
+     "variants": [
+      "Edition",
+      "Expedition",
+      "M Sport",
+      "SportX",
+      "sDrive",
+      "sDrive18d M Sport",
+      "sDrive18i M Sport",
+      "sDrive18i xLine",
+      "xLine"
+     ],
+     "slugs": {
+      "carwale": "bmw-x1",
+      "cars24": "bmw-x1"
+     }
+    },
+    {
+     "name": "5-Series",
+     "listings": 216,
+     "variants": [
+      "520d",
+      "520i",
+      "523i",
+      "525d",
+      "525i",
+      "530d",
+      "530i",
+      "535d",
+      "Edition"
+     ],
+     "slugs": {
+      "carwale": "bmw-5-series",
+      "cars24": "bmw-5-series"
+     }
+    },
+    {
+     "name": "X5",
+     "listings": 160,
+     "variants": [
+      "3.0",
+      "Expedition",
+      "M Sport",
+      "Pure Experience",
+      "SAV",
+      "SportX Plus",
+      "xDrive",
+      "xDrive30d M Sport",
+      "xDrive30d xLine",
+      "xDrive40i M Sport",
+      "xDrive40i xLine",
+      "xLine"
+     ],
+     "slugs": {
+      "carwale": "bmw-x5",
+      "cars24": "bmw-x5"
+     }
+    },
+    {
+     "name": "X3",
+     "listings": 158,
+     "variants": [
+      "2.5si",
+      "Expedition",
+      "Luxury Edition",
+      "Luxury Line",
+      "M Sport",
+      "SportX",
+      "xDrive",
+      "xDrive20",
+      "xDrive20d",
+      "xDrive20d M Sport",
+      "xDrive30i M Sport",
+      "xLine"
+     ],
+     "slugs": {
+      "carwale": "bmw-x3",
+      "cars24": "bmw-x3"
+     }
+    },
+    {
+     "name": "7-Series",
+     "listings": 122,
+     "variants": [
+      "730Ld",
+      "740Li",
+      "740d",
+      "740i",
+      "750Li"
+     ],
+     "slugs": {
+      "carwale": "bmw-7-series",
+      "cars24": "bmw-7-series"
+     }
+    },
+    {
+     "name": "3-Series",
+     "listings": 107,
+     "variants": [
+      "320d",
+      "320i",
+      "325i",
+      "325tds",
+      "328i",
+      "330Li M Sport",
+      "330i",
+      "Edition"
+     ],
+     "slugs": {
+      "carwale": "bmw-3-series",
+      "cars24": "bmw-3-series"
+     }
+    },
+    {
+     "name": "X7",
+     "listings": 105,
+     "variants": [
+      "DEP Sgnature",
+      "M Sport",
+      "xDrive30d DPE",
+      "xDrive40d",
+      "xDrive40i"
+     ],
+     "slugs": {
+      "carwale": "bmw-x7",
+      "cars24": null
+     }
+    },
+    {
+     "name": "6-Series GT",
+     "listings": 99,
+     "variants": [
+      "620d",
+      "630d",
+      "630i"
+     ],
+     "slugs": {
+      "carwale": "bmw-6-series-gt",
+      "cars24": null
+     }
+    },
+    {
+     "name": "3 Series Gran Limousine",
+     "listings": 94,
+     "variants": [
+      "320Ld",
+      "320Ld M Sport",
+      "330Li",
+      "330Li M Sport"
+     ],
+     "slugs": {
+      "carwale": "bmw-3-series-gran-limousine",
+      "cars24": "bmw-3-series-gran-limousine"
+     }
+    },
+    {
+     "name": "3 Series GT",
+     "listings": 74,
+     "variants": [
+      "320d",
+      "330i"
+     ],
+     "slugs": {
+      "carwale": "bmw-3-series-gt",
+      "cars24": null
+     }
+    },
+    {
+     "name": "M340i",
+     "listings": 62,
+     "variants": [
+      "xDrive"
+     ],
+     "slugs": {
+      "carwale": "bmw-m340i",
+      "cars24": null
+     }
+    },
+    {
+     "name": "2 Series Gran Coupe",
+     "listings": 45,
+     "variants": [
+      "218 M Sport",
+      "220d M Sport",
+      "220d Sportline",
+      "220i M Sport"
+     ],
+     "slugs": {
+      "carwale": "bmw-2-series-gran-coupe",
+      "cars24": "bmw-2-series-gran-coupe"
+     }
+    },
+    {
+     "name": "iX",
+     "listings": 36,
+     "variants": [
+      "xDrive 40",
+      "xDrive 50"
+     ],
+     "slugs": {
+      "carwale": "bmw-ix",
+      "cars24": null
+     }
+    },
+    {
+     "name": "X4",
+     "listings": 34,
+     "variants": [
+      "Black Shadow Edition",
+      "M Sport X",
+      "Silver Shadow Edition"
+     ],
+     "slugs": {
+      "carwale": "bmw-x4",
+      "cars24": null
+     }
+    },
+    {
+     "name": "i7",
+     "listings": 34,
+     "variants": [
+      "eDrive50",
+      "xDrive60"
+     ],
+     "slugs": {
+      "carwale": "bmw-i7",
+      "cars24": null
+     }
+    },
+    {
+     "name": "5-Series LWB",
+     "listings": 30,
+     "variants": [
+      "530Li"
+     ],
+     "slugs": {
+      "carwale": "bmw-5-series-lwb",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Z4",
+     "listings": 24,
+     "variants": [
+      "Coupe",
+      "M 40i",
+      "sDrive 20i",
+      "sDrive 35i"
+     ],
+     "slugs": {
+      "carwale": "bmw-z4",
+      "cars24": null
+     }
+    },
+    {
+     "name": "X6",
+     "listings": 19,
+     "variants": [
+      "30d",
+      "M Coupe",
+      "M Sport"
+     ],
+     "slugs": {
+      "carwale": "bmw-x6",
+      "cars24": null
+     }
+    },
+    {
+     "name": "XM",
+     "listings": 10,
+     "variants": [
+      "Plug-in Hybrid"
+     ],
+     "slugs": {
+      "carwale": "bmw-xm",
+      "cars24": null
+     }
+    },
+    {
+     "name": "iX1",
+     "listings": 10,
+     "variants": [
+      "eDrive20L",
+      "xDrive30 M Sport"
+     ],
+     "slugs": {
+      "carwale": "bmw-ix1",
+      "cars24": null
+     }
+    },
+    {
+     "name": "M2",
+     "listings": 5,
+     "variants": [
+      "3.0",
+      "Competition"
+     ],
+     "slugs": {
+      "carwale": "bmw-m2",
+      "cars24": null
+     }
+    },
+    {
+     "name": "1-Series",
+     "listings": 4,
+     "variants": [
+      "Hatchback",
+      "Sport Line"
+     ],
+     "slugs": {
+      "carwale": "bmw-1-series",
+      "cars24": "bmw-1-series"
+     }
+    },
+    {
+     "name": "6-Series",
+     "listings": 4,
+     "variants": [
+      "640d",
+      "650i"
+     ],
+     "slugs": {
+      "carwale": "bmw-6-series",
+      "cars24": "bmw-6-series"
+     }
+    },
+    {
+     "name": "M5",
+     "listings": 3,
+     "variants": [
+      "4.4",
+      "Competition",
+      "Sedan"
+     ],
+     "slugs": {
+      "carwale": "bmw-m5",
+      "cars24": null
+     }
+    },
+    {
+     "name": "M3",
+     "listings": 1,
+     "variants": [
+      "Sedan"
+     ],
+     "slugs": {
+      "carwale": "bmw-m3",
+      "cars24": null
+     }
+    },
+    {
+     "name": "M4",
+     "listings": 1,
+     "variants": [
+      "Competition"
+     ],
+     "slugs": {
+      "carwale": "bmw-m4",
+      "cars24": null
+     }
+    },
+    {
+     "name": "M6",
+     "listings": 1,
+     "variants": [
+      "Coupe"
+     ],
+     "slugs": {
+      "carwale": "bmw-m6",
+      "cars24": null
+     }
+    },
+    {
+     "name": "X3 M40i",
+     "listings": 1,
+     "variants": [
+      "xDrive"
+     ],
+     "slugs": {
+      "carwale": "bmw-x3-m40i",
+      "cars24": null
+     }
+    },
+    {
+     "name": "i8",
+     "listings": 1,
+     "variants": [
+      "Hybrid"
+     ],
+     "slugs": {
+      "carwale": "bmw-i8",
+      "cars24": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "Volkswagen",
+   "listings": 1508,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Polo",
+     "listings": 562,
+     "variants": [
+      "1.2 TDI",
+      "Allstar",
+      "Comfortline",
+      "Comfortline Plus",
+      "ComfortlineL",
+      "GT",
+      "GT Sport",
+      "Highline",
+      "Highline Exquisite",
+      "Highline Plus",
+      "Legend",
+      "MPI",
+      "Pace",
+      "SRL",
+      "TDI",
+      "Trendline",
+      "TrendlineL"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-polo",
+      "cars24": "volkswagen-polo"
+     }
+    },
+    {
+     "name": "Vento",
+     "listings": 271,
+     "variants": [
+      "Allstar",
+      "Comfortline",
+      "Highline",
+      "Highline Plus",
+      "TSI",
+      "Trendline"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-vento",
+      "cars24": "volkswagen-vento"
+     }
+    },
+    {
+     "name": "Taigun",
+     "listings": 245,
+     "variants": [
+      "Comfortline",
+      "First Anniversary",
+      "GT",
+      "GT Line",
+      "GT Plus",
+      "GT Plus Sport",
+      "Highline",
+      "Highline Plus",
+      "Topline"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-taigun",
+      "cars24": "volkswagen-taigun"
+     }
+    },
+    {
+     "name": "Virtus",
+     "listings": 163,
+     "variants": [
+      "Comfortline",
+      "GT",
+      "GT Edge",
+      "GT Line",
+      "GT Plus",
+      "Highline",
+      "Highline Plus",
+      "Topline"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-virtus",
+      "cars24": "volkswagen-virtus"
+     }
+    },
+    {
+     "name": "Ameo",
+     "listings": 95,
+     "variants": [
+      "CUP",
+      "Comfortline",
+      "Comfortline Plus",
+      "Highline",
+      "Highline Plus",
+      "Trendline",
+      "TrendlineL"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-ameo",
+      "cars24": "volkswagen-ameo"
+     }
+    },
+    {
+     "name": "Tiguan",
+     "listings": 66,
+     "variants": [
+      "Comfortline",
+      "Elegance",
+      "Highline"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-tiguan",
+      "cars24": "volkswagen-tiguan"
+     }
+    },
+    {
+     "name": "Jetta",
+     "listings": 31,
+     "variants": [
+      "Comfortline",
+      "Highline",
+      "Trendline"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-jetta",
+      "cars24": "volkswagen-jetta"
+     }
+    },
+    {
+     "name": "T-Roc",
+     "listings": 24,
+     "variants": [
+      "1.5",
+      "1.5 TSI DSG",
+      "TSI"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-t-roc",
+      "cars24": "volkswagen-t-roc"
+     }
+    },
+    {
+     "name": "Passat",
+     "listings": 18,
+     "variants": [
+      "1.8",
+      "2.0",
+      "Comfortline",
+      "Highline",
+      "Trendline"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-passat",
+      "cars24": "volkswagen-passat"
+     }
+    },
+    {
+     "name": "Golf GTI",
+     "listings": 9,
+     "variants": [
+      "2.0L TSI"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-golf-gti",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Tiguan AllSpace",
+     "listings": 9,
+     "variants": [
+      "2.0 TSI"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-tiguan-allspace",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Tiguan R-Line",
+     "listings": 7,
+     "variants": [
+      "2.0L TSI"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-tiguan-r-line",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Beetle",
+     "listings": 5,
+     "variants": [
+      "2.0"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-beetle",
+      "cars24": null
+     }
+    },
+    {
+     "name": "GTi",
+     "listings": 2,
+     "variants": [
+      "TSI"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-gti",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Tayron",
+     "listings": 1,
+     "variants": [
+      "R-Line"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-tayron",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Cross Polo",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "volkswagen-cross-polo"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Skoda",
+   "listings": 1326,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Superb",
+     "listings": 246,
+     "variants": [
+      "Ambition",
+      "Elegance",
+      "L&K",
+      "Sportline",
+      "Style"
+     ],
+     "slugs": {
+      "carwale": "skoda-superb",
+      "cars24": "skoda-superb"
+     }
+    },
+    {
+     "name": "Slavia",
+     "listings": 236,
+     "variants": [
+      "Active",
+      "Ambition",
+      "Monte Carlo",
+      "Prestige",
+      "Signature",
+      "Sportline",
+      "Style",
+      "StyleL"
+     ],
+     "slugs": {
+      "carwale": "skoda-slavia",
+      "cars24": "skoda-slavia"
+     }
+    },
+    {
+     "name": "Kushaq",
+     "listings": 228,
+     "variants": [
+      "Active",
+      "Ambition",
+      "Ambition Classic",
+      "Anniversary Edition",
+      "Monte Carlo",
+      "ONYX",
+      "Prestige",
+      "Signature",
+      "Style",
+      "Style (6s)",
+      "Style Anniversary",
+      "StyleL",
+      "StyleL (6s)"
+     ],
+     "slugs": {
+      "carwale": "skoda-kushaq",
+      "cars24": "skoda-kushaq"
+     }
+    },
+    {
+     "name": "Rapid",
+     "listings": 208,
+     "variants": [
+      "Active",
+      "Active Plus",
+      "Ambition",
+      "Ambition Plus",
+      "Ambition Plus Alloy",
+      "Edition",
+      "Elegance",
+      "Elegance Plus",
+      "Monte Carlo",
+      "Style",
+      "Style Plus"
+     ],
+     "slugs": {
+      "carwale": "skoda-rapid",
+      "cars24": "skoda-rapid"
+     }
+    },
+    {
+     "name": "Octavia",
+     "listings": 188,
+     "variants": [
+      "Active CR",
+      "Ambiente",
+      "Ambition",
+      "Ambition Plus",
+      "Elegance",
+      "L&K",
+      "ONYX",
+      "RS",
+      "Stlye Plus",
+      "Style",
+      "Style Plus"
+     ],
+     "slugs": {
+      "carwale": "skoda-octavia",
+      "cars24": "skoda-octavia"
+     }
+    },
+    {
+     "name": "Kodiaq",
+     "listings": 132,
+     "variants": [
+      "L&K",
+      "Scout",
+      "Selection L&K",
+      "Sportline",
+      "Style"
+     ],
+     "slugs": {
+      "carwale": "skoda-kodiaq",
+      "cars24": "skoda-kodiaq"
+     }
+    },
+    {
+     "name": "Kylaq",
+     "listings": 34,
+     "variants": [
+      "Classic",
+      "Prestige",
+      "Signature",
+      "Signature Plus"
+     ],
+     "slugs": {
+      "carwale": "skoda-kylaq",
+      "cars24": "skoda-kylaq"
+     }
+    },
+    {
+     "name": "Fabia",
+     "listings": 17,
+     "variants": [
+      "Active",
+      "Ambiente",
+      "Classic",
+      "Elegance"
+     ],
+     "slugs": {
+      "carwale": "skoda-fabia",
+      "cars24": "skoda-fabia"
+     }
+    },
+    {
+     "name": "Laura",
+     "listings": 17,
+     "variants": [
+      "Ambiente",
+      "Ambition",
+      "Elegance",
+      "L&K",
+      "RS"
+     ],
+     "slugs": {
+      "carwale": "skoda-laura",
+      "cars24": "skoda-laura"
+     }
+    },
+    {
+     "name": "Karoq",
+     "listings": 13,
+     "variants": [
+      "1.5 TSI"
+     ],
+     "slugs": {
+      "carwale": "skoda-karoq",
+      "cars24": "skoda-karoq"
+     }
+    },
+    {
+     "name": "Octavia RS",
+     "listings": 5,
+     "variants": [
+      "2.0 TSI"
+     ],
+     "slugs": {
+      "carwale": "skoda-octavia-rs",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Yeti",
+     "listings": 2,
+     "variants": [
+      "Ambition"
+     ],
+     "slugs": {
+      "carwale": "skoda-yeti",
+      "cars24": "skoda-yeti"
+     }
+    }
+   ]
+  },
+  {
+   "name": "MG",
+   "listings": 1176,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Hector",
+     "listings": 425,
+     "variants": [
+      "Blackstorm",
+      "Savvy Pro",
+      "Select Pro",
+      "Sharp",
+      "Sharp Pro",
+      "Shine",
+      "Shine Pro",
+      "Smart",
+      "Smart Pro",
+      "Style",
+      "Super"
+     ],
+     "slugs": {
+      "carwale": "mg-hector",
+      "cars24": "mg-hector"
+     }
+    },
+    {
+     "name": "Hector Plus",
+     "listings": 167,
+     "variants": [
+      "Savvy Pro",
+      "Select",
+      "Sharp",
+      "Sharp Pro",
+      "Smart",
+      "Snowstorm",
+      "Style",
+      "Super"
+     ],
+     "slugs": {
+      "carwale": "mg-hector-plus",
+      "cars24": "mg-hector-plus"
+     }
+    },
+    {
+     "name": "Gloster",
+     "listings": 165,
+     "variants": [
+      "Blackstorm",
+      "Savvy",
+      "Sharp",
+      "Smart",
+      "Snowstorm",
+      "Super"
+     ],
+     "slugs": {
+      "carwale": "mg-gloster",
+      "cars24": "mg-gloster"
+     }
+    },
+    {
+     "name": "Astor",
+     "listings": 145,
+     "variants": [
+      "Blackstorm",
+      "Savvy",
+      "Savvy Pro",
+      "Select",
+      "Sharp",
+      "Sharp Pro",
+      "Shine",
+      "Smart",
+      "Sprint",
+      "Style",
+      "Super"
+     ],
+     "slugs": {
+      "carwale": "mg-astor",
+      "cars24": "mg-astor"
+     }
+    },
+    {
+     "name": "Comet EV",
+     "listings": 92,
+     "variants": [
+      "Excite",
+      "Excite FC",
+      "Exclusive",
+      "Executive",
+      "Pace",
+      "Play",
+      "Plush"
+     ],
+     "slugs": {
+      "carwale": "mg-comet-ev",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Windsor EV",
+     "listings": 81,
+     "variants": [
+      "Essence",
+      "Essence Pro",
+      "Excite",
+      "Exclusive",
+      "Exclusive Pro"
+     ],
+     "slugs": {
+      "carwale": "mg-windsor-ev",
+      "cars24": "mg-windsor-ev"
+     }
+    },
+    {
+     "name": "ZS EV",
+     "listings": 59,
+     "variants": [
+      "100-Year",
+      "Essence",
+      "Excite",
+      "Excite Pro",
+      "Exclusive",
+      "Exclusive Plus"
+     ],
+     "slugs": {
+      "carwale": "mg-zs-ev",
+      "cars24": "mg-zs-ev"
+     }
+    },
+    {
+     "name": "Cyberster",
+     "listings": 16,
+     "variants": [
+      "GT"
+     ],
+     "slugs": {
+      "carwale": "mg-cyberster",
+      "cars24": null
+     }
+    },
+    {
+     "name": "M9 EV",
+     "listings": 16,
+     "variants": [
+      "Couture Edition",
+      "Presidential Limo"
+     ],
+     "slugs": {
+      "carwale": "mg-m9-ev",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Majestor",
+     "listings": 10,
+     "variants": [
+      "Savvy"
+     ],
+     "slugs": {
+      "carwale": "mg-majestor",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Comet",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mg-comet"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Audi",
+   "listings": 1025,
+   "luxury": true,
+   "models": [
+    {
+     "name": "A4",
+     "listings": 221,
+     "variants": [
+      "2.0",
+      "Premium",
+      "Premium Plus",
+      "Premium Sport",
+      "Sline",
+      "TFSI",
+      "Technology",
+      "Technology Pack",
+      "quattro"
+     ],
+     "slugs": {
+      "carwale": "audi-a4",
+      "cars24": "audi-a4"
+     }
+    },
+    {
+     "name": "Q3",
+     "listings": 179,
+     "variants": [
+      "Base",
+      "Dynamic",
+      "Premium",
+      "Premium Plus",
+      "S",
+      "S Edition",
+      "Technology",
+      "quattro"
+     ],
+     "slugs": {
+      "carwale": "audi-q3",
+      "cars24": "audi-q3"
+     }
+    },
+    {
+     "name": "A6",
+     "listings": 171,
+     "variants": [
+      "2.5",
+      "35",
+      "FSI",
+      "Premium",
+      "Premium Plus",
+      "TDI",
+      "Technology",
+      "quattro",
+      "quattro Premium"
+     ],
+     "slugs": {
+      "carwale": "audi-a6",
+      "cars24": "audi-a6"
+     }
+    },
+    {
+     "name": "Q7",
+     "listings": 135,
+     "variants": [
+      "Black Styling",
+      "Premium",
+      "Premium Plus",
+      "Technology",
+      "Technology Pack",
+      "quattro"
+     ],
+     "slugs": {
+      "carwale": "audi-q7",
+      "cars24": "audi-q7"
+     }
+    },
+    {
+     "name": "Q5",
+     "listings": 118,
+     "variants": [
+      "Bold",
+      "Premium",
+      "Premium Plus",
+      "Technology",
+      "Technology Pack",
+      "quattro"
+     ],
+     "slugs": {
+      "carwale": "audi-q5",
+      "cars24": "audi-q5"
+     }
+    },
+    {
+     "name": "A3",
+     "listings": 49,
+     "variants": [
+      "Attraction",
+      "Limousine",
+      "Premium",
+      "Premium Plus",
+      "TFSI",
+      "Technology"
+     ],
+     "slugs": {
+      "carwale": "audi-a3",
+      "cars24": "audi-a3"
+     }
+    },
+    {
+     "name": "A8 L",
+     "listings": 28,
+     "variants": [
+      "50",
+      "Technology",
+      "quattro"
+     ],
+     "slugs": {
+      "carwale": "audi-a8-l",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Q8",
+     "listings": 22,
+     "variants": [
+      "3.0",
+      "55"
+     ],
+     "slugs": {
+      "carwale": "audi-q8",
+      "cars24": null
+     }
+    },
+    {
+     "name": "TT",
+     "listings": 17,
+     "variants": [
+      "TFSI",
+      "quattro"
+     ],
+     "slugs": {
+      "carwale": "audi-tt",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Q3 Sportback",
+     "listings": 12,
+     "variants": [
+      "Bold",
+      "Technology Plus"
+     ],
+     "slugs": {
+      "carwale": "audi-q3-sportback",
+      "cars24": null
+     }
+    },
+    {
+     "name": "e-tron GT",
+     "listings": 12,
+     "variants": [
+      "RS"
+     ],
+     "slugs": {
+      "carwale": "audi-e-tron-gt",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Q8 e-tron",
+     "listings": 9,
+     "variants": [
+      "50",
+      "55"
+     ],
+     "slugs": {
+      "carwale": "audi-q8-e-tron",
+      "cars24": null
+     }
+    },
+    {
+     "name": "A5",
+     "listings": 8,
+     "variants": [
+      "Sportback"
+     ],
+     "slugs": {
+      "carwale": "audi-a5",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Q2",
+     "listings": 7,
+     "variants": [
+      "Premium",
+      "Premium Plus"
+     ],
+     "slugs": {
+      "carwale": "audi-q2",
+      "cars24": "audi-q2"
+     }
+    },
+    {
+     "name": "S5 Sportback",
+     "listings": 7,
+     "variants": [
+      "3.0",
+      "3.0 TFSI",
+      "Platinum"
+     ],
+     "slugs": {
+      "carwale": "audi-s5-sportback",
+      "cars24": null
+     }
+    },
+    {
+     "name": "RS Q8",
+     "listings": 6,
+     "variants": [
+      "4.0L TFSI"
+     ],
+     "slugs": {
+      "carwale": "audi-rs-q8",
+      "cars24": null
+     }
+    },
+    {
+     "name": "R8",
+     "listings": 5,
+     "variants": [
+      "5.2"
+     ],
+     "slugs": {
+      "carwale": "audi-r8",
+      "cars24": null
+     }
+    },
+    {
+     "name": "RS5",
+     "listings": 5,
+     "variants": [
+      "Coupe",
+      "Sportback"
+     ],
+     "slugs": {
+      "carwale": "audi-rs5",
+      "cars24": null
+     }
+    },
+    {
+     "name": "RS",
+     "listings": 4,
+     "variants": [
+      "4.0",
+      "Performance",
+      "quattro"
+     ],
+     "slugs": {
+      "carwale": "audi-rs",
+      "cars24": null
+     }
+    },
+    {
+     "name": "e-tron",
+     "listings": 4,
+     "variants": [
+      "55"
+     ],
+     "slugs": {
+      "carwale": "audi-e-tron",
+      "cars24": null
+     }
+    },
+    {
+     "name": "e-tron Sportback",
+     "listings": 4,
+     "variants": [
+      "55"
+     ],
+     "slugs": {
+      "carwale": "audi-e-tron-sportback",
+      "cars24": null
+     }
+    },
+    {
+     "name": "A7",
+     "listings": 1,
+     "variants": [
+      "3.0"
+     ],
+     "slugs": {
+      "carwale": "audi-a7",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Q8 e-tron Sportback",
+     "listings": 1,
+     "variants": [
+      "55"
+     ],
+     "slugs": {
+      "carwale": "audi-q8-e-tron-sportback",
+      "cars24": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ford",
+   "listings": 997,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Ecosport",
+     "listings": 463,
+     "variants": [
+      "Ambiente",
+      "Platinum",
+      "S",
+      "Signature",
+      "Thunder",
+      "Titanium",
+      "Titanium (Opt)",
+      "Titanium +",
+      "Titanium Plus",
+      "Titanium+",
+      "Trend",
+      "Trend +",
+      "Trend+"
+     ],
+     "slugs": {
+      "carwale": "ford-ecosport",
+      "cars24": "ford-ecosport"
+     }
+    },
+    {
+     "name": "Endeavour",
+     "listings": 235,
+     "variants": [
+      "2.5",
+      "3.0L",
+      "Sport",
+      "Titanium",
+      "Titanium Plus",
+      "Trend",
+      "XLT"
+     ],
+     "slugs": {
+      "carwale": "ford-endeavour",
+      "cars24": "ford-endeavour"
+     }
+    },
+    {
+     "name": "Figo",
+     "listings": 143,
+     "variants": [
+      "Celebration",
+      "EXI",
+      "LXI",
+      "Titanium",
+      "Titanium Blu",
+      "Titanium Opt",
+      "Titanium Plus",
+      "Trend",
+      "Trend Plus",
+      "ZXI"
+     ],
+     "slugs": {
+      "carwale": "ford-figo",
+      "cars24": "ford-figo"
+     }
+    },
+    {
+     "name": "Aspire",
+     "listings": 60,
+     "variants": [
+      "Ambiente",
+      "Titanium",
+      "Titanium Blu",
+      "Titanium Opt",
+      "Titanium Plus",
+      "Trend",
+      "Trend Plus"
+     ],
+     "slugs": {
+      "carwale": "ford-aspire",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Freestyle",
+     "listings": 34,
+     "variants": [
+      "Ambiente",
+      "Titanium",
+      "Titanium Plus",
+      "Trend",
+      "Trend Plus"
+     ],
+     "slugs": {
+      "carwale": "ford-freestyle",
+      "cars24": "ford-freestyle"
+     }
+    },
+    {
+     "name": "Fiesta/Classic",
+     "listings": 25,
+     "variants": [
+      "CLXi",
+      "EXi",
+      "EXi Duratec",
+      "SXi",
+      "Titanium",
+      "ZXi",
+      "ZXi Durasport"
+     ],
+     "slugs": {
+      "carwale": "ford-fiesta-classic",
+      "cars24": "ford-fiesta-classic"
+     }
+    },
+    {
+     "name": "Mustang",
+     "listings": 23,
+     "variants": [
+      "GT"
+     ],
+     "slugs": {
+      "carwale": "ford-mustang",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Fiesta",
+     "listings": 5,
+     "variants": [
+      "Titanium",
+      "Titanium+"
+     ],
+     "slugs": {
+      "carwale": "ford-fiesta",
+      "cars24": "ford-fiesta"
+     }
+    },
+    {
+     "name": "Ikon",
+     "listings": 4,
+     "variants": [
+      "CLXi",
+      "Flair"
+     ],
+     "slugs": {
+      "carwale": "ford-ikon",
+      "cars24": "ford-ikon"
+     }
+    },
+    {
+     "name": "Jeep",
+     "listings": 2,
+     "variants": [
+      "4x4"
+     ],
+     "slugs": {
+      "carwale": "ford-jeep",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Escort",
+     "listings": 1,
+     "variants": [
+      "Sport-E"
+     ],
+     "slugs": {
+      "carwale": "ford-escort",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Fusion",
+     "listings": 1,
+     "variants": [
+      "Petrol"
+     ],
+     "slugs": {
+      "carwale": "ford-fusion",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Mondeo",
+     "listings": 1,
+     "variants": [
+      "Petrol"
+     ],
+     "slugs": {
+      "carwale": "ford-mondeo",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Figo Aspire",
+     "listings": 14,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "ford-figo-aspire"
+     }
+    },
+    {
+     "name": "New Figo",
+     "listings": 5,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "ford-new-figo"
+     }
+    },
+    {
+     "name": "Classic",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "ford-classic"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Renault",
+   "listings": 972,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Kwid",
+     "listings": 390,
+     "variants": [
+      "CLIMBER",
+      "CLIMBER (O)",
+      "CLIMBER AMT",
+      "CLIMBER Opt",
+      "Evolution",
+      "Marvel Captain America",
+      "RXE",
+      "RXE Opt",
+      "RXL",
+      "RXT",
+      "RXT (O)",
+      "RXT Opt",
+      "Techno"
+     ],
+     "slugs": {
+      "carwale": "renault-kwid",
+      "cars24": "renault-kwid"
+     }
+    },
+    {
+     "name": "Duster",
+     "listings": 239,
+     "variants": [
+      "Adventure RXZ",
+      "Adventure RxE",
+      "Base",
+      "Iconic",
+      "RXL",
+      "RXS",
+      "RXS Opt",
+      "RXZ",
+      "RXZ (Opt)",
+      "RxE"
+     ],
+     "slugs": {
+      "carwale": "renault-duster",
+      "cars24": "renault-duster"
+     }
+    },
+    {
+     "name": "Triber",
+     "listings": 156,
+     "variants": [
+      "Emotion",
+      "RXE",
+      "RXL",
+      "RXT",
+      "RXT EASY-R",
+      "RXZ",
+      "RXZ EASY-R"
+     ],
+     "slugs": {
+      "carwale": "renault-triber",
+      "cars24": "renault-triber"
+     }
+    },
+    {
+     "name": "Kiger",
+     "listings": 143,
+     "variants": [
+      "Evolution",
+      "RXE",
+      "RXL",
+      "RXT",
+      "RXT (O)",
+      "RXT(O)",
+      "RXZ",
+      "Techno"
+     ],
+     "slugs": {
+      "carwale": "renault-kiger",
+      "cars24": "renault-kiger"
+     }
+    },
+    {
+     "name": "Lodgy",
+     "listings": 13,
+     "variants": [
+      "RXL Stepway",
+      "RXZ",
+      "RXZ Stepway",
+      "RxE",
+      "RxL"
+     ],
+     "slugs": {
+      "carwale": "renault-lodgy",
+      "cars24": "renault-lodgy"
+     }
+    },
+    {
+     "name": "Scala",
+     "listings": 10,
+     "variants": [
+      "RXE",
+      "RxL",
+      "RxZ"
+     ],
+     "slugs": {
+      "carwale": "renault-scala",
+      "cars24": "renault-scala"
+     }
+    },
+    {
+     "name": "Pulse",
+     "listings": 8,
+     "variants": [
+      "RXE",
+      "RXZ",
+      "RxL",
+      "RxZ Airbags"
+     ],
+     "slugs": {
+      "carwale": "renault-pulse",
+      "cars24": "renault-pulse"
+     }
+    },
+    {
+     "name": "Captur",
+     "listings": 5,
+     "variants": [
+      "Platine",
+      "RXT"
+     ],
+     "slugs": {
+      "carwale": "renault-captur",
+      "cars24": "renault-captur"
+     }
+    },
+    {
+     "name": "Fluence",
+     "listings": 4,
+     "variants": [
+      "E2",
+      "E4"
+     ],
+     "slugs": {
+      "carwale": "renault-fluence",
+      "cars24": "renault-fluence"
+     }
+    },
+    {
+     "name": "Koleos",
+     "listings": 3,
+     "variants": [
+      "4X4"
+     ],
+     "slugs": {
+      "carwale": "renault-koleos",
+      "cars24": "renault-koleos"
+     }
+    },
+    {
+     "name": "Megane",
+     "listings": 1,
+     "variants": [
+      "2.0"
+     ],
+     "slugs": {
+      "carwale": "renault-megane",
+      "cars24": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "Jeep",
+   "listings": 528,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Compass",
+     "listings": 377,
+     "variants": [
+      "Blackshark (O)",
+      "Edition",
+      "Limited",
+      "Limited (O)",
+      "Limited Plus",
+      "Longitude",
+      "Longitude (O)",
+      "Longitude Plus",
+      "Model S (O)",
+      "Night Eagle",
+      "Sport",
+      "Sport Plus",
+      "Trailhawk (O)"
+     ],
+     "slugs": {
+      "carwale": "jeep-compass",
+      "cars24": "jeep-compass"
+     }
+    },
+    {
+     "name": "Meridian",
+     "listings": 87,
+     "variants": [
+      "Limited",
+      "Limited (O)",
+      "Limited Plus",
+      "Overland"
+     ],
+     "slugs": {
+      "carwale": "jeep-meridian",
+      "cars24": "jeep-meridian"
+     }
+    },
+    {
+     "name": "Wrangler",
+     "listings": 40,
+     "variants": [
+      "Petrol",
+      "Rubicon",
+      "Unlimited"
+     ],
+     "slugs": {
+      "carwale": "jeep-wrangler",
+      "cars24": "jeep-wrangler"
+     }
+    },
+    {
+     "name": "Cherokee",
+     "listings": 23,
+     "variants": [
+      "Limited (O)",
+      "SRT",
+      "Summit"
+     ],
+     "slugs": {
+      "carwale": "jeep-cherokee",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Willys",
+     "listings": 1,
+     "variants": [
+      "Diesel"
+     ],
+     "slugs": {
+      "carwale": "jeep-willys",
+      "cars24": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "Nissan",
+   "listings": 321,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Magnite",
+     "listings": 139,
+     "variants": [
+      "Geza",
+      "Kuro",
+      "N-Connecta",
+      "Tekna",
+      "Tekna Plus",
+      "Visia",
+      "Visia Plus",
+      "XE",
+      "XL",
+      "XV",
+      "XV Executive",
+      "XV Premium",
+      "XV Premium (O)"
+     ],
+     "slugs": {
+      "carwale": "nissan-magnite",
+      "cars24": "nissan-magnite"
+     }
+    },
+    {
+     "name": "Micra",
+     "listings": 73,
+     "variants": [
+      "Fashion",
+      "XE",
+      "XL",
+      "XL (O)",
+      "XV",
+      "XV Premium"
+     ],
+     "slugs": {
+      "carwale": "nissan-micra",
+      "cars24": "nissan-micra"
+     }
+    },
+    {
+     "name": "Sunny",
+     "listings": 51,
+     "variants": [
+      "XE",
+      "XL",
+      "XV"
+     ],
+     "slugs": {
+      "carwale": "nissan-sunny",
+      "cars24": "nissan-sunny"
+     }
+    },
+    {
+     "name": "Terrano",
+     "listings": 39,
+     "variants": [
+      "XE",
+      "XL",
+      "XL O",
+      "XL Plus",
+      "XV",
+      "XV Premium"
+     ],
+     "slugs": {
+      "carwale": "nissan-terrano",
+      "cars24": "nissan-terrano"
+     }
+    },
+    {
+     "name": "Kicks",
+     "listings": 17,
+     "variants": [
+      "XL",
+      "XV",
+      "XV D",
+      "XV Premium",
+      "XV Premium (O)"
+     ],
+     "slugs": {
+      "carwale": "nissan-kicks",
+      "cars24": "nissan-kicks"
+     }
+    },
+    {
+     "name": "Teana",
+     "listings": 1,
+     "variants": [
+      "JM"
+     ],
+     "slugs": {
+      "carwale": "nissan-teana",
+      "cars24": "nissan-teana"
+     }
+    },
+    {
+     "name": "X-Trail",
+     "listings": 1,
+     "variants": [
+      "Mild Hybrid CVT"
+     ],
+     "slugs": {
+      "carwale": "nissan-x-trail",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Micra Active",
+     "listings": 5,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "nissan-micra-active"
+     }
+    },
+    {
+     "name": "Gravite",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "nissan-gravite"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Volvo",
+   "listings": 312,
+   "luxury": true,
+   "models": [
+    {
+     "name": "XC60",
+     "listings": 98,
+     "variants": [
+      "B5 Inscription",
+      "B5 Ultimate",
+      "B5 Ultra",
+      "D5",
+      "Inscription",
+      "Kinetic D3",
+      "Momentum",
+      "Summum D4"
+     ],
+     "slugs": {
+      "carwale": "volvo-xc60",
+      "cars24": null
+     }
+    },
+    {
+     "name": "XC90",
+     "listings": 81,
+     "variants": [
+      "B5 Ultra",
+      "B6 Ultimate",
+      "D5 AWD",
+      "D5 Inscription",
+      "D5 Momentum",
+      "Inscription",
+      "Inscription Luxury",
+      "Momentum",
+      "R-Design"
+     ],
+     "slugs": {
+      "carwale": "volvo-xc90",
+      "cars24": null
+     }
+    },
+    {
+     "name": "XC40",
+     "listings": 39,
+     "variants": [
+      "B4 Ultimate",
+      "D4 R-Design",
+      "Inscription",
+      "Momentum",
+      "T4 R-Design"
+     ],
+     "slugs": {
+      "carwale": "volvo-xc40",
+      "cars24": null
+     }
+    },
+    {
+     "name": "EX40",
+     "listings": 27,
+     "variants": [
+      "Plus",
+      "Ultimate AWD"
+     ],
+     "slugs": {
+      "carwale": "volvo-ex40",
+      "cars24": null
+     }
+    },
+    {
+     "name": "S90",
+     "listings": 24,
+     "variants": [
+      "B5 Inscription",
+      "B5 Ultimate",
+      "D4 Inscription",
+      "Inscription D4",
+      "Momentum D4"
+     ],
+     "slugs": {
+      "carwale": "volvo-s90",
+      "cars24": "volvo-s90"
+     }
+    },
+    {
+     "name": "S60",
+     "listings": 22,
+     "variants": [
+      "Cross Country Inscription",
+      "D4",
+      "D4 R",
+      "Inscription",
+      "Kinetic",
+      "Momentum",
+      "Summum D4",
+      "Summum D5",
+      "T4 Inscription",
+      "T6"
+     ],
+     "slugs": {
+      "carwale": "volvo-s60",
+      "cars24": "volvo-s60"
+     }
+    },
+    {
+     "name": "V90 Cross Country",
+     "listings": 7,
+     "variants": [
+      "D5 Inscription"
+     ],
+     "slugs": {
+      "carwale": "volvo-v90-cross-country",
+      "cars24": null
+     }
+    },
+    {
+     "name": "EC40",
+     "listings": 4,
+     "variants": [
+      "E80"
+     ],
+     "slugs": {
+      "carwale": "volvo-ec40",
+      "cars24": null
+     }
+    },
+    {
+     "name": "V40",
+     "listings": 3,
+     "variants": [
+      "D3 Kinetic",
+      "D3 R-Design"
+     ],
+     "slugs": {
+      "carwale": "volvo-v40",
+      "cars24": null
+     }
+    },
+    {
+     "name": "V40 Cross Country",
+     "listings": 3,
+     "variants": [
+      "D3",
+      "D3 Inscription",
+      "T4 Momentum"
+     ],
+     "slugs": {
+      "carwale": "volvo-v40-cross-country",
+      "cars24": "volvo-v40-cross-country"
+     }
+    },
+    {
+     "name": "EX30",
+     "listings": 2,
+     "variants": [
+      "RWD Ultra"
+     ],
+     "slugs": {
+      "carwale": "volvo-ex30",
+      "cars24": null
+     }
+    },
+    {
+     "name": "S80",
+     "listings": 2,
+     "variants": [
+      "Inscription",
+      "V8"
+     ],
+     "slugs": {
+      "carwale": "volvo-s80",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Xc 60",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "volvo-xc-60"
+     }
+    },
+    {
+     "name": "Xc 90",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "volvo-xc-90"
+     }
+    },
+    {
+     "name": "C40 Recharge",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "volvo-c40-recharge"
+     }
+    },
+    {
+     "name": "Xc 40",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "volvo-xc-40"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Mini",
+   "listings": 170,
+   "luxury": true,
+   "models": [
+    {
+     "name": "Cooper",
+     "listings": 65,
+     "variants": [
+      "3 Door",
+      "5 Door",
+      "Convertible",
+      "Edition",
+      "Favoured",
+      "S",
+      "jcw",
+      "s"
+     ],
+     "slugs": {
+      "carwale": "mini-cooper",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Countryman",
+     "listings": 47,
+     "variants": [
+      "Cooper D",
+      "Cooper S",
+      "Cooper S JCW Inspired",
+      "JCW All4",
+      "S",
+      "SD"
+     ],
+     "slugs": {
+      "carwale": "mini-countryman",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Convertible",
+     "listings": 26,
+     "variants": [
+      "1.6",
+      "2.0",
+      "S"
+     ],
+     "slugs": {
+      "carwale": "mini-convertible",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Clubman",
+     "listings": 11,
+     "variants": [
+      "Cooper S"
+     ],
+     "slugs": {
+      "carwale": "mini-clubman",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Countryman electric",
+     "listings": 8,
+     "variants": [
+      "E",
+      "Favoured Pack"
+     ],
+     "slugs": {
+      "carwale": "mini-countryman-electric",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Cooper SE",
+     "listings": 7,
+     "variants": [
+      "3 Door",
+      "Charged"
+     ],
+     "slugs": {
+      "carwale": "mini-cooper-se",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Cooper JCW",
+     "listings": 5,
+     "variants": [
+      "jcw"
+     ],
+     "slugs": {
+      "carwale": "mini-cooper-jcw",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Cooper S",
+     "listings": 1,
+     "variants": [
+      "1.6"
+     ],
+     "slugs": {
+      "carwale": "mini-cooper-s",
+      "cars24": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "Chevrolet",
+   "listings": 100,
+   "luxury": false,
+   "models": [
+    {
+     "name": "Beat",
+     "listings": 34,
+     "variants": [
+      "LS",
+      "LT",
+      "LT Opt",
+      "PS"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-beat",
+      "cars24": "chevrolet-beat"
+     }
+    },
+    {
+     "name": "Cruze",
+     "listings": 20,
+     "variants": [
+      "LT",
+      "LTZ"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-cruze",
+      "cars24": "chevrolet-cruze"
+     }
+    },
+    {
+     "name": "Sail Sedan",
+     "listings": 13,
+     "variants": [
+      "Base",
+      "LS",
+      "LT"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-sail-sedan",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Spark",
+     "listings": 12,
+     "variants": [
+      "Base",
+      "E",
+      "LS",
+      "LT"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-spark",
+      "cars24": "chevrolet-spark"
+     }
+    },
+    {
+     "name": "Captiva",
+     "listings": 6,
+     "variants": [
+      "LT",
+      "LTZ"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-captiva",
+      "cars24": "chevrolet-captiva"
+     }
+    },
+    {
+     "name": "Enjoy",
+     "listings": 6,
+     "variants": [
+      "LS",
+      "LT",
+      "LTZ"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-enjoy",
+      "cars24": "chevrolet-enjoy"
+     }
+    },
+    {
+     "name": "Optra",
+     "listings": 2,
+     "variants": [
+      "2.0",
+      "LT"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-optra",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Sail Hatchback",
+     "listings": 2,
+     "variants": [
+      "LS"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-sail-hatchback",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Tavera",
+     "listings": 2,
+     "variants": [
+      "LS"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-tavera",
+      "cars24": "chevrolet-tavera"
+     }
+    },
+    {
+     "name": "Aveo U-Va",
+     "listings": 1,
+     "variants": [
+      "1.2"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-aveo-u-va",
+      "cars24": "chevrolet-aveo-u-va"
+     }
+    },
+    {
+     "name": "Fleetline",
+     "listings": 1,
+     "variants": [
+      "Master"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-fleetline",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Forester",
+     "listings": 1,
+     "variants": [
+      "AWD"
+     ],
+     "slugs": {
+      "carwale": "chevrolet-forester",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Sail",
+     "listings": 5,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "chevrolet-sail"
+     }
+    },
+    {
+     "name": "Sail UVA",
+     "listings": 4,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "chevrolet-sail-uva"
+     }
+    },
+    {
+     "name": "Aveo",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "chevrolet-aveo"
+     }
+    },
+    {
+     "name": "Trailblazer",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "chevrolet-trailblazer"
+     }
+    }
+   ]
+  }
+ ],
+ "filters": {
+  "fuel": [
+   "Petrol",
+   "Diesel",
+   "CNG",
+   "LPG",
+   "Hybrid",
+   "Electric"
+  ],
+  "transmission": [
+   {
+    "value": "TC_AT",
+    "label": "Automatic (torque converter)"
+   },
+   {
+    "value": "DCT",
+    "label": "Automatic (dual-clutch / DSG)"
+   },
+   {
+    "value": "CVT",
+    "label": "Automatic (CVT / IVT)"
+   },
+   {
+    "value": "AMT",
+    "label": "Automatic (AMT)"
+   },
+   {
+    "value": "EV",
+    "label": "Automatic (electric)"
+   },
+   {
+    "value": "IMT",
+    "label": "Clutchless manual (iMT)"
+   },
+   {
+    "value": "MT",
+    "label": "Manual"
+   }
+  ],
+  "body_type": [
+   "Hatchback",
+   "Sedan",
+   "Compact SUV",
+   "SUV",
+   "MUV",
+   "Coupe",
+   "Convertible",
+   "Pickup",
+   "Minivan"
+  ],
+  "owners": [
+   {
+    "value": 1,
+    "label": "1st owner"
+   },
+   {
+    "value": 2,
+    "label": "2nd owner"
+   },
+   {
+    "value": 3,
+    "label": "3rd owner or more"
+   }
+  ],
+  "seller_type": [
+   {
+    "value": "platform",
+    "label": "Certified platform stock"
+   },
+   {
+    "value": "dealer",
+    "label": "Dealer"
+   },
+   {
+    "value": "individual",
+    "label": "Individual"
+   }
+  ],
+  "colour": [
+   "White",
+   "Silver",
+   "Grey",
+   "Black",
+   "Red",
+   "Blue",
+   "Brown",
+   "Beige",
+   "Green",
+   "Orange",
+   "Yellow",
+   "Maroon",
+   "Purple",
+   "Gold"
+  ],
+  "seats": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "km_max": [
+   10000,
+   20000,
+   30000,
+   40000,
+   50000,
+   60000,
+   75000,
+   100000,
+   150000
+  ],
+  "year_range": [
+   2006,
+   2026
+  ],
+  "price_range": [
+   100000,
+   5000000
+  ],
+  "features": [
+   "Sunroof",
+   "Panoramic sunroof",
+   "Ventilated front seats",
+   "Automatic climate control",
+   "Cruise control",
+   "Adaptive cruise control",
+   "Wireless Android Auto / CarPlay",
+   "Android Auto / CarPlay",
+   "Wireless charger",
+   "Powered driver seat",
+   "Premium audio",
+   "360 camera",
+   "Rear camera",
+   "Paddle shifters",
+   "Leather seats",
+   "Alloy wheels",
+   "Push button start",
+   "ADAS"
+  ]
+ }
+}
