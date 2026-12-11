@@ -88,23 +88,32 @@ export const IconTelegram = (p: P) => (
   </svg>
 )
 
-/** The app's logo mark: a rounded square with a price-tag needle. */
+/** The app's logo: a car inside radar rings, with a price-drop badge. */
 export function Logo({ size = 32 }: { size?: number }) {
   // Each logo needs its own gradient id: a hidden copy (e.g. the sidebar on a
   // phone) would otherwise take the gradient with it.
   const id = useId()
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FF385C" />
-          <stop offset="1" stopColor="#E3175E" />
+          <stop offset="0" stopColor="#FF5A5F" />
+          <stop offset="0.55" stopColor="#FF385C" />
+          <stop offset="1" stopColor="#C2185B" />
         </linearGradient>
       </defs>
-      <rect width="32" height="32" rx="9" fill={`url(#${id})`} />
-      <path d="M8 21h16M7 17.5l1.8-4.6A2 2 0 0110.7 11.6h10.6a2 2 0 011.9 1.3l1.8 4.6v3.5H7z" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinejoin="round" />
-      <circle cx="11.5" cy="21" r="1.7" fill="#fff" />
-      <circle cx="20.5" cy="21" r="1.7" fill="#fff" />
+      <rect width="64" height="64" rx="18" fill={`url(#${id})`} />
+      <circle cx="32" cy="34" r="22" fill="none" stroke="#fff" strokeOpacity="0.18" strokeWidth="2" />
+      <circle cx="32" cy="34" r="15" fill="none" stroke="#fff" strokeOpacity="0.28" strokeWidth="2" />
+      <path
+        d="M17 38.5v-4.2c0-1 .4-2 1.1-2.7l2.3-2.3 2.7-6.4A4 4 0 0 1 26.8 20.5h10.4a4 4 0 0 1 3.7 2.4l2.7 6.4 2.3 2.3c.7.7 1.1 1.7 1.1 2.7v4.2a2 2 0 0 1-2 2h-1.5v2.3a1.7 1.7 0 0 1-1.7 1.7h-2.1a1.7 1.7 0 0 1-1.7-1.7v-2.3H26v2.3a1.7 1.7 0 0 1-1.7 1.7h-2.1a1.7 1.7 0 0 1-1.7-1.7v-2.3H19a2 2 0 0 1-2-2z"
+        fill="#fff"
+      />
+      <path d="M23.2 29.5l2.1-5a1.8 1.8 0 0 1 1.7-1.1h10a1.8 1.8 0 0 1 1.7 1.1l2.1 5z" fill="#FF385C" opacity="0.9" />
+      <circle cx="22.6" cy="34.8" r="2.1" fill="#FF385C" />
+      <circle cx="41.4" cy="34.8" r="2.1" fill="#FF385C" />
+      <circle cx="47" cy="17" r="9" fill="#fff" />
+      <path d="M47 12.2v8.6M43.4 17.4l3.6 3.6 3.6-3.6" fill="none" stroke="#0A8754" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

@@ -6,6 +6,7 @@ import { IconBack } from './Icons'
 import type { Catalogue, Priority, Transmission, Watch } from '../types'
 import { BudgetSlider } from './BudgetSlider'
 import { Chips } from './Chips'
+import { VariantPicker } from './VariantPicker'
 import { PRIORITY_LABEL, km } from '../lib/format'
 import { newId } from '../lib/store'
 
@@ -127,7 +128,7 @@ export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, on
         {model && model.variants.length > 0 && (
           <>
             <div className="label">Variant</div>
-            <Chips options={model.variants} selected={w.variants} onChange={(v) => set({ variants: v })} anyLabel="Any variant" />
+            <VariantPicker model={model} selected={w.variants} onChange={(v) => set({ variants: v })} />
           </>
         )}
         {model && !model.slugs.cars24 && !model.slugs.carwale && <p className="warn">No marketplace lists this model in Bangalore right now.</p>}

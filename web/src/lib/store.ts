@@ -251,7 +251,12 @@ class SupabaseStore implements DataStore {
   }
 
   async signUp(email: string, password: string, name: string) {
-    const { error } = await this.db.auth.signUp({ email, password, options: { data: { name } } })
+    // emailRedirectTo: the confirmation link returns to this same site.
+    const { error } = await this.db.auth.signUp({
+      email,
+      password,
+      options: { data: { name }, emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}` },
+    })
     if (error) throw error
   }
 

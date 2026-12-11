@@ -1,0 +1,131 @@
+"""
+Order each model's variants (trims) from the entry trim to the top trim.
+
+CarWale's new-car page for a model (e.g. https://www.carwale.com/kia-cars/sonet/)
+lists the current trims in the maker's own order, plus every version with its
+ex-showroom price. We use that order, and the lowest version price as the
+trim's "from" price.
+
+Trims sold in earlier years (no longer on the new-car page) are placed next
+to the closest current trim by name (e.g. "HTK" just before "HTK (O)"), or, if
+nothing matches, in a final group of older and special editions.
+
+    python -m tracker.trims --catalogue catalogue/catalogue.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import re
+from pathlib import Path
+
+from .fetch import Fetcher
+from .pagedata import enclosing_object
+
+log = logging.getLogger(__name__)
+BASE = "https://www.carwale.com"
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def new_car_url(make: str, carwale_slug: str) -> str:
+    make_slug = slugify(make)
+    model_slug = carwale_slug[len(make_slug) + 1 :] if carwale_slug.startswith(make_slug + "-") else carwale_slug
+    return f"{BASE}/{make_slug}-cars/{model_slug}/"
+
+
+def parse_trims(html: str) -> list[dict]:
+    """Return current trims as [{"name", "order", "from"}], entry trim first."""
+    order: dict[str, int] = {}
+    price: dict[str, int] = {}
+    for m in re.finditer(r'"trimName":"([^"]*)"', html):
+        try:
+            obj = enclosing_object(html, m.start())
+        except (ValueError, json.JSONDecodeError):
+            continue
+        name = (obj.get("trimName") or "").strip()
+        if not name:
+            continue
+        p = (obj.get("priceOverview") or {}).get("price") or 0
+        if obj.get("versionName"):  # one version (engine/gearbox) of a trim
+            if p and (name not in price or p < price[name]):
+                price[name] = p
+        elif isinstance(obj.get("sortOrder"), int):  # the trim list itself
+            order.setdefault(name, obj["sortOrder"])
+    if not order:  # fall back to price order
+        order = {n: i for i, n in enumerate(sorted(price, key=price.get))}
+    return [{"name": n, "order": o, "from": price.get(n)} for n, o in sorted(order.items(), key=lambda kv: kv[1])]
+
+
+def _base(name: str) -> str:
+    """'HTK Plus (O)' -> 'htk plus'; used to match older trims to current ones."""
+    return re.sub(r"\s*\([^)]*\)", "", name).strip().lower()
+
+
+def order_variants(variants: list[str], current: list[dict]) -> tuple[list[str], dict]:
+    """Sort a model's variants and build per-variant info for the website."""
+    rank = {t["name"].lower(): float(t["order"]) for t in current}
+    info: dict[str, dict] = {}
+    keyed = []
+    for v in variants:
+        low = v.lower()
+        meta = next((t for t in current if t["name"].lower() == low), None)
+        if meta:
+            keyed.append((0, rank[low], v))
+            info[v] = {"from": meta["from"], "current": True}
+            continue
+        # An older trim: place it next to the closest current trim by name.
+        # Same base or a shorter name ("HTK" vs "HTK (O)", "GTX" vs "GTX Plus")
+        # goes just before it; a longer name ("HTX Plus" vs "HTX") just after.
+        vb = _base(v)
+        before = [float(t["order"]) for t in current if _base(t["name"]).startswith(vb)]
+        after = [float(t["order"]) for t in current if vb.startswith(_base(t["name"])) and _base(t["name"]) != vb]
+        if before:
+            keyed.append((0, min(before) - 0.3, v))
+            info[v] = {"from": None, "current": False}
+        elif after:
+            keyed.append((0, max(after) + 0.3, v))
+            info[v] = {"from": None, "current": False}
+        else:
+            keyed.append((1, 0.0, v))  # unknown: older or special edition
+            info[v] = {"from": None, "current": False, "other": True}
+    # Current trims that the used market hasn't listed yet are left out on purpose:
+    # the dropdown only offers variants that actually appear for sale.
+    keyed.sort(key=lambda k: (k[0], k[1], k[2]))
+    return [k[2] for k in keyed], info
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--catalogue", type=Path, default=Path("catalogue/catalogue.json"))
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+
+    cat = json.loads(args.catalogue.read_text(encoding="utf-8"))
+    f = Fetcher()
+    done = failed = 0
+    for brand in cat["brands"]:
+        for model in brand["models"]:
+            slug = model["slugs"].get("carwale")
+            if not slug or len(model["variants"]) < 2:
+                continue
+            try:
+                resp = f.get(new_car_url(brand["name"], slug))
+                current = parse_trims(resp.text) if resp.status_code == 200 else []
+            except Exception as exc:  # one model failing must not stop the rest
+                log.warning("%s %s: %s", brand["name"], model["name"], exc)
+                current = []
+            if not current:
+                failed += 1
+            model["variants"], model["variant_info"] = order_variants(model["variants"], current)
+            done += 1
+    args.catalogue.write_text(json.dumps(cat, indent=1, ensure_ascii=False), encoding="utf-8")
+    log.info("ordered variants for %d models (%d without a current new-car page)", done, failed)
+
+
+if __name__ == "__main__":
+    main()

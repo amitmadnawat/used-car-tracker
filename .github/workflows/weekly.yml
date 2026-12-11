@@ -26,7 +26,7 @@ jobs:
       - run: pip install -r tracker/requirements.txt
       - run: python -m pytest -q tracker/tests
       - name: Rebuild catalogue and check readers
-        run: python -m tracker.catalogue_build --out catalogue/catalogue.json && python -m tracker.health
+        run: python -m tracker.catalogue_build --out catalogue/catalogue.json && python -m tracker.trims --catalogue catalogue/catalogue.json && python -m tracker.health
       - name: Commit catalogue if it changed
         run: |
           if ! git diff --quiet catalogue/; then

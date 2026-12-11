@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF385C"/><stop offset="1" stop-color="#E3175E"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><path d="M8 21h16M7 17.5l1.8-4.6A2 2 0 0110.7 11.6h10.6a2 2 0 011.9 1.3l1.8 4.6v3.5H7z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><circle cx="11.5" cy="21" r="1.7" fill="#fff"/><circle cx="20.5" cy="21" r="1.7" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5A5F"/>
+      <stop offset="0.55" stop-color="#FF385C"/>
+      <stop offset="1" stop-color="#C2185B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)"/>
+  <!-- radar rings: always watching -->
+  <circle cx="32" cy="34" r="22" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="32" cy="34" r="15" fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="2"/>
+  <!-- car, front view -->
+  <path d="M17 38.5v-4.2c0-1 .4-2 1.1-2.7l2.3-2.3 2.7-6.4A4 4 0 0 1 26.8 20.5h10.4a4 4 0 0 1 3.7 2.4l2.7 6.4 2.3 2.3c.7.7 1.1 1.7 1.1 2.7v4.2a2 2 0 0 1-2 2h-1.5v2.3a1.7 1.7 0 0 1-1.7 1.7h-2.1a1.7 1.7 0 0 1-1.7-1.7v-2.3H26v2.3a1.7 1.7 0 0 1-1.7 1.7h-2.1a1.7 1.7 0 0 1-1.7-1.7v-2.3H19a2 2 0 0 1-2-2z" fill="#fff"/>
+  <path d="M23.2 29.5l2.1-5a1.8 1.8 0 0 1 1.7-1.1h10a1.8 1.8 0 0 1 1.7 1.1l2.1 5z" fill="#FF385C" opacity="0.9"/>
+  <circle cx="22.6" cy="34.8" r="2.1" fill="#FF385C"/>
+  <circle cx="41.4" cy="34.8" r="2.1" fill="#FF385C"/>
+  <!-- price-drop badge -->
+  <circle cx="47" cy="17" r="9" fill="#fff"/>
+  <path d="M47 12.2v8.6M43.4 17.4l3.6 3.6 3.6-3.6" fill="none" stroke="#0A8754" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

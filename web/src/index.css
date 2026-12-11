@@ -355,3 +355,19 @@ input[type='range'] { accent-color: var(--brand); }
   .hero-points { display: flex; }
   .auth-form { align-items: center; padding: 48px; }
 }
+
+/* ---------- Variant ladder ---------- */
+.variant-scale { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+.scale-line { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #ffd1da, var(--brand), #8e1047); }
+.variant-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 640px) { .variant-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .variant-grid { grid-template-columns: repeat(4, 1fr); } }
+.variant-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  min-height: 62px; height: auto; padding: 10px 12px 10px 18px; border-radius: var(--radius-sm); text-align: left; overflow: hidden;
+}
+.variant-tile .v-step { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: color-mix(in srgb, var(--brand) calc(25% + var(--step) * 75%), #ffd1da); }
+.variant-tile .v-name { font-size: 14.5px; font-weight: 650; }
+.variant-tile .v-sub { font-size: 12px; font-weight: 500; color: var(--muted); }
+.variant-tile.any { padding-left: 12px; }
+.variant-tile.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); background: var(--subtle); }

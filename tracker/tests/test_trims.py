@@ -1,0 +1,31 @@
+"""Variant ordering from CarWale's new-car page data."""
+
+import json
+
+from tracker.trims import new_car_url, order_variants, parse_trims
+
+
+def page(trims, versions):
+    objs = [{"trimName": t, "sortOrder": i} for i, t in enumerate(trims)]
+    objs += [{"versionName": f"{t} {i}", "trimName": t, "priceOverview": {"price": p}} for i, (t, p) in enumerate(versions)]
+    return "<script>window.__DATA__=" + json.dumps({"list": objs}, separators=(",", ":")) + "</script>"
+
+
+def test_parse_trims_order_and_from_price():
+    html = page(["HTE", "HTK (O)", "HTX", "GTX Plus"], [("HTX", 1238900), ("HTE", 744900), ("HTX", 1159900), ("GTX Plus", 1384900)])
+    cur = parse_trims(html)
+    assert [t["name"] for t in cur] == ["HTE", "HTK (O)", "HTX", "GTX Plus"]
+    assert cur[2]["from"] == 1159900 and cur[1]["from"] is None
+
+
+def test_older_trims_slot_in_by_name():
+    cur = [{"name": n, "order": i, "from": None} for i, n in enumerate(["HTE", "HTE (O)", "HTK (O)", "HTK Plus", "HTX", "GTX Plus", "X Line"])]
+    variants = ["Gravity", "GTX", "GTX Plus", "HTE", "HTK", "HTK Plus", "HTX", "HTX Plus", "X Line"]
+    ordered, info = order_variants(variants, cur)
+    assert ordered == ["HTE", "HTK", "HTK Plus", "HTX", "HTX Plus", "GTX", "GTX Plus", "X Line", "Gravity"]
+    assert info["Gravity"]["other"] and info["HTX"]["current"]
+
+
+def test_new_car_url():
+    assert new_car_url("Maruti Suzuki", "maruti-suzuki-swift") == "https://www.carwale.com/maruti-suzuki-cars/swift/"
+    assert new_car_url("Kia", "kia-sonet") == "https://www.carwale.com/kia-cars/sonet/"

@@ -194,6 +194,14 @@ export default function App() {
   )
 }
 
+/** Time-appropriate greeting; late night and very early morning get a neutral one. */
+function greetingFor(hour: number): string {
+  if (hour >= 5 && hour < 12) return 'Good morning'
+  if (hour >= 12 && hour < 17) return 'Good afternoon'
+  if (hour >= 17 && hour < 22) return 'Good evening'
+  return 'Welcome back'
+}
+
 function PageHead({ title, sub, children }: { title: string; sub?: string; children?: React.ReactNode }) {
   return (
     <div className="page-head">
@@ -210,8 +218,7 @@ function FlaggedView({ profile, flags, listings, watches, onNew }: { profile: Pr
   const byId = useMemo(() => new Map(listings.map((l) => [l.id, l])), [listings])
   const raw = (profile?.name || '').trim().split(' ')[0]
   const first = raw ? raw[0].toUpperCase() + raw.slice(1) : ''
-  const hour = new Date().getHours()
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+  const greeting = greetingFor(new Date().getHours())
 
   if (!watches.length)
     return (
