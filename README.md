@@ -145,7 +145,7 @@ python -m tracker.run --local db.json --dry-run    # a run without a database or
 | Name | Where | Purpose |
 | --- | --- | --- |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Cloudflare Pages build settings | Website connection to Supabase (project URL and publishable key; public values) |
-| `SUPABASE_URL` | GitHub Actions variable | Supabase project URL |
+| `SUPABASE_URL` | GitHub Actions variable (defaults to the project URL in `tracker.yml`) | Supabase project URL |
 | `SITE_URL` | GitHub Actions variable | Website link included in alerts |
 | `SUPABASE_SECRET_KEY` | GitHub Actions secret | Tracker write access (the project's `sb_secret_…` key) |
 | `SUPABASE_DB_URL` | GitHub Actions secret | Database connection string for migrations |

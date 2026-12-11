@@ -37,7 +37,7 @@ jobs:
 
       - name: Run tracker
         env:
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://dqngcpjdpnurlyhygvfl.supabase.co' }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SITE_URL: ${{ vars.SITE_URL }}
           PRICE_NOTES_JSON: ${{ secrets.PRICE_NOTES_JSON }}
