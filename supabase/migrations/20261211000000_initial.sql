@@ -201,3 +201,19 @@ create index source_runs_source_idx on public.source_runs (source, started_at de
 
 alter table public.source_runs enable row level security;
 -- No policies: only the tracker (service role) reads or writes this table.
+
+-- ---------------------------------------------------------------------------
+-- Data API access. New Supabase projects don't expose tables automatically,
+-- so grant exactly what each role needs. Row level security (above) still
+-- decides which rows each signed-in person can see. Visitors who are not
+-- signed in (anon) get nothing.
+-- ---------------------------------------------------------------------------
+
+grant usage on schema public to authenticated, service_role;
+
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.watches to authenticated;
+grant select on public.listings, public.listing_prices, public.listing_status, public.flags to authenticated;
+
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
