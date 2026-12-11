@@ -2,7 +2,7 @@
 Where the tracker keeps its data.
 
 `SupabaseStore` talks to the project's Supabase database over its REST API,
-using the service role key (kept as a GitHub Actions secret, never in code).
+using the project's secret key (kept as a GitHub Actions secret, never in code).
 `MemoryStore` keeps everything in memory, optionally saved to a JSON file; it
 is used by the tests and for local dry runs without a database.
 
@@ -121,9 +121,13 @@ class SupabaseStore(MemoryStore):
 
     def __init__(self, url: str | None = None, key: str | None = None):
         self.url = (url or os.environ["SUPABASE_URL"]).rstrip("/") + "/rest/v1"
-        key = key or os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+        key = key or os.environ.get("SUPABASE_SECRET_KEY") or os.environ["SUPABASE_SERVICE_ROLE_KEY"]
         self.s = requests.Session()
-        self.s.headers.update({"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        self.s.headers.update({"apikey": key, "Content-Type": "application/json"})
+        if not key.startswith("sb_"):
+            # Legacy JWT service_role keys also go in the Authorization header.
+            # New "sb_secret_..." keys are sent in the apikey header only.
+            self.s.headers["Authorization"] = f"Bearer {key}"
 
     # Small helpers around the REST API -------------------------------------
     def _get(self, table: str, params: dict[str, str]) -> list[dict]:

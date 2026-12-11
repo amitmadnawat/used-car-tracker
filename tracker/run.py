@@ -245,8 +245,9 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
     tiers = args.tiers.split(",") if args.tiers else tiers_for_now(datetime.now(timezone.utc))
-    if not args.local and not (os.environ.get("SUPABASE_URL") and os.environ.get("SUPABASE_SERVICE_ROLE_KEY")):
-        log.warning("Supabase is not configured yet (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY); nothing to do.")
+    has_key = os.environ.get("SUPABASE_SECRET_KEY") or os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    if not args.local and not (os.environ.get("SUPABASE_URL") and has_key):
+        log.warning("Supabase is not configured yet (SUPABASE_URL / SUPABASE_SECRET_KEY); nothing to do.")
         return
     store = MemoryStore(args.local) if args.local else SupabaseStore()
     report = run(store, tiers, dry_run=args.dry_run)

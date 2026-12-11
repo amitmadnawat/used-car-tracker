@@ -104,7 +104,7 @@ Running cost is ₹0. A scheduled run takes under a minute, which keeps the trac
 | `flags` | Listings matching a watch, with reasons, score and the last alerted price |
 | `source_runs` | Per-page read results and problems, used by checks and repairs |
 
-Row level security lets each person see only their own profile, watches and flags. Listings are readable by any signed-in user. Only the tracker writes listings, using the service role key.
+Row level security lets each person see only their own profile, watches and flags. Listings are readable by any signed-in user. Only the tracker writes listings, using the project's secret key.
 
 ## Reference data
 
@@ -144,10 +144,10 @@ python -m tracker.run --local db.json --dry-run    # a run without a database or
 
 | Name | Where | Purpose |
 | --- | --- | --- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Cloudflare Pages build settings | Website connection to Supabase (public values) |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Cloudflare Pages build settings | Website connection to Supabase (project URL and publishable key; public values) |
 | `SUPABASE_URL` | GitHub Actions variable | Supabase project URL |
 | `SITE_URL` | GitHub Actions variable | Website link included in alerts |
-| `SUPABASE_SERVICE_ROLE_KEY` | GitHub Actions secret | Tracker write access |
+| `SUPABASE_SECRET_KEY` | GitHub Actions secret | Tracker write access (the project's `sb_secret_…` key) |
 | `SUPABASE_DB_URL` | GitHub Actions secret | Database connection string for migrations |
 | `PRICE_NOTES_JSON` | GitHub Actions secret (optional) | Earlier price notes to import |
 | `REPAIR_TRIGGER_URL`, `REPAIR_TRIGGER_TOKEN` | GitHub Actions secrets (optional) | Start a repair immediately |

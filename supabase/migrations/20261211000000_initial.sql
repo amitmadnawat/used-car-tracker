@@ -3,7 +3,7 @@
 -- Who can see what (row level security):
 --   profiles, watches   each person sees and edits only their own rows
 --   listings, prices,   any signed-in person can read; only the tracker
---   flags (own watches) writes, using the service role key, which bypasses RLS
+--   flags (own watches) writes, using the secret key (service_role), which bypasses RLS
 --   source_runs         tracker only (health of each site reader)
 
 -- ---------------------------------------------------------------------------
