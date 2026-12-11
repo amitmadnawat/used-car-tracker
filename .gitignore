@@ -19,3 +19,4 @@ quarantine/
 
 # Personal price notes (kept outside the repository; see tracker/import_notes.py)
 reference/price-notes.json
+!web/.env.production

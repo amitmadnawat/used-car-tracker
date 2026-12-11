@@ -144,7 +144,7 @@ python -m tracker.run --local db.json --dry-run    # a run without a database or
 
 | Name | Where | Purpose |
 | --- | --- | --- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Cloudflare Pages build settings | Website connection to Supabase (project URL and publishable key; public values) |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | `web/.env.production` | Website connection to Supabase (project URL and publishable key; public values) |
 | `SUPABASE_URL` | GitHub Actions variable (defaults to the project URL in `tracker.yml`) | Supabase project URL |
 | `SITE_URL` | GitHub Actions variable | Website link included in alerts |
 | `SUPABASE_SECRET_KEY` | GitHub Actions secret | Tracker write access (the project's `sb_secret_…` key) |
@@ -158,7 +158,7 @@ Each person's WhatsApp number and CallMeBot key are entered on the website's Pro
 
 1. **Supabase.** Create a project. Under Authentication, turn off email confirmation. Add `SUPABASE_DB_URL` as a secret and run the **Database** workflow to create the tables.
 2. **GitHub.** Add the variables and secrets above. The **Tracker** workflow then runs on its schedule. It can also be started by hand from the Actions tab.
-3. **Cloudflare Pages.** Connect the repository with build command `cd web && npm ci && npm run build`, output directory `web/dist`, and the two `VITE_` variables.
+3. **Cloudflare Pages.** Connect the repository with build command `cd web && npm ci && npm run build`, and output directory `web/dist`. The public Supabase settings come from `web/.env.production`.
 4. **WhatsApp.** Each person activates CallMeBot once, following the steps on the Profile page.
 
 ## Roadmap
