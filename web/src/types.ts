@@ -93,7 +93,7 @@ export interface CatalogueModel {
   name: string
   listings: number
   variants: string[] // ordered from the entry trim to the top trim
-  variant_info?: Record<string, { from: number | null; current: boolean; other?: boolean }>
+  variant_info?: Record<string, { from: number | null; current: boolean; other?: boolean; combos?: [string, string][] }> // combos: [fuel, gearbox] pairs it is sold with
   slugs: { carwale: string | null; cars24: string | null }
 }
 

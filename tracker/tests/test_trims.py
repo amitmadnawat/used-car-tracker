@@ -42,3 +42,14 @@ def test_same_number_sibling_does_not_crash():
     current = [{"name": "S1 Air", "order": 1, "from": 100}, {"name": "S1 Pro", "order": 2, "from": 200}]
     ordered, info = order_variants(["S1 Pro", "S1 X"], current)
     assert ordered[0] == "S1 Pro" and info["S1 X"].get("other")
+
+
+def test_version_combo():
+    from tracker.trims import version_combo
+    assert version_combo("HTK (O) Diesel 1.5L Turbo Automatic (TC)") == ("Diesel", "TC_AT")
+    assert version_combo("HTK (O) Petrol 1.0L Turbo Automatic (DCT)") == ("Petrol", "DCT")
+    assert version_combo("HTK (O) Petrol 1.0L Turbo Clutchless Manual (IMT)") == ("Petrol", "IMT")
+    assert version_combo("HTE Petrol 1.2L 5 Speed Manual") == ("Petrol", "MT")
+    assert version_combo("VXi AGS") is None  # no fuel word: unknown, not guessed
+    assert version_combo("Empowered Plus Long Range Electric") == ("Electric", "EV")
+    assert version_combo("Creative 45.0 kWh") == ("Electric", "EV")

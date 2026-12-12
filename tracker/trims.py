@@ -38,10 +38,41 @@ def new_car_url(make: str, carwale_slug: str) -> str:
     return f"{BASE}/{make_slug}-cars/{model_slug}/"
 
 
+# Words in a CarWale version name ("HTK (O) Diesel 1.5L Turbo Automatic (TC)")
+# that tell us the fuel and the gearbox. Values match the catalogue filters.
+_FUELS = {"petrol": "Petrol", "diesel": "Diesel", "cng": "CNG", "lpg": "LPG", "hybrid": "Hybrid", "electric": "Electric"}
+_GEARBOX = [  # first match wins, so the specific ones come first
+    (r"\((?:dct|dsg)\)|dual.clutch", "DCT"),
+    (r"\((?:cvt|ivt|e-?cvt)\)", "CVT"),
+    (r"\(amt\)|\bamt\b|ags", "AMT"),
+    (r"\(imt\)|clutchless", "IMT"),
+    (r"\(tc\)|automatic|\bat\b", "TC_AT"),
+    (r"manual|\bmt\b", "MT"),
+]
+
+
+def version_combo(version_name: str) -> tuple[str, str] | None:
+    """'HTX Diesel 1.5L Automatic (TC)' -> ('Diesel', 'TC_AT'); None if unclear."""
+    low = version_name.lower()
+    fuel = next((v for k, v in _FUELS.items() if re.search(rf"\b{k}\b", low)), None)
+    if fuel is None and re.search(r"\bkwh\b", low):  # EV versions name the battery instead
+        fuel = "Electric"
+    if fuel == "Electric":
+        return ("Electric", "EV")  # electric cars have a single-speed automatic
+    gear = next((g for pat, g in _GEARBOX if re.search(pat, low)), None)
+    if fuel == "Hybrid" and gear is None:
+        gear = "CVT"
+    return (fuel, gear) if fuel and gear else None
+
+
 def parse_trims(html: str) -> list[dict]:
-    """Return current trims as [{"name", "order", "from"}], entry trim first."""
+    """
+    Return current trims as [{"name", "order", "from", "combos"}], entry trim first.
+    "combos" lists the [fuel, gearbox] pairs that trim is sold with.
+    """
     order: dict[str, int] = {}
     price: dict[str, int] = {}
+    combos: dict[str, set] = {}
     for m in re.finditer(r'"trimName":"([^"]*)"', html):
         try:
             obj = enclosing_object(html, m.start())
@@ -54,11 +85,16 @@ def parse_trims(html: str) -> list[dict]:
         if obj.get("versionName"):  # one version (engine/gearbox) of a trim
             if p and (name not in price or p < price[name]):
                 price[name] = p
+            if (c := version_combo(obj["versionName"])) is not None:
+                combos.setdefault(name, set()).add(c)
         elif isinstance(obj.get("sortOrder"), int):  # the trim list itself
             order.setdefault(name, obj["sortOrder"])
     if not order:  # fall back to price order
         order = {n: i for i, n in enumerate(sorted(price, key=price.get))}
-    return [{"name": n, "order": o, "from": price.get(n)} for n, o in sorted(order.items(), key=lambda kv: kv[1])]
+    return [
+        {"name": n, "order": o, "from": price.get(n), "combos": sorted([list(c) for c in combos.get(n, ())])}
+        for n, o in sorted(order.items(), key=lambda kv: kv[1])
+    ]
 
 
 def _base(name: str) -> str:
@@ -110,6 +146,8 @@ def order_variants(variants: list[str], current: list[dict]) -> tuple[list[str],
         if meta:
             keyed.append((0, rank[low], v))
             info[v] = {"from": meta["from"], "current": True}
+            if meta.get("combos"):
+                info[v]["combos"] = meta["combos"]
             continue
         # An older trim: place it next to the closest current trim by name.
         # Same base or a shorter name ("HTK" vs "HTK (O)", "GTX" vs "GTX Plus")

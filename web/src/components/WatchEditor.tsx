@@ -9,6 +9,7 @@ import { Chips } from './Chips'
 import { VariantPicker } from './VariantPicker'
 import { PRIORITY_LABEL, km } from '../lib/format'
 import { newId } from '../lib/store'
+import { fuelFits, pickFuel, pickTransmission, pickVariant, transmissionFits, variantFits } from '../lib/compat'
 
 interface Props {
   catalogue: Catalogue
@@ -52,12 +53,25 @@ export function blankWatch(catalogue: Catalogue, defaults: Partial<Watch> = {}):
 export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, onDelete }: Props) {
   const [w, setW] = useState<Watch>(initial ?? blankWatch(catalogue, defaults))
   const set = (patch: Partial<Watch>) => setW((prev) => ({ ...prev, ...patch }))
+  // After picking a greyed-out option, say what was cleared to make room for it.
+  const [cleared, setCleared] = useState<{ picked: string; removed: string[]; where: 'variant' | 'fuel' | 'gear' } | null>(null)
 
   const brand = catalogue.brands.find((b) => b.name === w.make)
   const model = brand?.models.find((m) => m.name === w.model)
   const [yMin, yMax] = catalogue.filters.year_range
   const years = useMemo(() => Array.from({ length: yMax - yMin + 1 }, (_, i) => yMax - i), [yMin, yMax])
   const [pMin, pMax] = catalogue.filters.price_range
+  const gearLabel = (t: string) => catalogue.filters.transmission.find((o) => o.value === t)?.label ?? t
+  const applyPick = (where: 'variant' | 'fuel' | 'gear', picked: string, r: { sel: { variants: string[]; fuels: string[]; transmissions: string[] }; cleared: string[] }) => {
+    set({ ...r.sel, transmissions: r.sel.transmissions as Transmission[] })
+    setCleared(r.cleared.length ? { picked, removed: r.cleared.map(gearLabel), where } : null)
+  }
+  const note = (where: 'variant' | 'fuel' | 'gear') =>
+    cleared?.where === where && (
+      <p className="cleared-note" role="status">
+        Picked {cleared.picked}, so cleared {cleared.removed.join(', ')}: {cleared.removed.length > 1 ? "they don't" : "it doesn't"} come with it.
+      </p>
+    )
   const canSave = !!w.make && !!w.model && w.yearFrom <= w.yearTo
 
   const save = () => {
@@ -128,7 +142,17 @@ export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, on
         {model && model.variants.length > 0 && (
           <>
             <div className="label">Variant</div>
-            <VariantPicker model={model} selected={w.variants} onChange={(v) => set({ variants: v })} />
+            <VariantPicker
+              model={model}
+              selected={w.variants}
+              onChange={(v) => {
+                set({ variants: v })
+                setCleared(null)
+              }}
+              isAvailable={(v) => variantFits(model, v, w.fuels, w.transmissions)}
+              onPickUnavailable={(v) => applyPick('variant', v, pickVariant(model, w, v))}
+            />
+            {note('variant')}
           </>
         )}
         {model && !model.slugs.cars24 && !model.slugs.carwale && <p className="warn">No marketplace lists this model in Bangalore right now.</p>}
@@ -161,13 +185,29 @@ export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, on
       <section>
         <h3>Filters</h3>
         <div className="label">Fuel</div>
-        <Chips options={catalogue.filters.fuel} selected={w.fuels} onChange={(v) => set({ fuels: v })} />
+        <Chips
+          options={catalogue.filters.fuel}
+          selected={w.fuels}
+          onChange={(v) => {
+            set({ fuels: v })
+            setCleared(null)
+          }}
+          isAvailable={model ? (f) => fuelFits(model, w, f) : undefined}
+          onPickUnavailable={(f) => model && applyPick('fuel', f, pickFuel(model, w, f))}
+        />
+        {note('fuel')}
         <div className="label">Transmission</div>
         <Chips
           options={catalogue.filters.transmission}
           selected={w.transmissions}
-          onChange={(v) => set({ transmissions: v as Transmission[] })}
+          onChange={(v) => {
+            set({ transmissions: v as Transmission[] })
+            setCleared(null)
+          }}
+          isAvailable={model ? (t) => transmissionFits(model, w, t) : undefined}
+          onPickUnavailable={(t) => model && applyPick('gear', gearLabel(t), pickTransmission(model, w, t))}
         />
+        {note('gear')}
         <div className="label">Body type</div>
         <Chips options={catalogue.filters.body_type} selected={w.bodyTypes} onChange={(v) => set({ bodyTypes: v })} />
         <div className="grid2">

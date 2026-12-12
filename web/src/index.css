@@ -371,3 +371,29 @@ input[type='range'] { accent-color: var(--brand); }
 .variant-tile .v-sub { font-size: 12px; font-weight: 500; color: var(--muted); }
 .variant-tile.any { padding-left: 12px; }
 .variant-tile.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); background: var(--subtle); }
+
+/* Choices that clash with the rest of the selection: greyed and crossed out,
+   like an unavailable size on a shop page, but still clickable. */
+.variant-tile.unavail, .chip.unavail {
+  position: relative;
+  color: var(--muted);
+  border-style: dashed;
+  background-image: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--line-strong) 50%, transparent calc(50% + 0.6px));
+  background-color: var(--bg);
+}
+.variant-tile.unavail .v-name, .variant-tile.unavail .v-sub { opacity: 0.55; }
+.variant-tile.unavail .v-step { opacity: 0.25; }
+.chip.unavail:hover, .variant-tile.unavail:hover { border-color: var(--muted); }
+/* Hover tooltip (mouse only; on touch the note under the list explains). */
+@media (hover: hover) {
+  [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+    white-space: nowrap; padding: 6px 10px; border-radius: 8px;
+    background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 550;
+    z-index: 5; pointer-events: none; box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  }
+}
+.cleared-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--subtle); font-size: 13px; color: var(--ink); }
+.variant-tile[data-tip] { overflow: visible; }
+.variant-tile[data-tip] .v-step { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
