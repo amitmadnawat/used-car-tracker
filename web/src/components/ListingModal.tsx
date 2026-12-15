@@ -9,7 +9,7 @@ import { useRefresh } from '../lib/refresh'
 import { highlights, variantStory } from '../lib/variants'
 import { PriceChart } from './PriceChart'
 import { RefreshButton } from './RefreshButton'
-import { IconCar, IconChevron, IconClose, IconExternal, IconPin } from './Icons'
+import { IconCar, IconChevron, IconClose, IconExternal, IconLayers, IconPin } from './Icons'
 
 
 const STATUS_LABEL: Record<Listing['status'], string> = {
@@ -21,6 +21,10 @@ const STATUS_LABEL: Record<Listing['status'], string> = {
 
 interface Props {
   listing: Listing
+  /** Every listing of this same car, best first (just this one when listed once). */
+  copies: Listing[]
+  /** Show another listing of the same car in this window. */
+  onSwitch: (l: Listing) => void
   flag?: Flag
   model?: CatalogueModel
   store: DataStore
@@ -28,7 +32,7 @@ interface Props {
   onClose: () => void
 }
 
-export function ListingModal({ listing: l, flag, model, store, reload, onClose }: Props) {
+export function ListingModal({ listing: l, copies, onSwitch, flag, model, store, reload, onClose }: Props) {
   const closeBtn = useRef<HTMLButtonElement>(null)
   const [versions, setVersions] = useState<ModelVersion[]>([])
   const refresh = useRefresh(store, reload, [l.id])
@@ -38,12 +42,14 @@ export function ListingModal({ listing: l, flag, model, store, reload, onClose }
   })
 
   // Close on Escape and on the phone's Back button; keep the page behind still.
+  // Tied to the car (the window is keyed by it), so switching copies keeps it open.
+  const [opened] = useState(l.id)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeRef.current()
     }
     const onPop = () => closeRef.current()
-    window.history.pushState({ modal: l.id }, '')
+    window.history.pushState({ modal: opened }, '')
     window.addEventListener('keydown', onKey)
     window.addEventListener('popstate', onPop)
     document.body.classList.add('modal-open')
@@ -52,9 +58,9 @@ export function ListingModal({ listing: l, flag, model, store, reload, onClose }
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('popstate', onPop)
       document.body.classList.remove('modal-open')
-      if (window.history.state?.modal === l.id) window.history.back()
+      if (window.history.state?.modal === opened) window.history.back()
     }
-  }, [l.id])
+  }, [opened])
 
   useEffect(() => {
     let alive = true
@@ -88,7 +94,7 @@ export function ListingModal({ listing: l, flag, model, store, reload, onClose }
           <IconClose width={20} height={20} />
         </button>
 
-        <Carousel photos={photos} status={l.status} />
+        <Carousel key={l.id} photos={photos} status={l.status} />
 
         <div className="modal-body">
           <div className="modal-head">
@@ -125,6 +131,8 @@ export function ListingModal({ listing: l, flag, model, store, reload, onClose }
             </p>
           )}
           <p className="checked muted">{l.checkedAt ? `Price and status checked ${timeAgo(l.checkedAt)}.` : `Last seen in search ${timeAgo(l.lastSeen)}.`}</p>
+
+          {copies.length > 1 && <Copies copies={copies} current={l} onSwitch={onSwitch} />}
 
           <dl className="facts">
             {facts.map(([k, v]) => (
@@ -171,6 +179,49 @@ export function ListingModal({ listing: l, flag, model, store, reload, onClose }
     </div>
   )
 }
+
+/**
+ * The same car listed more than once (on another site, or relisted).
+ * Each row shows that listing's price and status; tap to view it here.
+ */
+function Copies({ copies, current, onSwitch }: { copies: Listing[]; current: Listing; onSwitch: (l: Listing) => void }) {
+  const prices = copies.filter((c) => c.price && (c.status === 'available' || c.status === 'reserved')).map((c) => c.price!)
+  const low = prices.length ? Math.min(...prices) : null
+  return (
+    <section className="copies-box">
+      <div className="label">
+        <IconLayers width={14} height={14} /> Listed {copies.length} times
+      </div>
+      <ul>
+        {copies.map((c) => (
+          <li key={c.id} className={c.id === current.id ? 'on' : ''}>
+            <button type="button" onClick={() => onSwitch(c)} aria-current={c.id === current.id}>
+              <span className="copy-site">
+                {SOURCE_NAME[c.source] ?? c.source}
+                <span className="muted">
+                  {[c.sellerName, c.status === 'sold' || c.status === 'removed' ? `last seen ${daysAgo(c.lastSeen)}` : `listed ${daysAgo(c.firstSeen)}`]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
+              </span>
+              <span className="copy-price">
+                {rupees(c.price)}
+                {c.price && low && c.price === low && prices.length > 1 && <em>Lowest</em>}
+              </span>
+              <span className={`avail ${c.status}`}>
+                <i className="dot" aria-hidden="true" />
+                {SHORT[c.status]}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="hint">Matched on year, variant, kilometres and owners. Prices often differ between sites.</p>
+    </section>
+  )
+}
+
+const SHORT: Record<Listing['status'], string> = { available: 'Available', reserved: 'Booked', sold: 'Sold', removed: 'Gone' }
 
 function Diff({ title, kind, items }: { title: string; kind: 'plus' | 'minus'; items: string[] }) {
   const [all, setAll] = useState(false)

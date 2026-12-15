@@ -125,7 +125,7 @@ class DemoStore implements DataStore {
     if (!this.cache) {
       const res = await fetch(`${import.meta.env.BASE_URL}demo/listings.json`)
       const raw: Listing[] = res.ok ? await res.json() : []
-      this.cache = raw.map((l) => ({ ...l, images: l.images ?? [], details: l.details ?? {}, checkedAt: l.checkedAt ?? null }))
+      this.cache = raw.map((l) => ({ ...l, images: l.images ?? [], details: l.details ?? {}, checkedAt: l.checkedAt ?? null, groupId: l.groupId ?? null }))
     }
     return this.cache
   }
@@ -257,6 +257,7 @@ function rowToListing(r: any, history: PricePoint[]): Listing {
     images: r.images ?? [],
     details: r.details ?? {},
     checkedAt: r.checked_at ?? null,
+    groupId: r.group_id ?? null,
   }
 }
 

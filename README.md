@@ -13,6 +13,8 @@ A small, private web app that watches India's used car marketplaces for the cars
 - **Budget slider with an alert marker.** Set the price range you're interested in, then drag a marker to the price that should trigger an alert. A configurable "close" band (for example 10% above the marker) catches cars that are nearly there.
 - **New listings, price drops and removals.** Every listing seen is stored with its price and availability history.
 - **Car detail view.** Tapping a car opens it in a window (a full-screen sheet on phones): a photo carousel, key facts, a price-history chart since tracking began, booked/sold status, and what its variant adds over the trim below and lacks against the trim above.
+- **One card per car.** The same car listed on two sites, or relisted under a new ID, is grouped into one card. Its window lists every copy with its price and status, so the cheapest one is easy to spot. Copies are matched on year, trim, fuel, gearbox, kilometres (within 0.3%), owners, colour, registration month and RTO; any disagreement keeps them apart. A grouped car alerts once.
+- **Matches by watch.** The Matches page shows all watches together or one watch at a time.
 - **Refresh on demand.** Refresh buttons on each car and on the Matches and All cars pages fetch the latest prices and status within a couple of minutes, without waiting for the schedule.
 - **Light and dark mode.** Follows the device, or can be set in Profile → Appearance.
 - **Priorities.** Each watch has its own check frequency: High (about every 4 hours), Normal (around 9 AM and 7 PM IST, the default) or Low (once a day).
@@ -90,6 +92,7 @@ Running cost is ₹0. A scheduled run takes under a minute, which keeps the trac
 │   ├── notify.py                Email and Telegram alerts
 │   ├── repair.py                Quarantine of bad pages
 │   ├── run.py                   One scheduled run, or a Refresh for one person or a few cars
+│   ├── dedupe.py                Groups copies of the same car across sites and relists
 │   ├── details.py               Reads single car pages (photos, features, booked/sold)
 │   ├── features.py              Trim features for the variant comparison
 │   ├── health.py                Reader health check (weekly)
@@ -108,7 +111,7 @@ Running cost is ₹0. A scheduled run takes under a minute, which keeps the trac
 | --- | --- |
 | `profiles` | Name, alert email, Telegram link and alert preferences, one row per user |
 | `watches` | Saved searches: filters, price range, alert price, close band, priority |
-| `listings` | One row per car per source, with current price, status and details |
+| `listings` | One row per car per source, with current price, status, details and `group_id` (shared by copies of the same car) |
 | `listing_prices` | Price history, marked `live` or `imported` |
 | `listing_status` | Availability history (available, reserved, sold, removed) |
 | `flags` | Listings matching a watch, with reasons, score and the last alerted price |

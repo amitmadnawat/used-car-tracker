@@ -15,6 +15,7 @@ import { createStore } from './lib/store'
 import { WatchEditor } from './components/WatchEditor'
 import { CarCard } from './components/CarCard'
 import { ListingModal } from './components/ListingModal'
+import { bestFirst, carKey, copiesByCar, onePerCar } from './lib/groups'
 import { RefreshButton } from './components/RefreshButton'
 import { useRefresh } from './lib/refresh'
 import { isDark, useTheme, type Theme } from './lib/theme'
@@ -96,7 +97,10 @@ export default function App() {
     setTab('watches')
     refresh()
   }
-  const flaggedCars = new Set(flags.map((f) => f.listingId)).size
+  // Copies of the same car (on two sites, or relisted) count and show as one car.
+  const cars = copiesByCar(listings)
+  const keyOfId = new Map(listings.map((l) => [l.id, carKey(l)]))
+  const flaggedCars = new Set(flags.map((f) => keyOfId.get(f.listingId) ?? f.listingId)).size
   const openCar = (l: Listing, flag?: Flag) => setOpened({ id: l.id, flag, snapshot: l })
   // After a refresh the car may drop out of the list (no longer listed): keep showing it.
   const openedCar = opened ? (listings.find((l) => l.id === opened.id) ?? opened.snapshot) : undefined
@@ -180,11 +184,11 @@ export default function App() {
             }
           />
         ) : tab === 'flagged' ? (
-          <FlaggedView profile={profile} flags={flags} listings={listings} watches={watches} onNew={() => setEditing('new')} onOpen={openCar} reload={refresh} past={past} setPast={setPast} />
+          <FlaggedView profile={profile} flags={flags} listings={listings} watches={watches} onNew={() => setEditing('new')} onOpen={openCar} cars={cars} reload={refresh} past={past} setPast={setPast} />
         ) : tab === 'watches' ? (
           <WatchesView watches={watches} flags={flags} onEdit={setEditing} onNew={() => setEditing('new')} />
         ) : tab === 'all' ? (
-          <AllView listings={listings} watches={watches} onOpen={openCar} reload={refresh} past={past} setPast={setPast} />
+          <AllView listings={listings} watches={watches} onOpen={openCar} cars={cars} reload={refresh} past={past} setPast={setPast} />
         ) : (
           <ProfileView
             profile={profile}
@@ -202,7 +206,10 @@ export default function App() {
 
       {openedCar && (
         <ListingModal
+          key={carKey(openedCar)}
           listing={openedCar}
+          copies={[...(cars.get(carKey(openedCar)) ?? [openedCar])].sort(bestFirst)}
+          onSwitch={(l) => setOpened({ id: l.id, flag: flags.find((f) => f.listingId === l.id && (!opened?.flag || f.watchId === opened.flag.watchId)), snapshot: l })}
           flag={opened?.flag}
           model={modelOf(openedCar)}
           store={store}
@@ -255,6 +262,8 @@ interface PastFilter {
 }
 
 interface CarListProps {
+  /** Every listing of each car, by carKey. */
+  cars: Map<string, Listing[]>
   onOpen: (l: Listing, flag?: Flag) => void
   reload: () => Promise<void>
   past: PastFilter
@@ -288,7 +297,7 @@ function PastToggles({ past, setPast, listings }: { past: PastFilter; setPast: (
   )
 }
 
-function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpen, reload, past, setPast }: { profile: Profile | null; flags: Flag[]; listings: Listing[]; watches: Watch[]; onNew: () => void } & CarListProps) {
+function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpen, cars, reload, past, setPast }: { profile: Profile | null; flags: Flag[]; listings: Listing[]; watches: Watch[]; onNew: () => void } & CarListProps) {
   const byId = useMemo(() => new Map(listings.map((l) => [l.id, l])), [listings])
   const pageRefresh = useRefresh(store, reload)
   const raw = (profile?.name || '').trim().split(' ')[0]
@@ -317,7 +326,12 @@ function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpe
   // With one watch picked, everything below (numbers and cars) is for that watch only.
   const inView = watches.filter((w) => !focus || w.id === focus.id)
   const viewFlags = focus ? allFlags.filter((f) => f.watchId === focus.id) : allFlags
-  const liveCount = (id: string) => new Set(allFlags.filter((f) => f.watchId === id && isLive(byId.get(f.listingId))).map((f) => f.listingId)).size
+  const keyOf = (f: Flag) => {
+    const l = byId.get(f.listingId)
+    return l ? carKey(l) : f.listingId
+  }
+  const countCars = (fs: Flag[]) => new Set(fs.map(keyOf)).size
+  const liveCount = (id: string) => countCars(allFlags.filter((f) => f.watchId === id && isLive(byId.get(f.listingId))))
   // Numbers count cars you can still buy; the list can also show past matches.
   const flags = viewFlags.filter((f) => isLive(byId.get(f.listingId)))
   const shown = viewFlags.filter((f) => visible(byId.get(f.listingId), past))
@@ -325,7 +339,7 @@ function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpe
   const inRange = flags.filter((f) => f.kind === 'in_range')
   const best = [...flags].sort((a, b) => b.score - a.score)[0]
   const bestCar = best ? byId.get(best.listingId) : undefined
-  const tracked = listings.filter((l) => isLive(l) && inView.some((w) => matchesFilters(w, l))).length
+  const tracked = new Set(listings.filter((l) => isLive(l) && inView.some((w) => matchesFilters(w, l))).map(carKey)).size
 
   return (
     <>
@@ -347,11 +361,11 @@ function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpe
       )}
       <div className="stats">
         <div className="stat">
-          <span className="stat-num">{new Set(inRange.map((f) => f.listingId)).size}</span>
+          <span className="stat-num">{countCars(inRange)}</span>
           <span className="stat-label">In your range</span>
         </div>
         <div className="stat">
-          <span className="stat-num">{new Set(flags.filter((f) => f.kind === 'close').map((f) => f.listingId)).size}</span>
+          <span className="stat-num">{countCars(flags.filter((f) => f.kind === 'close'))}</span>
           <span className="stat-label">Close to it</span>
         </div>
         <div className="stat">
@@ -377,12 +391,14 @@ function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpe
               <span className="muted">Alert at {rupees(w.alertPrice)}</span>
             </div>
             <div className="cards">
-              {shown
-                .filter((f) => f.watchId === w.id)
+              {onePerCar(
+                shown.filter((f) => f.watchId === w.id),
+                (f) => byId.get(f.listingId),
+              )
                 .sort((a, b) => gone(byId.get(a.listingId)) - gone(byId.get(b.listingId)) || b.score - a.score)
                 .map((f) => {
                   const l = byId.get(f.listingId)
-                  return l ? <CarCard key={f.listingId} listing={l} flag={f} onOpen={() => onOpen(l, f)} /> : null
+                  return l ? <CarCard key={f.listingId} listing={l} copies={cars.get(carKey(l))} flag={f} onOpen={() => onOpen(l, f)} /> : null
                 })}
             </div>
           </section>
@@ -427,7 +443,7 @@ function WatchesView({ watches, flags, onEdit, onNew }: { watches: Watch[]; flag
   )
 }
 
-function AllView({ listings, watches, onOpen, reload, past, setPast }: { listings: Listing[]; watches: Watch[] } & CarListProps) {
+function AllView({ listings, watches, onOpen, cars, reload, past, setPast }: { listings: Listing[]; watches: Watch[] } & CarListProps) {
   const pageRefresh = useRefresh(store, reload)
   const [watchId, setWatchId] = useState<string>(watches[0]?.id ?? '')
   const [sort, setSort] = useState<'price' | 'km' | 'year' | 'new'>('price')
@@ -436,8 +452,11 @@ function AllView({ listings, watches, onOpen, reload, past, setPast }: { listing
   const order = (a: Listing, b: Listing) =>
     sort === 'price' ? (a.price ?? 0) - (b.price ?? 0) : sort === 'km' ? (a.km ?? 0) - (b.km ?? 0) : sort === 'year' ? (b.year ?? 0) - (a.year ?? 0) : b.firstSeen.localeCompare(a.firstSeen)
   // Cars still for sale first; sold and delisted ones (when shown) after them.
-  const rows = forWatch.filter((l) => visible(l, past)).sort((a, b) => gone(a) - gone(b) || order(a, b))
-  const live = forWatch.filter(isLive).length
+  const rows = onePerCar(
+    forWatch.filter((l) => visible(l, past)).sort((a, b) => gone(a) - gone(b) || order(a, b)),
+    (l) => l,
+  )
+  const live = new Set(forWatch.filter(isLive).map(carKey)).size
   return (
     <>
       <PageHead title="All cars" sub={`${live} cars for sale on Cars24 and CarWale`}>
@@ -462,7 +481,7 @@ function AllView({ listings, watches, onOpen, reload, past, setPast }: { listing
       <PastToggles past={past} setPast={setPast} listings={forWatch} />
       <div className="cards">
         {rows.map((l) => (
-          <CarCard key={l.id} listing={l} onOpen={() => onOpen(l)} />
+          <CarCard key={l.id} listing={l} copies={cars.get(carKey(l))} onOpen={() => onOpen(l)} />
         ))}
       </div>
     </>

@@ -70,6 +70,8 @@ export interface Listing {
   details: { features?: string[]; facts?: Record<string, string> }
   /** When the car's own page was last read. */
   checkedAt: string | null
+  /** Shared by listings of the same car (on another site, or relisted). Null when listed once. */
+  groupId: string | null
 }
 
 /** One current version of a model and its equipment, from CarWale. */

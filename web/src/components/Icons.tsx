@@ -153,3 +153,9 @@ export function Logo({ size = 32 }: { size?: number }) {
     </svg>
   )
 }
+export const IconLayers = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M12 3l9 5-9 5-9-5 9-5z" />
+    <path d="M3 13l9 5 9-5" />
+  </svg>
+)

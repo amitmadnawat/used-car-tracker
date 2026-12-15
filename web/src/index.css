@@ -582,3 +582,24 @@ a.button.primary { background: linear-gradient(135deg, var(--brand), var(--brand
   /* Let the tab row scroll edge to edge on phones instead of clipping at the page margin. */
   .watch-tabs { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding: 0 16px; }
 }
+
+/* Same car listed more than once */
+.copies { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.car-status { flex-wrap: wrap; }
+.copies-box { margin: 4px 0 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 12px 4px; }
+.copies-box .label { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; }
+.copies-box ul { list-style: none; margin: 0; padding: 0; }
+.copies-box li + li { border-top: 1px solid var(--line); }
+.copies-box button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'site price' 'site status'; gap: 2px 12px; padding: 10px 8px; border-radius: 8px; }
+.copies-box button:hover { background: var(--subtle); }
+.copies-box button:focus-visible { outline: 2px solid var(--brand); }
+.copies-box li.on button { background: var(--subtle); }
+.copy-site { grid-area: site; font-weight: 600; font-size: 14px; align-self: center; }
+.copy-site .muted { font-weight: 400; display: block; font-size: 13px; }
+.copy-price { grid-area: price; font-weight: 700; text-align: right; }
+.copy-price em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--good); margin-left: 6px; }
+.copies-box .avail { grid-area: status; justify-self: end; font-size: 12px; }
+.copies-box .hint { margin: 6px 8px 8px; }
+.avail.available .dot { background: var(--good); }
+/* The window body scrolls; its sections keep their natural height instead of shrinking. */
+.modal-body > * { flex-shrink: 0; }

@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import features, notify, repair
+from .dedupe import assign_groups
 from .collect import ModelGroup, SourceResult, collect
 from .details import check_listings
 from .fetch import Fetcher
@@ -155,6 +156,50 @@ def save_source(store, res: SourceResult, existing: dict[str, dict], seen_at: st
     return new_ids
 
 
+def update_groups(store, rows: list[dict]) -> int:
+    """
+    Group listings of the same car (see dedupe.py). A car listed once has no
+    group; copies share the id of the earliest-seen one. Only changed rows are
+    written. Returns how many rows changed.
+    """
+    groups = assign_groups(rows)
+    sizes: dict[str, int] = {}
+    for g in groups.values():
+        sizes[g] = sizes.get(g, 0) + 1
+    changes = []
+    for r in rows:
+        g = groups[r["id"]]
+        want = g if sizes[g] > 1 else None
+        if r.get("group_id") != want:
+            changes.append({"id": r["id"], "group_id": want})
+            r["group_id"] = want
+    store.upsert_listings(changes)
+    return len(changes)
+
+
+def one_alert_per_car(to_alert: list[dict], existing: dict[tuple, dict], listings: list[dict]) -> list[dict]:
+    """
+    Copies of one car should not alert twice. Per watch and car, keep only
+    the cheapest copy, and skip it when another copy was already alerted at
+    the same price or lower.
+    """
+    group_of = {r["id"]: r.get("group_id") or r["id"] for r in listings}
+    alerted: dict[tuple, int] = {}
+    for (watch_id, listing_id), f in existing.items():
+        if f.get("notified_at") and f.get("last_alert_price") is not None and listing_id in group_of:
+            key = (watch_id, group_of[listing_id])
+            alerted[key] = min(alerted.get(key, f["last_alert_price"]), f["last_alert_price"])
+    best: dict[tuple, dict] = {}
+    for it in to_alert:
+        key = (it["watch"]["id"], group_of.get(it["listing"]["id"], it["listing"]["id"]))
+        price = it["listing"].get("price") or 0
+        if key in alerted and price >= alerted[key]:
+            continue  # this car (in some copy) was already alerted at this price or lower
+        if key not in best or price < (best[key]["listing"].get("price") or 0):
+            best[key] = it
+    return list(best.values())
+
+
 def update_flags(store, watches: list[dict], listings: list[dict], new_ids: set[str], report: RunReport) -> list[dict]:
     """Recompute flags for these watches. Returns items that need an alert."""
     history = store.price_history([r["id"] for r in listings])
@@ -176,6 +221,7 @@ def update_flags(store, watches: list[dict], listings: list[dict], new_ids: set[
                 to_alert.append({"watch": w, "listing": item, "flag": row})
             upserts.append(row)
     store.upsert_flags(upserts)
+    to_alert = one_alert_per_car(to_alert, existing, listings)
     # Drop flags for cars that are still listed but no longer qualify. Flags of
     # cars that were sold or delisted are kept, so past matches stay viewable.
     listed = {item["id"] for item in listings}
@@ -279,6 +325,7 @@ def run(
                 continue
             new_ids |= save_source(store, res, existing, started, report)
         store.record_runs(runs)
+        update_groups(store, store.listings_for(group.make, group.model, group.city))
 
         current = [r for r in store.listings_for(group.make, group.model, group.city) if r.get("status") != "removed"]
         to_alert = update_flags(store, ws, current, new_ids, report)

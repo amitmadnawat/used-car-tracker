@@ -3,12 +3,14 @@
 
 import { useState } from 'react'
 import type { Flag, Listing } from '../types'
+import { copiesNote } from '../lib/groups'
 import { daysAgo, km, ordinal, rupees, SOURCE_NAME, TRANSMISSION_SHORT } from '../lib/format'
-import { IconArrow, IconCar, IconDown, IconPin } from './Icons'
+import { IconArrow, IconCar, IconDown, IconLayers, IconPin } from './Icons'
 
 const STATUS_SHORT: Record<Listing['status'], string> = { available: 'Available', reserved: 'Booked', sold: 'Sold', removed: 'No longer listed' }
 
-export function CarCard({ listing: l, flag, onOpen }: { listing: Listing; flag?: Flag; onOpen: () => void }) {
+export function CarCard({ listing: l, copies, flag, onOpen }: { listing: Listing; copies?: Listing[]; flag?: Flag; onOpen: () => void }) {
+  const also = copiesNote(l, copies)
   const [imgOk, setImgOk] = useState(true)
   const drop = l.originalPrice && l.price && l.originalPrice > l.price ? l.originalPrice - l.price : 0
   const live = l.history.map((p) => p.price)
@@ -41,6 +43,11 @@ export function CarCard({ listing: l, flag, onOpen }: { listing: Listing; flag?:
             <span className={`match ${flag.kind}`}>
               <i className="dot" aria-hidden="true" />
               {flag.kind === 'in_range' ? 'In your range' : 'Close to your price'}
+            </span>
+          )}
+          {also && (
+            <span className="copies" title="The same car, listed more than once. Open it to compare.">
+              <IconLayers width={14} height={14} /> {also}
             </span>
           )}
           {l.status !== 'available' && (
