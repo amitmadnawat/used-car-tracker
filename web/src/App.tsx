@@ -17,7 +17,7 @@ import { CarCard } from './components/CarCard'
 import { ListingModal } from './components/ListingModal'
 import { RefreshButton } from './components/RefreshButton'
 import { useRefresh } from './lib/refresh'
-import { getTheme, setTheme, type Theme } from './lib/theme'
+import { isDark, useTheme, type Theme } from './lib/theme'
 import { matchesFilters } from './lib/flags'
 import { PRIORITY_LABEL, rupees, lakh } from './lib/format'
 import { APP_NAME } from './lib/brand'
@@ -114,6 +114,7 @@ export default function App() {
         <div className="brand">
           <Logo />
           <span>{APP_NAME}</span>
+          <ThemeToggle />
         </div>
         <button className="primary new-watch" onClick={() => setEditing('new')}>
           <IconPlus width={18} height={18} /> New watch
@@ -142,9 +143,12 @@ export default function App() {
           <Logo size={28} />
           <span>{APP_NAME}</span>
         </div>
-        <button className="icon-btn primary" aria-label="New watch" onClick={() => setEditing('new')}>
-          <IconPlus width={20} height={20} />
-        </button>
+        <div className="topbar-actions">
+          <ThemeToggle />
+          <button className="icon-btn primary" aria-label="New watch" onClick={() => setEditing('new')}>
+            <IconPlus width={20} height={20} />
+          </button>
+        </div>
       </header>
 
       <main className="content">
@@ -536,9 +540,20 @@ function ProfileView({ profile, onSave, onSignOut }: { profile: Profile | null; 
   )
 }
 
+/** Sun / moon switch in the corner: flips between light and dark. */
+function ThemeToggle() {
+  const [theme, setTheme] = useTheme()
+  const dark = isDark(theme)
+  return (
+    <button type="button" className="theme-toggle" onClick={() => setTheme(dark ? 'light' : 'dark')} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}>
+      {dark ? <IconSun width={18} height={18} /> : <IconMoon width={18} height={18} />}
+    </button>
+  )
+}
+
 /** Light / Dark / Automatic. Applies at once and is remembered on this device. */
 function Appearance() {
-  const [theme, set] = useState<Theme>(getTheme())
+  const [theme, setTheme] = useTheme()
   const options: { id: Theme; label: string; icon?: typeof IconSun }[] = [
     { id: 'system', label: 'Automatic' },
     { id: 'light', label: 'Light', icon: IconSun },
@@ -555,10 +570,7 @@ function Appearance() {
             role="radio"
             aria-checked={theme === id}
             className={theme === id ? 'on' : ''}
-            onClick={() => {
-              setTheme(id)
-              set(id)
-            }}
+            onClick={() => setTheme(id)}
           >
             {Icon && <Icon width={16} height={16} />} {label}
           </button>

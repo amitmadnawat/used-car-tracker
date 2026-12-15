@@ -4,8 +4,9 @@
 import { useState } from 'react'
 import type { Flag, Listing } from '../types'
 import { daysAgo, km, ordinal, rupees, SOURCE_NAME, TRANSMISSION_SHORT } from '../lib/format'
-import { Sparkline } from './Sparkline'
 import { IconArrow, IconCar, IconDown, IconPin } from './Icons'
+
+const STATUS_SHORT: Record<Listing['status'], string> = { available: 'Available', reserved: 'Booked', sold: 'Sold', removed: 'No longer listed' }
 
 export function CarCard({ listing: l, flag, onOpen }: { listing: Listing; flag?: Flag; onOpen: () => void }) {
   const [imgOk, setImgOk] = useState(true)
@@ -26,12 +27,6 @@ export function CarCard({ listing: l, flag, onOpen }: { listing: Listing; flag?:
             <IconCar width={44} height={44} />
           </div>
         )}
-        <div className="photo-tags">
-          {flag && <span className={`tag ${flag.kind}`}>{flag.kind === 'in_range' ? 'In your range' : 'Close to your price'}</span>}
-          {l.status === 'reserved' && <span className="tag reserved">Booked</span>}
-          {l.status === 'sold' && <span className="tag reserved">Sold</span>}
-          {l.status === 'removed' && <span className="tag reserved">No longer listed</span>}
-        </div>
         {flag && (
           <span className="score" title="Deal score, 0 to 100">
             {flag.score}
@@ -41,6 +36,20 @@ export function CarCard({ listing: l, flag, onOpen }: { listing: Listing; flag?:
       </button>
 
       <div className="car-body">
+        <div className="car-status">
+          {flag && (
+            <span className={`match ${flag.kind}`}>
+              <i className="dot" aria-hidden="true" />
+              {flag.kind === 'in_range' ? 'In your range' : 'Close to your price'}
+            </span>
+          )}
+          {l.status !== 'available' && (
+            <span className={`avail ${l.status}`}>
+              <i className="dot" aria-hidden="true" />
+              {STATUS_SHORT[l.status]}
+            </span>
+          )}
+        </div>
         <div className="car-title">
           <h3>
             {l.year} {l.make} {l.model}
@@ -77,7 +86,6 @@ export function CarCard({ listing: l, flag, onOpen }: { listing: Listing; flag?:
           <span className="where">
             <IconPin width={14} height={14} /> {l.area ?? 'Bangalore'} · {l.status === 'sold' || l.status === 'removed' ? `last seen ${daysAgo(l.lastSeen)}` : daysAgo(l.firstSeen)}
           </span>
-          <Sparkline points={l.history} />
           <span className="open">
             Details <IconArrow width={14} height={14} />
           </span>

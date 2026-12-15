@@ -93,7 +93,12 @@ export function ListingModal({ listing: l, flag, model, store, reload, onClose }
         <div className="modal-body">
           <div className="modal-head">
             <span className={`status-badge ${l.status}`}>{STATUS_LABEL[l.status]}</span>
-            {flag && <span className={`tag ${flag.kind}`}>{flag.kind === 'in_range' ? 'In your range' : 'Close to your price'}</span>}
+            {flag && (
+              <span className={`match ${flag.kind}`}>
+                <i className="dot" aria-hidden="true" />
+                {flag.kind === 'in_range' ? 'In your range' : 'Close to your price'}
+              </span>
+            )}
             <h2>
               {l.year} {l.make} {l.model}
             </h2>
