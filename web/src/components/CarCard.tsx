@@ -30,6 +30,7 @@ export function CarCard({ listing: l, flag, onOpen }: { listing: Listing; flag?:
           {flag && <span className={`tag ${flag.kind}`}>{flag.kind === 'in_range' ? 'In your range' : 'Close to your price'}</span>}
           {l.status === 'reserved' && <span className="tag reserved">Booked</span>}
           {l.status === 'sold' && <span className="tag reserved">Sold</span>}
+          {l.status === 'removed' && <span className="tag reserved">No longer listed</span>}
         </div>
         {flag && (
           <span className="score" title="Deal score, 0 to 100">
@@ -74,7 +75,7 @@ export function CarCard({ listing: l, flag, onOpen }: { listing: Listing; flag?:
 
         <div className="car-foot">
           <span className="where">
-            <IconPin width={14} height={14} /> {l.area ?? 'Bangalore'} · {daysAgo(l.firstSeen)}
+            <IconPin width={14} height={14} /> {l.area ?? 'Bangalore'} · {l.status === 'sold' || l.status === 'removed' ? `last seen ${daysAgo(l.lastSeen)}` : daysAgo(l.firstSeen)}
           </span>
           <Sparkline points={l.history} />
           <span className="open">

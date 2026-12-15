@@ -176,7 +176,10 @@ def update_flags(store, watches: list[dict], listings: list[dict], new_ids: set[
                 to_alert.append({"watch": w, "listing": item, "flag": row})
             upserts.append(row)
     store.upsert_flags(upserts)
-    store.delete_flags([k for k in existing if k not in keep])
+    # Drop flags for cars that are still listed but no longer qualify. Flags of
+    # cars that were sold or delisted are kept, so past matches stay viewable.
+    listed = {item["id"] for item in listings}
+    store.delete_flags([k for k in existing if k not in keep and k[1] in listed])
     report.flags += len(upserts)
     return to_alert
 

@@ -113,6 +113,12 @@ export function ListingModal({ listing: l, flag, model, store, reload, onClose }
             </a>
             <RefreshButton state={refresh.state} onClick={refresh.start} />
           </div>
+          {(l.status === 'sold' || l.status === 'removed') && (
+            <p className="gone-note">
+              {l.status === 'sold' ? 'Sold' : 'Taken off the site'} · last seen {daysAgo(l.lastSeen)}. The link above is the car's original page; the site may now show
+              a "sold" notice or similar cars instead.
+            </p>
+          )}
           <p className="checked muted">{l.checkedAt ? `Price and status checked ${timeAgo(l.checkedAt)}.` : `Last seen in search ${timeAgo(l.lastSeen)}.`}</p>
 
           <dl className="facts">
@@ -134,7 +140,7 @@ export function ListingModal({ listing: l, flag, model, store, reload, onClose }
 
           <section className="modal-section">
             <h3>Price history</h3>
-            <PriceChart points={l.history} current={l.price} />
+            <PriceChart points={l.history} current={l.price} until={l.status === 'sold' || l.status === 'removed' ? l.lastSeen : undefined} />
           </section>
 
           {(story || has.length > 0) && (

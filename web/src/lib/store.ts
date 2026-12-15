@@ -344,7 +344,7 @@ class SupabaseStore implements DataStore {
   async listListings(watches: Watch[]) {
     const models = [...new Set(watches.map((w) => w.model))]
     if (!models.length) return []
-    const { data, error } = await this.db.from('listings').select('*').in('model', models).neq('status', 'removed')
+    const { data, error } = await this.db.from('listings').select('*').in('model', models)
     if (error) throw error
     const rows = data ?? []
     const ids = rows.map((r: any) => r.id)

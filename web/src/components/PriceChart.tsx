@@ -14,7 +14,7 @@ const DAY = 86_400_000
 
 const fmtDay = (t: number) => new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 
-export function PriceChart({ points, current }: { points: PricePoint[]; current: number | null }) {
+export function PriceChart({ points, current, until }: { points: PricePoint[]; current: number | null; until?: string }) {
   const box = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(480)
   const [hover, setHover] = useState<number | null>(null)
@@ -31,7 +31,8 @@ export function PriceChart({ points, current }: { points: PricePoint[]; current:
   if (!pts.length && current) pts.push({ t: Date.now(), price: current, imported: false })
   if (!pts.length) return <p className="muted">No price history yet.</p>
 
-  const today = Date.now()
+  // A sold or delisted car's line stops on the day it was last seen.
+  const today = until ? Date.parse(until) : Date.now()
   const t0 = Math.min(pts[0].t, today - DAY)
   const t1 = Math.max(today, pts[pts.length - 1].t)
   const prices = pts.map((p) => p.price)
@@ -105,7 +106,7 @@ export function PriceChart({ points, current }: { points: PricePoint[]; current:
           ))}
           {dayTicks.map((t, i) => (
             <text key={t} x={x(t)} y={H - 6} className="axis" textAnchor={i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}>
-              {i === 2 ? 'Today' : fmtDay(t)}
+              {i === 2 && !until ? 'Today' : fmtDay(t)}
             </text>
           ))}
           {importedPath && <path d={importedPath} className="line imported" />}

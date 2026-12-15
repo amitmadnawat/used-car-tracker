@@ -16,7 +16,6 @@ export function matchesFilters(w: Watch, l: Listing): boolean {
   if (w.kmMax != null && l.km != null && l.km > w.kmMax) return false
   if (w.ownersMax != null && l.owners != null && l.owners > w.ownersMax) return false
   if (w.sellerTypes.length && l.sellerType && !w.sellerTypes.includes(l.sellerType)) return false
-  if (l.status === 'sold' || l.status === 'removed') return false
   return true
 }
 
@@ -27,7 +26,9 @@ export function closeLimit(w: Watch): number {
 
 /** Build the flag (or null) for one listing against one watch. */
 export function flagFor(w: Watch, l: Listing): Flag | null {
-  if (!matchesFilters(w, l) || l.price == null) return null
+  // Sold and delisted cars still match a watch's filters (so they can be
+  // shown as history) but are never flagged.
+  if (!matchesFilters(w, l) || l.price == null || l.status === 'sold' || l.status === 'removed') return null
   const limit = closeLimit(w)
   if (l.price > limit) return null
   const kind = l.price <= w.alertPrice ? 'in_range' : 'close'

@@ -132,6 +132,16 @@ def test_missing_cars_marked_removed_after_two_complete_checks(store, tmp_path):
     assert gone["status"] == "removed"
 
 
+def test_flags_of_gone_cars_are_kept_as_history(store, tmp_path):
+    tracker_run.run(store, ["high"], fetcher=FakeFetcher(dict(SONET_ROUTES)), quarantine_dir=tmp_path)
+    flagged = store.t["flags"][0]["listing_id"]
+    car = next(r for r in store.t["listings"] if r["id"] == flagged)
+    car["status"] = "sold"  # e.g. a car page said "sold"
+    current = [r for r in store.t["listings"] if r["status"] not in ("sold", "removed")]
+    tracker_run.update_flags(store, store.active_watches(), current, set(), tracker_run.RunReport())
+    assert any(f["listing_id"] == flagged for f in store.t["flags"])
+
+
 def test_priority_tiers():
     ws = [dict(WATCH, id="h", priority="high", last_checked_at="x"), dict(WATCH, id="n", priority="normal", last_checked_at="x"), dict(WATCH, id="new", priority="low", last_checked_at=None)]
     assert [w["id"] for w in tracker_run.due_watches(ws, ["high"])] == ["h", "new"]
