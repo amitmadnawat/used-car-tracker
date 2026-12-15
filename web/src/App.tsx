@@ -294,6 +294,13 @@ function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpe
   const raw = (profile?.name || '').trim().split(' ')[0]
   const first = raw ? raw[0].toUpperCase() + raw.slice(1) : ''
   const greeting = greetingFor(new Date().getHours())
+  // Which watch the page shows: 'all' or one watch id. Remembered on this device.
+  const [focusId, setFocusId] = useState<string>(() => localStorage.getItem('uct-matches-watch') ?? 'all')
+  const focus = watches.find((w) => w.id === focusId)
+  const pickFocus = (id: string) => {
+    setFocusId(id)
+    localStorage.setItem('uct-matches-watch', id)
+  }
 
   if (!watches.length)
     return (
@@ -307,20 +314,37 @@ function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpe
       </>
     )
 
+  // With one watch picked, everything below (numbers and cars) is for that watch only.
+  const inView = watches.filter((w) => !focus || w.id === focus.id)
+  const viewFlags = focus ? allFlags.filter((f) => f.watchId === focus.id) : allFlags
+  const liveCount = (id: string) => new Set(allFlags.filter((f) => f.watchId === id && isLive(byId.get(f.listingId))).map((f) => f.listingId)).size
   // Numbers count cars you can still buy; the list can also show past matches.
-  const flags = allFlags.filter((f) => isLive(byId.get(f.listingId)))
-  const shown = allFlags.filter((f) => visible(byId.get(f.listingId), past))
-  const pastMatches = listings.filter((l) => !isLive(l) && allFlags.some((f) => f.listingId === l.id))
+  const flags = viewFlags.filter((f) => isLive(byId.get(f.listingId)))
+  const shown = viewFlags.filter((f) => visible(byId.get(f.listingId), past))
+  const pastMatches = listings.filter((l) => !isLive(l) && viewFlags.some((f) => f.listingId === l.id))
   const inRange = flags.filter((f) => f.kind === 'in_range')
   const best = [...flags].sort((a, b) => b.score - a.score)[0]
   const bestCar = best ? byId.get(best.listingId) : undefined
-  const tracked = listings.filter((l) => isLive(l) && watches.some((w) => matchesFilters(w, l))).length
+  const tracked = listings.filter((l) => isLive(l) && inView.some((w) => matchesFilters(w, l))).length
 
   return (
     <>
       <PageHead title={`${greeting}${first ? `, ${first}` : ''}`} sub={flags.length ? 'Here are the cars worth a look right now.' : undefined}>
         <RefreshButton state={pageRefresh.state} onClick={pageRefresh.start} label="Refresh all" />
       </PageHead>
+      {watches.length > 1 && (
+        <div className="watch-tabs" role="tablist" aria-label="Show matches for">
+          <button role="tab" aria-selected={!focus} className={`chip${!focus ? ' on' : ''}`} onClick={() => pickFocus('all')}>
+            All watches
+          </button>
+          {watches.map((w) => (
+            <button key={w.id} role="tab" aria-selected={focus?.id === w.id} className={`chip${focus?.id === w.id ? ' on' : ''}`} onClick={() => pickFocus(w.id)}>
+              {w.name || `${w.make} ${w.model}`}
+              <span className="tab-count">{liveCount(w.id)}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div className="stats">
         <div className="stat">
           <span className="stat-num">{new Set(inRange.map((f) => f.listingId)).size}</span>
@@ -344,7 +368,7 @@ function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpe
 
       {pastMatches.length > 0 && <PastToggles past={past} setPast={setPast} listings={pastMatches} />}
 
-      {watches
+      {inView
         .filter((w) => shown.some((f) => f.watchId === w.id))
         .map((w) => (
           <section key={w.id} className="group">

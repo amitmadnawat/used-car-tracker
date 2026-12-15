@@ -570,3 +570,15 @@ a.button.primary { background: linear-gradient(135deg, var(--brand), var(--brand
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
 .car-foot .where { display: block; }
 .car-foot .where svg { vertical-align: -2px; margin-right: 2px; }
+
+/* Matches page: pick one watch or all of them. Scrolls sideways on phones. */
+.watch-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 20px; padding-bottom: 2px; scrollbar-width: none; }
+.watch-tabs::-webkit-scrollbar { display: none; }
+.watch-tabs .chip { flex: none; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tab-count { font-size: 12px; font-weight: 600; min-width: 20px; padding: 1px 6px; border-radius: 6px; background: var(--subtle); color: var(--ink-2); text-align: center; }
+.chip.on .tab-count { background: rgba(255, 255, 255, 0.18); color: inherit; }
+:root[data-theme='dark'] .chip.on .tab-count { background: rgba(0, 0, 0, 0.12); }
+@media (max-width: 899px) {
+  /* Let the tab row scroll edge to edge on phones instead of clipping at the page margin. */
+  .watch-tabs { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding: 0 16px; }
+}
