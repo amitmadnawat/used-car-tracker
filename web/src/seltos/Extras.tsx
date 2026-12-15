@@ -48,10 +48,11 @@ function LoopScene({ scene, ms = 9000, hud = false }: { scene: Scene; ms?: numbe
 
 /** Sweeps the gauge from 0 to full (with a little overshoot) when it comes into view or the engine changes. */
 function useRev(ref: RefObject<HTMLElement | null>, key: number) {
-  const [v, setV] = useState(0)
+  // With reduced motion the gauge simply starts full and never animates.
+  const [v, setV] = useState(() => (reducedMotion() ? 1 : 0))
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || reducedMotion()) return
     let raf = 0
     const run = () => {
       cancelAnimationFrame(raf)
@@ -63,10 +64,6 @@ function useRev(ref: RefObject<HTMLElement | null>, key: number) {
         if (k < 1) raf = requestAnimationFrame(step)
       }
       raf = requestAnimationFrame(step)
-    }
-    if (reducedMotion()) {
-      setV(1)
-      return
     }
     const io = new IntersectionObserver(([en]) => en.isIntersecting && run(), { threshold: 0.4 })
     io.observe(el)
