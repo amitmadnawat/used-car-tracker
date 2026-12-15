@@ -121,7 +121,8 @@ export function Powertrain() {
           ))}
           <span className="power-pill" style={{ transform: `translateX(${pick * 100}%)` }} />
         </div>
-        <div className="power-body rv" key={e.id}>
+        {/* Keyed so the swap animation replays; no .rv here, or the remounted card would stay hidden. */}
+        <div className="power-body" key={e.id}>
           <div className="gauge">
             <svg viewBox="0 0 200 120">
               <defs>
