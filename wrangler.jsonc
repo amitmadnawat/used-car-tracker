@@ -6,6 +6,8 @@
   "name": "used-car-tracker",
   "compatibility_date": "2026-12-01",
   "main": "worker/index.ts",
+  // Keep variables added in the Cloudflare dashboard when a new version deploys.
+  "keep_vars": true,
   "assets": {
     "directory": "./web/dist",
     "binding": "ASSETS",

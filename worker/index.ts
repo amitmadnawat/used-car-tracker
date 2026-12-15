@@ -15,6 +15,7 @@
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
   GITHUB_ACTIONS_TOKEN?: string
+  GITHUB_TOKEN?: string // older name, still accepted
   GITHUB_REPO: string
   SUPABASE_URL: string
   SUPABASE_PUBLISHABLE_KEY: string
@@ -36,7 +37,8 @@ export default {
 
 async function refresh(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'POST') return json(405, { error: 'Use POST' })
-  if (!env.GITHUB_ACTIONS_TOKEN) return json(503, { error: 'not_configured', message: 'Refresh is not set up yet (GITHUB_ACTIONS_TOKEN missing).' })
+  const githubToken = (env.GITHUB_ACTIONS_TOKEN || env.GITHUB_TOKEN || '').trim()
+  if (!githubToken) return json(503, { error: 'not_configured', message: 'Refresh is not set up yet (GITHUB_ACTIONS_TOKEN missing).' })
 
   // Only signed-in people can start a refresh: check their session with Supabase.
   const token = (request.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
@@ -61,7 +63,7 @@ async function refresh(request: Request, env: Env): Promise<Response> {
   const gh = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/refresh.yml/dispatches`, {
     method: 'POST',
     headers: {
-      authorization: `Bearer ${env.GITHUB_ACTIONS_TOKEN}`,
+      authorization: `Bearer ${githubToken}`,
       accept: 'application/vnd.github+json',
       'user-agent': 'used-car-tracker-site',
       'x-github-api-version': '2022-11-28',
