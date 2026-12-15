@@ -9,6 +9,7 @@
 //
 // Layout: a sidebar on wide screens, a top bar plus bottom tab bar on phones.
 
+import './index.css'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Catalogue, Flag, Listing, Profile, Watch } from './types'
 import { createStore } from './lib/store'

@@ -7,3 +7,8 @@ npm install
 npm run dev     # preview mode on sample data unless .env.local sets Supabase values
 npm run build   # output in dist/
 ```
+
+## Pages
+
+- `/` is the Used Car Tracker app (`src/App.tsx`).
+- `/seltos` is a standalone showcase of the 2026 Kia Seltos HTX(A) and its ADAS features (`src/seltos/`). It has its own styles and light/dark switch, draws the car with three.js and the feature scenes as animated SVG, and is loaded separately so it adds nothing to the tracker's download.
