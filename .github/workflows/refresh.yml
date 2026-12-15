@@ -1,0 +1,54 @@
+# Started by the website's Refresh buttons (through the site's /api/refresh
+# endpoint), so someone can get the latest prices and booked/sold status
+# without waiting for the next scheduled run.
+#   user      the person who pressed Refresh: all their watches are re-read
+#   listings  optional comma list of listing ids: only those cars are re-read
+name: Refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      user:
+        description: "User id (refresh all of this person's watches)"
+        required: true
+      listings:
+        description: "Optional comma list of listing ids (refresh only these cars)"
+        default: ""
+
+run-name: Refresh ${{ inputs.listings != '' && 'cars' || 'watches' }}
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tracker/requirements.txt
+      - run: pip install -r tracker/requirements.txt
+
+      - name: Refresh
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://dqngcpjdpnurlyhygvfl.supabase.co' }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://used-car-tracker.amitmadnawat.workers.dev' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          REFRESH_USER: ${{ inputs.user }}
+          REFRESH_LISTINGS: ${{ inputs.listings }}
+        # Inputs go through environment variables, never straight into the script.
+        run: |
+          if [ -n "$REFRESH_LISTINGS" ]; then
+            python -m tracker.run --listings "$REFRESH_LISTINGS"
+          else
+            python -m tracker.run --user "$REFRESH_USER"
+          fi

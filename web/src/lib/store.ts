@@ -7,7 +7,7 @@
 //    trying the app before the database exists.
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import type { Flag, Listing, PricePoint, Profile, Watch } from '../types'
+import type { Flag, Listing, ModelVersion, PricePoint, Profile, Watch } from '../types'
 import { flagFor } from './flags'
 
 export interface DataStore {
@@ -25,6 +25,16 @@ export interface DataStore {
   listListings(watches: Watch[]): Promise<Listing[]>
   /** Flags for the user's watches, best first. */
   listFlags(watches: Watch[], listings: Listing[]): Promise<Flag[]>
+  /** Current versions of a model with their equipment (empty if not read yet). */
+  modelVersions(make: string, model: string): Promise<ModelVersion[]>
+  /**
+   * Ask for fresh data now: these cars only, or (no ids) all of the person's
+   * watches. Returns when the request was accepted; the data arrives a minute
+   * or two later, see refreshDone.
+   */
+  requestRefresh(listingIds?: string[]): Promise<string>
+  /** True once the refresh started at `since` has saved its results. */
+  refreshDone(since: string, listingIds?: string[]): Promise<boolean>
 }
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
@@ -114,13 +124,33 @@ class DemoStore implements DataStore {
   async listListings() {
     if (!this.cache) {
       const res = await fetch(`${import.meta.env.BASE_URL}demo/listings.json`)
-      this.cache = res.ok ? ((await res.json()) as Listing[]) : []
+      const raw: Listing[] = res.ok ? await res.json() : []
+      this.cache = raw.map((l) => ({ ...l, images: l.images ?? [], details: l.details ?? {}, checkedAt: l.checkedAt ?? null }))
     }
     return this.cache
   }
 
   async listFlags(watches: Watch[], listings: Listing[]) {
     return computeFlags(watches, listings)
+  }
+
+  private versions: Record<string, ModelVersion[]> | null = null
+
+  async modelVersions(make: string, model: string) {
+    if (!this.versions) {
+      const res = await fetch(`${import.meta.env.BASE_URL}demo/model_features.json`)
+      this.versions = res.ok ? await res.json() : {}
+    }
+    return this.versions?.[`${make}|${model}`] ?? []
+  }
+
+  // Preview mode has no tracker behind it: pretend the refresh took a few seconds.
+  async requestRefresh() {
+    return new Date().toISOString()
+  }
+
+  async refreshDone(since: string) {
+    return Date.now() - Date.parse(since) > 3000
   }
 }
 
@@ -224,6 +254,9 @@ function rowToListing(r: any, history: PricePoint[]): Listing {
     firstSeen: r.first_seen,
     lastSeen: r.last_seen,
     history,
+    images: r.images ?? [],
+    details: r.details ?? {},
+    checkedAt: r.checked_at ?? null,
   }
 }
 
@@ -344,5 +377,32 @@ class SupabaseStore implements DataStore {
         createdAt: r.created_at,
       }))
       .sort((a: Flag, b: Flag) => b.score - a.score)
+  }
+
+  async modelVersions(make: string, model: string) {
+    const { data } = await this.db.from('model_features').select('versions').eq('make', make).eq('model', model).maybeSingle()
+    return (data?.versions ?? []) as ModelVersion[]
+  }
+
+  async requestRefresh(listingIds?: string[]) {
+    // The site's own /api/refresh endpoint starts the tracker on GitHub Actions.
+    const { data } = await this.db.auth.getSession()
+    const res = await fetch('/api/refresh', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${data.session?.access_token ?? ''}` },
+      body: JSON.stringify({ listings: listingIds ?? [] }),
+    })
+    const body = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(body.message || body.error || `Refresh failed (${res.status})`)
+    return body.started as string
+  }
+
+  async refreshDone(since: string, listingIds?: string[]) {
+    if (listingIds?.length) {
+      const { data } = await this.db.from('listings').select('checked_at').in('id', listingIds)
+      return (data ?? []).every((r: any) => r.checked_at && Date.parse(r.checked_at) >= Date.parse(since))
+    }
+    const { data } = await this.db.from('watches').select('last_checked_at').eq('active', true)
+    return (data ?? []).every((r: any) => r.last_checked_at && Date.parse(r.last_checked_at) >= Date.parse(since))
   }
 }

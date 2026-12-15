@@ -1,14 +1,13 @@
 // One listing: photo, price, key facts, why it was flagged and its price trend.
+// Tapping it opens the car's detail window (onOpen).
 
 import { useState } from 'react'
 import type { Flag, Listing } from '../types'
-import { daysAgo, km, ordinal, rupees, TRANSMISSION_SHORT } from '../lib/format'
+import { daysAgo, km, ordinal, rupees, SOURCE_NAME, TRANSMISSION_SHORT } from '../lib/format'
 import { Sparkline } from './Sparkline'
 import { IconArrow, IconCar, IconDown, IconPin } from './Icons'
 
-const SOURCE_NAME: Record<string, string> = { cars24: 'Cars24', carwale: 'CarWale', cardekho: 'CarDekho', olx: 'OLX', manual: 'Added by hand' }
-
-export function CarCard({ listing: l, flag }: { listing: Listing; flag?: Flag }) {
+export function CarCard({ listing: l, flag, onOpen }: { listing: Listing; flag?: Flag; onOpen: () => void }) {
   const [imgOk, setImgOk] = useState(true)
   const drop = l.originalPrice && l.price && l.originalPrice > l.price ? l.originalPrice - l.price : 0
   const live = l.history.map((p) => p.price)
@@ -18,8 +17,8 @@ export function CarCard({ listing: l, flag }: { listing: Listing; flag?: Flag })
   const reasons = (flag?.reasons ?? []).filter((r) => !/your alert price/.test(r))
 
   return (
-    <article className={`car ${flag?.kind ?? ''}`}>
-      <a className="car-photo" href={l.url} target="_blank" rel="noreferrer" aria-label={`Open on ${SOURCE_NAME[l.source] ?? l.source}`}>
+    <article className={`car ${flag?.kind ?? ''} ${l.status !== 'available' ? 'unavailable' : ''}`} onClick={onOpen}>
+      <button type="button" className="car-photo" aria-label={`Details of ${l.year} ${l.make} ${l.model} ${l.variant}`}>
         {l.imageUrl && imgOk ? (
           <img src={l.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setImgOk(false)} />
         ) : (
@@ -29,7 +28,8 @@ export function CarCard({ listing: l, flag }: { listing: Listing; flag?: Flag })
         )}
         <div className="photo-tags">
           {flag && <span className={`tag ${flag.kind}`}>{flag.kind === 'in_range' ? 'In your range' : 'Close to your price'}</span>}
-          {l.status === 'reserved' && <span className="tag reserved">Reserved</span>}
+          {l.status === 'reserved' && <span className="tag reserved">Booked</span>}
+          {l.status === 'sold' && <span className="tag reserved">Sold</span>}
         </div>
         {flag && (
           <span className="score" title="Deal score, 0 to 100">
@@ -37,7 +37,7 @@ export function CarCard({ listing: l, flag }: { listing: Listing; flag?: Flag })
           </span>
         )}
         <span className="source">{SOURCE_NAME[l.source] ?? l.source}</span>
-      </a>
+      </button>
 
       <div className="car-body">
         <div className="car-title">
@@ -77,9 +77,9 @@ export function CarCard({ listing: l, flag }: { listing: Listing; flag?: Flag })
             <IconPin width={14} height={14} /> {l.area ?? 'Bangalore'} · {daysAgo(l.firstSeen)}
           </span>
           <Sparkline points={l.history} />
-          <a href={l.url} target="_blank" rel="noreferrer" className="open">
-            View <IconArrow width={14} height={14} />
-          </a>
+          <span className="open">
+            Details <IconArrow width={14} height={14} />
+          </span>
         </div>
       </div>
     </article>

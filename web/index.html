@@ -12,6 +12,20 @@
     <meta name="apple-mobile-web-app-title" content="Car Tracker" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Used Car Tracker</title>
+    <script>
+      // Apply the saved Light/Dark choice before the page draws.
+      try {
+        var t = localStorage.getItem('uct-theme')
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t
+          document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+              m.setAttribute('content', t === 'dark' ? '#0e0f12' : '#ffffff')
+            })
+          })
+        }
+      } catch (e) {}
+    </script>
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="./manifest.webmanifest" />

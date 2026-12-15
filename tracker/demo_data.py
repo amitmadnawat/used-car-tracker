@@ -130,16 +130,39 @@ def default_watches(seen: str) -> list[dict]:
     ]
 
 
+def add_live_details(out: Path, listings: list[dict], count: int) -> None:
+    """
+    Optional (--live): open a few demo cars' own pages and the model's trim
+    features right now, so the preview's detail window has photos, features
+    and the variant comparison. Needs internet; the rest of the demo doesn't.
+    """
+    from .details import read_detail
+    from .features import read_model
+    from .fetch import Fetcher
+
+    f = Fetcher()
+    for item in listings[:count]:
+        row = {"id": item["id"], "source": item["source"], "source_id": item["sourceId"], "url": item["url"]}
+        d = read_detail(f, row)
+        if d and d.status != "removed":
+            item.update(images=d.images[:24], details={"features": d.features, "facts": d.facts}, checkedAt=f"{date.today().isoformat()}T09:00:00Z")
+    versions = read_model(f, "Kia", "sonet")
+    (out / "model_features.json").write_text(json.dumps({"Kia|Sonet": versions}, indent=1), encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--fixtures", type=Path, default=ROOT / "tracker" / "tests" / "fixtures")
     ap.add_argument("--seed", type=Path, default=ROOT / "reference" / "price-notes.json")
     ap.add_argument("--out", type=Path, default=ROOT / "web" / "public" / "demo")
     ap.add_argument("--date", default=date.today().isoformat(), help="Date the pages were saved")
+    ap.add_argument("--live", type=int, default=0, metavar="N", help="also read N cars' own pages and the trim features live")
     args = ap.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
     listings = build(args.fixtures, args.seed, args.date)
+    if args.live:
+        add_live_details(args.out, listings, args.live)
     (args.out / "listings.json").write_text(json.dumps(listings, indent=1), encoding="utf-8")
     (args.out / "watches.json").write_text(json.dumps(default_watches(args.date), indent=1), encoding="utf-8")
     print(f"Wrote {len(listings)} listings to {args.out}")

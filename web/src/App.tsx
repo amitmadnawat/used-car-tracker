@@ -2,7 +2,10 @@
 //   Matches      cars at or near your alert price, best deals first
 //   Watches      your saved searches
 //   All cars     every listing seen for your watched models
-//   Profile      name and alert settings (email, Telegram)
+//   Profile      name, alert settings (email, Telegram) and appearance
+//
+// Tapping a car opens it in a window (ListingModal) with its photos, price
+// history and variant details. Refresh buttons fetch the latest data on demand.
 //
 // Layout: a sidebar on wide screens, a top bar plus bottom tab bar on phones.
 
@@ -11,10 +14,14 @@ import type { Catalogue, Flag, Listing, Profile, Watch } from './types'
 import { createStore } from './lib/store'
 import { WatchEditor } from './components/WatchEditor'
 import { CarCard } from './components/CarCard'
+import { ListingModal } from './components/ListingModal'
+import { RefreshButton } from './components/RefreshButton'
+import { useRefresh } from './lib/refresh'
+import { getTheme, setTheme, type Theme } from './lib/theme'
 import { matchesFilters } from './lib/flags'
 import { PRIORITY_LABEL, rupees, lakh } from './lib/format'
 import { APP_NAME } from './lib/brand'
-import { IconBell, IconGrid, IconPlus, IconSpark, IconUser, IconMail, IconTelegram, Logo, IconCar } from './components/Icons'
+import { IconBell, IconGrid, IconPlus, IconSpark, IconUser, IconMail, IconTelegram, Logo, IconCar, IconSun, IconMoon } from './components/Icons'
 
 const store = createStore()
 type Tab = 'flagged' | 'watches' | 'all' | 'profile'
@@ -36,6 +43,8 @@ export default function App() {
   const [flags, setFlags] = useState<Flag[]>([])
   const [editing, setEditing] = useState<Watch | 'new' | null>(null)
   const [error, setError] = useState<string | null>(null)
+  // The car open in the detail window, and the watch flag it was opened from.
+  const [opened, setOpened] = useState<{ id: string; flag?: Flag; snapshot: Listing } | null>(null)
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}catalogue.json`)
@@ -82,6 +91,11 @@ export default function App() {
     refresh()
   }
   const flaggedCars = new Set(flags.map((f) => f.listingId)).size
+  const openCar = (l: Listing, flag?: Flag) => setOpened({ id: l.id, flag, snapshot: l })
+  // After a refresh the car may drop out of the list (no longer listed): keep showing it.
+  const openedCar = opened ? (listings.find((l) => l.id === opened.id) ?? opened.snapshot) : undefined
+  const modelOf = (l: Listing) =>
+    catalogue.brands.find((b) => b.name.toLowerCase() === l.make.toLowerCase())?.models.find((m) => m.name.toLowerCase() === l.model.toLowerCase())
   const go = (t: Tab) => {
     setEditing(null)
     setTab(t)
@@ -156,11 +170,11 @@ export default function App() {
             }
           />
         ) : tab === 'flagged' ? (
-          <FlaggedView profile={profile} flags={flags} listings={listings} watches={watches} onNew={() => setEditing('new')} />
+          <FlaggedView profile={profile} flags={flags} listings={listings} watches={watches} onNew={() => setEditing('new')} onOpen={openCar} reload={refresh} />
         ) : tab === 'watches' ? (
           <WatchesView watches={watches} flags={flags} onEdit={setEditing} onNew={() => setEditing('new')} />
         ) : tab === 'all' ? (
-          <AllView listings={listings} watches={watches} />
+          <AllView listings={listings} watches={watches} onOpen={openCar} reload={refresh} />
         ) : (
           <ProfileView
             profile={profile}
@@ -175,6 +189,17 @@ export default function App() {
           />
         )}
       </main>
+
+      {openedCar && (
+        <ListingModal
+          listing={openedCar}
+          flag={opened?.flag}
+          model={modelOf(openedCar)}
+          store={store}
+          reload={refresh}
+          onClose={() => setOpened(null)}
+        />
+      )}
 
       {/* Bottom tab bar (phones) */}
       {!editing && (
@@ -214,8 +239,14 @@ function PageHead({ title, sub, children }: { title: string; sub?: string; child
   )
 }
 
-function FlaggedView({ profile, flags, listings, watches, onNew }: { profile: Profile | null; flags: Flag[]; listings: Listing[]; watches: Watch[]; onNew: () => void }) {
+interface CarListProps {
+  onOpen: (l: Listing, flag?: Flag) => void
+  reload: () => Promise<void>
+}
+
+function FlaggedView({ profile, flags, listings, watches, onNew, onOpen, reload }: { profile: Profile | null; flags: Flag[]; listings: Listing[]; watches: Watch[]; onNew: () => void } & CarListProps) {
   const byId = useMemo(() => new Map(listings.map((l) => [l.id, l])), [listings])
+  const pageRefresh = useRefresh(store, reload)
   const raw = (profile?.name || '').trim().split(' ')[0]
   const first = raw ? raw[0].toUpperCase() + raw.slice(1) : ''
   const greeting = greetingFor(new Date().getHours())
@@ -239,7 +270,9 @@ function FlaggedView({ profile, flags, listings, watches, onNew }: { profile: Pr
 
   return (
     <>
-      <PageHead title={`${greeting}${first ? `, ${first}` : ''}`} sub={flags.length ? 'Here are the cars worth a look right now.' : undefined} />
+      <PageHead title={`${greeting}${first ? `, ${first}` : ''}`} sub={flags.length ? 'Here are the cars worth a look right now.' : undefined}>
+        <RefreshButton state={pageRefresh.state} onClick={pageRefresh.start} label="Refresh all" />
+      </PageHead>
       <div className="stats">
         <div className="stat">
           <span className="stat-num">{new Set(inRange.map((f) => f.listingId)).size}</span>
@@ -275,7 +308,7 @@ function FlaggedView({ profile, flags, listings, watches, onNew }: { profile: Pr
                 .sort((a, b) => b.score - a.score)
                 .map((f) => {
                   const l = byId.get(f.listingId)
-                  return l ? <CarCard key={f.listingId} listing={l} flag={f} /> : null
+                  return l ? <CarCard key={f.listingId} listing={l} flag={f} onOpen={() => onOpen(l, f)} /> : null
                 })}
             </div>
           </section>
@@ -320,7 +353,8 @@ function WatchesView({ watches, flags, onEdit, onNew }: { watches: Watch[]; flag
   )
 }
 
-function AllView({ listings, watches }: { listings: Listing[]; watches: Watch[] }) {
+function AllView({ listings, watches, onOpen, reload }: { listings: Listing[]; watches: Watch[] } & CarListProps) {
+  const pageRefresh = useRefresh(store, reload)
   const [watchId, setWatchId] = useState<string>(watches[0]?.id ?? '')
   const [sort, setSort] = useState<'price' | 'km' | 'year' | 'new'>('price')
   const w = watches.find((x) => x.id === watchId)
@@ -331,7 +365,9 @@ function AllView({ listings, watches }: { listings: Listing[]; watches: Watch[] 
     )
   return (
     <>
-      <PageHead title="All cars" sub={`${rows.length} listings on Cars24 and CarWale`} />
+      <PageHead title="All cars" sub={`${rows.length} listings on Cars24 and CarWale`}>
+        <RefreshButton state={pageRefresh.state} onClick={pageRefresh.start} label="Refresh all" />
+      </PageHead>
       <div className="toolbar">
         <select value={watchId} onChange={(e) => setWatchId(e.target.value)} aria-label="Filter by watch">
           <option value="">All watched models</option>
@@ -350,7 +386,7 @@ function AllView({ listings, watches }: { listings: Listing[]; watches: Watch[] 
       </div>
       <div className="cards">
         {rows.map((l) => (
-          <CarCard key={l.id} listing={l} />
+          <CarCard key={l.id} listing={l} onOpen={() => onOpen(l)} />
         ))}
       </div>
     </>
@@ -382,6 +418,8 @@ function ProfileView({ profile, onSave, onSignOut }: { profile: Profile | null; 
           <input value={p.name} autoComplete="name" onChange={(e) => set({ name: e.target.value })} />
         </label>
       </section>
+
+      <Appearance />
 
       <section className="panel">
         <div className="panel-title">
@@ -447,6 +485,39 @@ function ProfileView({ profile, onSave, onSignOut }: { profile: Profile | null; 
         </button>
       </div>
     </div>
+  )
+}
+
+/** Light / Dark / Automatic. Applies at once and is remembered on this device. */
+function Appearance() {
+  const [theme, set] = useState<Theme>(getTheme())
+  const options: { id: Theme; label: string; icon?: typeof IconSun }[] = [
+    { id: 'system', label: 'Automatic' },
+    { id: 'light', label: 'Light', icon: IconSun },
+    { id: 'dark', label: 'Dark', icon: IconMoon },
+  ]
+  return (
+    <section className="panel">
+      <h3>Appearance</h3>
+      <div className="segmented" role="radiogroup" aria-label="Appearance">
+        {options.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={theme === id}
+            className={theme === id ? 'on' : ''}
+            onClick={() => {
+              setTheme(id)
+              set(id)
+            }}
+          >
+            {Icon && <Icon width={16} height={16} />} {label}
+          </button>
+        ))}
+      </div>
+      <p className="hint">Automatic follows your phone or computer's setting. Saved on this device.</p>
+    </section>
   )
 }
 

@@ -5,6 +5,8 @@ flag good matches and send email and Telegram alerts.
     python -m tracker.run                 # normal scheduled run (uses Supabase)
     python -m tracker.run --tiers high    # only High priority watches
     python -m tracker.run --local data.json --dry-run   # no database, no messages
+    python -m tracker.run --user <id>     # Refresh button: all of one person's watches, now
+    python -m tracker.run --listings cars24:123,carwale:abc   # Refresh button on single cars
 
 Which watches are due depends on priority:
     high    every scheduled run (about every 4 hours)
@@ -23,8 +25,9 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import notify, repair
+from . import features, notify, repair
 from .collect import ModelGroup, SourceResult, collect
+from .details import check_listings
 from .fetch import Fetcher
 from .flags import flag_for, needs_alert
 from .import_notes import import_price_notes
@@ -44,6 +47,11 @@ MISSING_RUNS_TO_REMOVE = 2
 # 03:30 UTC = 9:00 AM IST, 13:30 UTC = 7:00 PM IST.
 TIERS_BY_HOUR = {3: ["high", "normal", "low"], 13: ["high", "normal"]}
 
+# Matched cars whose own page hasn't been read yet get read (photos, features,
+# booked/sold) a few at a time, so scheduled runs stay short.
+DETAILS_PER_RUN = 25
+DETAILS_PER_REFRESH = 80
+
 
 @dataclass
 class RunReport:
@@ -51,6 +59,8 @@ class RunReport:
     pages: int = 0
     new: int = 0
     price_changes: int = 0
+    status_changes: int = 0
+    details_read: int = 0
     removed: int = 0
     flags: int = 0
     alerts_sent: int = 0
@@ -60,7 +70,8 @@ class RunReport:
     def summary(self) -> str:
         return (
             f"{self.groups} models, {self.pages} pages read, {self.new} new cars, "
-            f"{self.price_changes} price changes, {self.removed} gone, {self.flags} flagged, "
+            f"{self.price_changes} price changes, {self.status_changes} status changes, {self.removed} gone, "
+            f"{self.details_read} car pages read, {self.flags} flagged, "
             f"{self.alerts_sent} people alerted ({self.alerts_failed} failed), "
             f"{len(self.problems)} problems"
         )
@@ -200,13 +211,48 @@ def send_alerts(store, to_alert: list[dict], dry_run: bool, report: RunReport) -
             report.problems.append(f"Alert to user {user_id[:8]} failed on every channel")
 
 
-def run(store, tiers: list[str], fetcher: Fetcher | None = None, dry_run: bool = False, quarantine_dir: Path | None = None) -> RunReport:
+def refresh_features(store, fetcher: Fetcher, group: ModelGroup) -> None:
+    """Re-read the model's trim features if they are missing or a week old."""
+    slug = (group.slugs or {}).get("carwale")
+    if not slug:
+        return
+    fetched = store.features_fetched_at(group.make, group.model)
+    if fetched and (datetime.now(timezone.utc) - datetime.fromisoformat(fetched.replace("Z", "+00:00"))).days < features.MAX_AGE_DAYS:
+        return
+    try:
+        versions = features.read_model(fetcher, group.make, slug)
+    except Exception as exc:  # nice to have: never fail a run over it
+        log.warning("features %s %s: %s", group.make, group.model, exc)
+        return
+    if versions:
+        store.save_model_features(group.make, group.model, versions)
+        log.info("features %s %s: %d versions", group.make, group.model, len(versions))
+
+
+def run(
+    store,
+    tiers: list[str],
+    fetcher: Fetcher | None = None,
+    dry_run: bool = False,
+    quarantine_dir: Path | None = None,
+    only_user: str | None = None,
+) -> RunReport:
+    """
+    A scheduled run (watches due for these priority tiers), or, with
+    `only_user`, a refresh of all of one person's watches right now that also
+    re-reads every matched car's own page.
+    """
     report = RunReport()
     fetcher = fetcher or Fetcher()
     notify.link_telegram_chats(store)
     catalogue = load_catalogue()
-    watches = due_watches(store.active_watches(), tiers)
-    log.info("Tiers %s: %d watches due", tiers, len(watches))
+    if only_user:
+        watches = [w for w in store.active_watches() if w.get("user_id") == only_user]
+        log.info("Refresh for one person: %d watches", len(watches))
+    else:
+        watches = due_watches(store.active_watches(), tiers)
+        log.info("Tiers %s: %d watches due", tiers, len(watches))
+    detail_budget = DETAILS_PER_REFRESH if only_user else DETAILS_PER_RUN
     started = now_iso()
     quarantined: list[repair.Problem] = []
 
@@ -233,7 +279,22 @@ def run(store, tiers: list[str], fetcher: Fetcher | None = None, dry_run: bool =
 
         current = [r for r in store.listings_for(group.make, group.model, group.city) if r.get("status") != "removed"]
         to_alert = update_flags(store, ws, current, new_ids, report)
+
+        # Open the matched cars' own pages: never-read ones on scheduled runs,
+        # all of them when someone pressed Refresh.
+        flagged = {f["listing_id"] for f in store.flags_for([w["id"] for w in ws])}
+        to_read = [r for r in current if r["id"] in flagged and (only_user or not r.get("checked_at"))][:detail_budget]
+        if to_read:
+            checked, prices, statuses = check_listings(store, fetcher, to_read)
+            detail_budget -= len(to_read)
+            report.details_read += checked
+            report.price_changes += prices
+            report.status_changes += statuses
+            if prices or statuses:  # a fresher price or status can change the flags
+                current = [r for r in store.listings_for(group.make, group.model, group.city) if r.get("status") != "removed"]
+                to_alert = update_flags(store, ws, current, new_ids, report)
         send_alerts(store, to_alert, dry_run, report)
+        refresh_features(store, fetcher, group)
 
     import_price_notes(store)
     store.mark_checked([w["id"] for w in watches], started)
@@ -244,11 +305,34 @@ def run(store, tiers: list[str], fetcher: Fetcher | None = None, dry_run: bool =
     return report
 
 
+def refresh_listings(store, listing_ids: list[str], fetcher: Fetcher | None = None, dry_run: bool = False) -> RunReport:
+    """Refresh button on single cars: read their pages now, then update flags and alerts."""
+    report = RunReport()
+    fetcher = fetcher or Fetcher()
+    rows = store.listings_by_ids(listing_ids)
+    checked, prices, statuses = check_listings(store, fetcher, rows)
+    report.details_read, report.price_changes, report.status_changes = checked, prices, statuses
+    models = {(r["make"].lower(), r["model"].lower(), (r.get("city") or "").lower()): r for r in rows}
+    watches = store.active_watches()
+    for (make, model, city), r in models.items():
+        ws = [w for w in watches if (w["make"].lower(), w["model"].lower(), w["city"].lower()) == (make, model, city)]
+        if not ws:
+            continue
+        report.groups += 1
+        current = [x for x in store.listings_for(r["make"], r["model"], r.get("city") or "") if x.get("status") != "removed"]
+        send_alerts(store, update_flags(store, ws, current, set(), report), dry_run, report)
+    store.save()
+    log.info("Refresh finished: %s", report.summary())
+    return report
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tiers", help="comma list of priorities to check (default: from the time of day)")
     ap.add_argument("--local", type=Path, help="use a local JSON file instead of Supabase")
     ap.add_argument("--dry-run", action="store_true", help="log alerts instead of sending")
+    ap.add_argument("--user", help="refresh all of this person's watches now (website Refresh button)")
+    ap.add_argument("--listings", help="comma list of listing ids to re-read now (website Refresh button)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -258,7 +342,13 @@ def main() -> None:
         log.warning("Supabase is not configured yet (SUPABASE_URL / SUPABASE_SECRET_KEY); nothing to do.")
         return
     store = MemoryStore(args.local) if args.local else SupabaseStore()
-    report = run(store, tiers, dry_run=args.dry_run)
+    if args.listings:
+        ids = [i.strip() for i in args.listings.split(",") if i.strip()][:DETAILS_PER_REFRESH]
+        report = refresh_listings(store, ids, dry_run=args.dry_run)
+        tiers = ["refresh"]
+    else:
+        report = run(store, tiers, dry_run=args.dry_run, only_user=args.user or None)
+        tiers = ["refresh"] if args.user else tiers
 
     # Let GitHub Actions show the summary on the run page.
     summary_file = os.environ.get("GITHUB_STEP_SUMMARY")

@@ -26,7 +26,7 @@ def now_iso() -> str:
 
 
 class MemoryStore:
-    TABLES = ("profiles", "watches", "listings", "listing_prices", "listing_status", "flags", "source_runs")
+    TABLES = ("profiles", "watches", "listings", "listing_prices", "listing_status", "flags", "source_runs", "model_features")
 
     def __init__(self, path: Path | None = None, data: dict | None = None):
         self.path = path
@@ -71,6 +71,10 @@ class MemoryStore:
             r for r in self.t["listings"]
             if r["make"].lower() == make.lower() and r["model"].lower() == model.lower() and (r.get("city") or "").lower() == city.lower()
         ]
+
+    def listings_by_ids(self, ids: Iterable[str]) -> list[dict]:
+        wanted = set(ids)
+        return [r for r in self.t["listings"] if r["id"] in wanted]
 
     def upsert_listings(self, rows: list[dict]) -> None:
         by_id = {r["id"]: r for r in self.t["listings"]}
@@ -117,6 +121,17 @@ class MemoryStore:
     def delete_flags(self, keys: list[tuple[str, str]]) -> None:
         drop = set(keys)
         self.t["flags"] = [f for f in self.t["flags"] if (f["watch_id"], f["listing_id"]) not in drop]
+
+    # --- trim features (for the variant comparison) -----------------------
+    def features_fetched_at(self, make: str, model: str) -> str | None:
+        for r in self.t["model_features"]:
+            if r["make"] == make and r["model"] == model:
+                return r["fetched_at"]
+        return None
+
+    def save_model_features(self, make: str, model: str, versions: list[dict]) -> None:
+        self.t["model_features"] = [r for r in self.t["model_features"] if (r["make"], r["model"]) != (make, model)]
+        self.t["model_features"].append({"make": make, "model": model, "versions": versions, "fetched_at": now_iso()})
 
     # --- health -----------------------------------------------------------
     def record_runs(self, rows: list[dict]) -> None:
@@ -203,6 +218,10 @@ class SupabaseStore(MemoryStore):
     def listings_for(self, make: str, model: str, city: str) -> list[dict]:
         return self._get("listings", {"make": f"ilike.{make}", "model": f"ilike.{model}", "city": f"ilike.{city}", "select": "*"})
 
+    def listings_by_ids(self, ids: Iterable[str]) -> list[dict]:
+        ids = list(ids)
+        return [r for i in range(0, len(ids), 100) for r in self._get("listings", {"id": self._in(ids[i : i + 100]), "select": "*"})]
+
     def upsert_listings(self, rows: list[dict]) -> None:
         # Partial rows (e.g. "missing from this check") update existing cars only.
         for row in [r for r in rows if "url" not in r]:
@@ -247,6 +266,14 @@ class SupabaseStore(MemoryStore):
         for watch_id, listing_id in keys:
             r = self.s.delete(f"{self.url}/flags", params={"watch_id": f"eq.{watch_id}", "listing_id": f"eq.{listing_id}"}, timeout=30)
             r.raise_for_status()
+
+    # --- trim features ----------------------------------------------------
+    def features_fetched_at(self, make: str, model: str) -> str | None:
+        rows = self._get("model_features", {"make": f"eq.{make}", "model": f"eq.{model}", "select": "fetched_at"})
+        return rows[0]["fetched_at"] if rows else None
+
+    def save_model_features(self, make: str, model: str, versions: list[dict]) -> None:
+        self._post("model_features", [{"make": make, "model": model, "versions": versions, "fetched_at": now_iso()}], upsert_on="make,model")
 
     # --- health -----------------------------------------------------------
     def record_runs(self, rows: list[dict]) -> None:

@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ..models import Listing, normalise_transmission
+from ..models import Detail, Listing, normalise_transmission
 from ..pagedata import flight_text, iter_objects_with_key
 
 BASE = "https://www.cars24.com"
@@ -158,3 +158,43 @@ def parse_make_model_filter(html: str) -> list[dict]:
             }
         )
     return makes
+
+
+# Labels from a car's "overview" that are worth showing; the rest repeat the card.
+_FACTS = {"registrationYear", "engineCapacity", "insuranceType", "rto", "registrationState", "fitnessUpto"}
+
+
+def parse_detail(html: str, source_id: str) -> Detail | None:
+    """
+    Read one car's own page (".../buy-used-kia-sonet-2022-cars-bangalore-<id>/").
+
+    The page data holds the same car object as the search page plus the full
+    photo gallery, an overview, and "specsAndFeatures" (each feature marked
+    present or not). Personal details such as the registration number are
+    deliberately not kept.
+    """
+    data = flight_text(html)
+    cars = [o for o in iter_objects_with_key(data, '"appointmentId":"') if str(o.get("appointmentId")) == source_id]
+    car = max(cars, key=lambda o: len(o), default=None)
+    if car is None:
+        return None  # not this car's page (e.g. redirected to search): caller decides
+
+    listed = (car.get("listing") or "LISTED").upper()
+    raw = (car.get("subStatus") or car.get("status") or "AVAILABLE").upper()
+    status = "sold" if listed not in ("LISTED", "") and raw not in _STATUS else _STATUS.get(raw, "available")
+
+    images: list[str] = []
+    gallery = ((car.get("media") or {}).get("gallery") or {})
+    for section in ("Exterior", "Interior", "Features", "Tyres"):
+        for item in gallery.get(section) or []:
+            url = item.get("image") if isinstance(item, dict) else None
+            if url and url not in images:
+                images.append(url)
+
+    features = [
+        f["label"].strip()
+        for f in ((car.get("specsAndFeatures") or {}).get("all") or [])
+        if f.get("type") == "FEATURE" and f.get("value") is True and f.get("label")
+    ]
+    facts = {o["label"]: o["value"] for o in car.get("overview") or [] if o.get("key") in _FACTS and o.get("value")}
+    return Detail(status=status, price=car.get("listingPrice"), images=images, features=features, facts=facts)

@@ -1,12 +1,23 @@
 // Cloudflare deployment settings for the website.
 // Cloudflare builds the site with: cd web && npm ci && npm run build
-// and serves the built files in web/dist as static assets.
+// then deploys with `npx wrangler deploy`: the static site in web/dist plus
+// a tiny Worker (worker/index.ts) that handles the Refresh buttons.
 {
   "name": "used-car-tracker",
   "compatibility_date": "2026-12-01",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./web/dist",
+    "binding": "ASSETS",
     // Unknown paths load the app (it has a single page).
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Only /api/ requests reach the Worker; everything else is served directly.
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "GITHUB_REPO": "amitmadnawat/used-car-tracker",
+    "SUPABASE_URL": "https://dqngcpjdpnurlyhygvfl.supabase.co",
+    // Public key (the same one the website uses); safe to publish.
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_DR8kEc7BO7VigB2NQgPbbg_WGiyhgAa"
   }
 }

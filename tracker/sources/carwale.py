@@ -19,8 +19,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ..models import Listing, normalise_transmission, parse_rupees
-from ..pagedata import flight_text, json_after
+from ..models import Detail, Listing, normalise_transmission, parse_rupees
+from ..pagedata import enclosing_object, flight_text, json_after, ld_json_blocks
 
 BASE = "https://www.carwale.com"
 SOURCE = "carwale"
@@ -130,3 +130,52 @@ def parse_manufacturers(html: str) -> list[dict]:
     """The full brand → model ("root") → variant ("trim") filter tree."""
     search = _used_search(html)
     return search.get("manufacturers") or []
+
+
+def parse_detail(html: str, stock_id: str) -> Detail | None:
+    """
+    Read one car's own page ("/used/bangalore/kia-sonet/<stock id>/").
+
+    The page data has `carInfo` (price, isSold), `imageList` (all photos) and
+    `featuresV2` (feature groups with a value per item, "No" when missing).
+    A schema.org Offer gives the price and availability as a fallback.
+    Personal details (registration number, phone numbers) are not kept.
+    """
+    data = flight_text(html)
+    i = data.find('"imageList":[')
+    page = {}
+    if i >= 0:
+        try:
+            page = enclosing_object(data, i)
+        except ValueError:
+            page = {}
+    info = ((page.get("carInfo") or {}).get("data") or {})
+    if not info or info.get("stockId") not in (None, stock_id):
+        return None  # not this car's page (e.g. redirected to search): caller decides
+
+    price = parse_rupees(info.get("priceNumeric") or info.get("price"))
+    status = "sold" if info.get("isSold") else "available"
+    for block in ld_json_blocks(html):
+        for offer in (block.get("offers") or []) if isinstance(block, dict) else []:
+            if "SoldOut" in str(offer.get("availability", "")):
+                status = "sold"
+            price = price or offer.get("price")
+
+    features = []
+    for group in page.get("featuresV2") or []:
+        for item in group.get("items") or []:
+            value = str(item.get("itemValue") or "").strip()
+            if value and value.lower() not in ("no", "0", "not available", "-"):
+                name = (item.get("name") or "").strip()
+                features.append(name if value.lower() in ("yes", "1") else f"{name}: {value}")
+    facts = {
+        k: v
+        for k, v in {
+            "Reg. year": info.get("formattedRegistrationDate"),
+            "Insurance": info.get("insurance"),
+            "Colour": info.get("color"),
+            "Registered in": (info.get("registerCity") or "").strip(),
+        }.items()
+        if v
+    }
+    return Detail(status=status, price=price, images=list(page.get("imageList") or []), features=features, facts=facts)

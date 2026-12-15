@@ -64,6 +64,22 @@ export interface Listing {
   firstSeen: string
   lastSeen: string
   history: PricePoint[]
+  /** All photos from the car's own page (empty until it has been opened once). */
+  images: string[]
+  /** From the car's own page: what it has, plus a few facts like insurance. */
+  details: { features?: string[]; facts?: Record<string, string> }
+  /** When the car's own page was last read. */
+  checkedAt: string | null
+}
+
+/** One current version of a model and its equipment, from CarWale. */
+export interface ModelVersion {
+  name: string // "HTK Plus Petrol 1.2L 5 Speed Manual"
+  trim: string // "HTK Plus"
+  fuel: string | null
+  gearbox: string | null // same codes as Transmission
+  price: number | null
+  features: Record<string, string> // "Cruise Control" → "Yes", "Headlights" → "LED"
 }
 
 export type FlagKind = 'in_range' | 'close'

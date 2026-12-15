@@ -114,3 +114,14 @@ def parse_rupees(text: Optional[str]) -> Optional[int]:
     elif unit.startswith("c"):
         value *= 10_000_000
     return int(round(value))
+
+
+@dataclass
+class Detail:
+    """What one listing's own page says right now (read on demand)."""
+
+    status: str  # "available", "reserved", "sold" or "removed"
+    price: Optional[int] = None
+    images: list[str] = field(default_factory=list)
+    features: list[str] = field(default_factory=list)  # what this car has, e.g. "Cruise Control"
+    facts: dict = field(default_factory=dict)  # short label → value, e.g. "Insurance": "Expired"

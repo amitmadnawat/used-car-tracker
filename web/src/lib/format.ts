@@ -58,3 +58,5 @@ export function lakh(value: number): string {
   if (value >= 10_000_000) return `₹${(value / 10_000_000).toFixed(2).replace(/\.?0+$/, '')}Cr`
   return `₹${(value / 100_000).toFixed(1).replace(/\.0$/, '')}L`
 }
+
+export const SOURCE_NAME: Record<string, string> = { cars24: 'Cars24', carwale: 'CarWale', cardekho: 'CarDekho', olx: 'OLX', manual: 'Added by hand' }

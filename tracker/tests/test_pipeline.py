@@ -200,3 +200,22 @@ def test_telegram_link_code(store):
     assert store.link_telegram("abc123", "999") == "Test"
     assert store.t["profiles"][0]["telegram_chat_id"] == "999"
     assert store.link_telegram("wrong", "1") is None
+
+
+def test_refresh_for_one_person_ignores_others_and_reads_matched_cars(no_messages, tmp_path):
+    other = dict(WATCH, id="w-other", user_id="someone-else")
+    store = MemoryStore(data={"watches": [dict(WATCH, last_checked_at="2026-01-01"), other], "profiles": [dict(PROFILE)]})
+    f = FakeFetcher(dict(SONET_ROUTES))
+    report = tracker_run.run(store, [], fetcher=f, quarantine_dir=tmp_path, only_user=WATCH["user_id"])
+    checked = {w["id"]: w.get("last_checked_at") for w in store.t["watches"]}
+    assert checked["w-other"] is None and checked[WATCH["id"]] != "2026-01-01"
+    # every matched Cars24 car's own page was read (CarWale fixture pages are search pages, left unchanged)
+    assert report.details_read > 0
+
+
+def test_refresh_single_cars(store, no_messages, tmp_path):
+    tracker_run.run(store, ["high"], fetcher=FakeFetcher(dict(SONET_ROUTES)), quarantine_dir=tmp_path)
+    some = [r["id"] for r in store.t["listings"] if r["source"] == "cars24"][:2]
+    report = tracker_run.refresh_listings(store, some, fetcher=FakeFetcher(dict(SONET_ROUTES)))
+    assert report.details_read == 2
+    assert all(r["checked_at"] for r in store.listings_by_ids(some))
