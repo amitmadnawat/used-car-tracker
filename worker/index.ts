@@ -8,13 +8,13 @@
 // Everything else is served from the built site (web/dist).
 //
 // Settings (Cloudflare dashboard → the Worker → Settings → Variables and Secrets):
-//   GITHUB_TOKEN  secret: a fine-grained GitHub token for this repository
+//   GITHUB_ACTIONS_TOKEN  secret: a fine-grained GitHub token for this repository
 //                 with "Actions: Read and write" permission
 //   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, GITHUB_REPO: set in wrangler.jsonc
 
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
-  GITHUB_TOKEN?: string
+  GITHUB_ACTIONS_TOKEN?: string
   GITHUB_REPO: string
   SUPABASE_URL: string
   SUPABASE_PUBLISHABLE_KEY: string
@@ -36,7 +36,7 @@ export default {
 
 async function refresh(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'POST') return json(405, { error: 'Use POST' })
-  if (!env.GITHUB_TOKEN) return json(503, { error: 'not_configured', message: 'Refresh is not set up yet (GITHUB_TOKEN missing).' })
+  if (!env.GITHUB_ACTIONS_TOKEN) return json(503, { error: 'not_configured', message: 'Refresh is not set up yet (GITHUB_ACTIONS_TOKEN missing).' })
 
   // Only signed-in people can start a refresh: check their session with Supabase.
   const token = (request.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
@@ -61,7 +61,7 @@ async function refresh(request: Request, env: Env): Promise<Response> {
   const gh = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/refresh.yml/dispatches`, {
     method: 'POST',
     headers: {
-      authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      authorization: `Bearer ${env.GITHUB_ACTIONS_TOKEN}`,
       accept: 'application/vnd.github+json',
       'user-agent': 'used-car-tracker-site',
       'x-github-api-version': '2022-11-28',

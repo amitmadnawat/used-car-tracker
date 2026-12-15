@@ -166,7 +166,7 @@ python -m tracker.run --local db.json --dry-run    # a run without a database or
 | `TELEGRAM_BOT_TOKEN` | GitHub Actions secret | Telegram bot that sends alerts |
 | `VITE_TELEGRAM_BOT` | `web/.env.production` | The bot's username, for the Connect Telegram button |
 | `REPAIR_TRIGGER_URL`, `REPAIR_TRIGGER_TOKEN` | GitHub Actions secrets (optional) | Start a repair immediately |
-| `GITHUB_TOKEN` | Cloudflare Worker secret | Lets the Refresh buttons start the Refresh workflow (fine-grained token, this repository, Actions: read and write) |
+| `GITHUB_ACTIONS_TOKEN` | Cloudflare Worker secret | Lets the Refresh buttons start the Refresh workflow (fine-grained token, this repository, Actions: read and write) |
 
 Each person chooses their alert email and connects Telegram on the website's Profile page.
 
@@ -175,7 +175,7 @@ Each person chooses their alert email and connects Telegram on the website's Pro
 1. **Supabase.** Create a project. Under Authentication, turn off email confirmation. Add `SUPABASE_DB_URL` as a secret and run the **Database** workflow to create the tables.
 2. **GitHub.** Add the variables and secrets above. The **Tracker** workflow then runs on its schedule. It can also be started by hand from the Actions tab.
 3. **Cloudflare.** Import the repository under Workers & Pages. Set the build command to `cd web && npm ci && npm run build` and keep the deploy command `npx wrangler deploy`; `wrangler.jsonc` points Cloudflare at `web/dist`. The public Supabase settings come from `web/.env.production`.
-4. **Refresh buttons.** Create a fine-grained GitHub token for this repository with *Actions: Read and write* and add it to the Worker as the secret `GITHUB_TOKEN` (Worker → Settings → Variables and Secrets).
+4. **Refresh buttons.** Create a fine-grained GitHub token for this repository with *Actions: Read and write* and add it to the Worker as the secret `GITHUB_ACTIONS_TOKEN` (Worker → Settings → Variables and Secrets).
 5. **Alerts.** Add the SMTP secrets for email. For Telegram, create a bot with @BotFather, add its token as `TELEGRAM_BOT_TOKEN` and its username as `VITE_TELEGRAM_BOT`.
 
 ## Roadmap
