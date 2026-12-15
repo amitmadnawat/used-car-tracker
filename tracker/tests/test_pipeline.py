@@ -229,3 +229,22 @@ def test_refresh_single_cars(store, no_messages, tmp_path):
     report = tracker_run.refresh_listings(store, some, fetcher=FakeFetcher(dict(SONET_ROUTES)))
     assert report.details_read == 2
     assert all(r["checked_at"] for r in store.listings_by_ids(some))
+
+
+def test_missing_cars24_year_page_is_not_a_problem():
+    """A model year with no used cars yet has no Cars24 page (404): that's fine."""
+    from tracker.collect import ModelGroup, read_cars24
+    from tracker.tests.conftest import FakeResponse
+
+    class Fetcher(FakeFetcher):
+        def get(self, url, referer=None, accept_json=False, retries=2):
+            if "-2026-cars-" in url:
+                self.requested.append(url)
+                return FakeResponse("<html>not found</html>", 404)
+            return super().get(url, referer, accept_json, retries)
+
+    group = ModelGroup("Bangalore", "Kia", "Sonet", {"cars24": "kia-sonet"}, {2022, 2026})
+    res = read_cars24(Fetcher(dict(SONET_ROUTES)), group)
+    assert res.ok and res.listings
+    assert all(not p.problems for p in res.pages)
+    assert any("-2026-cars-" in p.url for p in res.pages)

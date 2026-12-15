@@ -70,8 +70,13 @@ def read_cars24(f: Fetcher, g: ModelGroup) -> SourceResult:
         return res
     seen: dict[str, Listing] = {}
 
-    def read(url: str) -> cars24.SearchPage:
-        body = f.get(url).text
+    def read(url: str, year: int | None = None) -> cars24.SearchPage:
+        resp = f.get(url)
+        body = resp.text
+        if year and resp.status_code == 404:
+            # No page for this model year (e.g. a year with no used cars yet): nothing to read.
+            res.pages.append(PageResult(url, body, [], 0))
+            return cars24.SearchPage([], 0, 1)
         page = cars24.parse_search(body, g.make, g.model, g.city)
         problems = check_page(page.listings, page.total, g.make, g.model)
         res.pages.append(PageResult(url, body, problems, len(page.listings)))
@@ -87,7 +92,7 @@ def read_cars24(f: Fetcher, g: ModelGroup) -> SourceResult:
 
     # More cars than one page shows: read the year pages the watches need.
     for year in sorted(g.years)[:MAX_CARS24_YEAR_PAGES]:
-        page = read(cars24.page_url(slug, city_slug(g.city), year))
+        page = read(cars24.page_url(slug, city_slug(g.city), year), year)
         if not page.complete:
             res.complete = False  # over ~20 cars in a single year
     if g.years:
