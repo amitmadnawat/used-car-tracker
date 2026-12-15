@@ -2,7 +2,10 @@
 //
 // Each current trim carries the [fuel, gearbox] pairs it is sold with
 // (from CarWale's new-car page). Older trims have no such data, so they
-// are treated as "could be anything" and never greyed out.
+// are assumed to come with any fuel and any gearbox the model is known for.
+// Fuels and gearboxes the model was never sold with are hidden altogether
+// (see offeredFuels / offeredGearboxes). A model with no data at all is
+// treated as "could be anything" and nothing is greyed out.
 //
 // The three groups are multi-select, and an empty group means "any":
 // - a variant fits if it is sold with a selected fuel AND a selected gearbox;
@@ -20,10 +23,35 @@ export interface Selection {
 
 type Combo = [string, string]
 
-/** Known [fuel, gearbox] pairs for a variant, or null when unknown. */
+/** Every [fuel, gearbox] pair known for any trim of the model. */
+function modelCombos(model: CatalogueModel): Combo[] {
+  return Object.values(model.variant_info ?? {}).flatMap((info) => (info?.combos ?? []) as Combo[])
+}
+
+/** Fuels the model is known to be sold with, or null when there is no data. */
+export function offeredFuels(model: CatalogueModel): Set<string> | null {
+  const all = modelCombos(model)
+  return all.length ? new Set(all.map(([f]) => f)) : null
+}
+
+/** Gearboxes the model is known to be sold with, or null when there is no data. */
+export function offeredGearboxes(model: CatalogueModel): Set<string> | null {
+  const all = modelCombos(model)
+  return all.length ? new Set(all.map(([, t]) => t)) : null
+}
+
+/**
+ * Known [fuel, gearbox] pairs for a variant. An older trim without data
+ * gets every pairing of the model's fuels and gearboxes. Null when the
+ * model has no data at all.
+ */
 function combos(model: CatalogueModel, variant: string): Combo[] | null {
   const c = model.variant_info?.[variant]?.combos
-  return c && c.length ? (c as Combo[]) : null
+  if (c && c.length) return c as Combo[]
+  const fuels = offeredFuels(model)
+  const gears = offeredGearboxes(model)
+  if (!fuels || !gears) return null
+  return [...fuels].flatMap((f) => [...gears].map((t): Combo => [f, t]))
 }
 
 const fits = (list: string[], value: string) => list.length === 0 || list.includes(value)

@@ -9,7 +9,7 @@ import { Chips } from './Chips'
 import { VariantPicker } from './VariantPicker'
 import { PRIORITY_LABEL, km } from '../lib/format'
 import { newId } from '../lib/store'
-import { fuelFits, pickFuel, pickTransmission, pickVariant, transmissionFits, variantFits } from '../lib/compat'
+import { fuelFits, offeredFuels, offeredGearboxes, pickFuel, pickTransmission, pickVariant, transmissionFits, variantFits } from '../lib/compat'
 
 interface Props {
   catalogue: Catalogue
@@ -186,7 +186,7 @@ export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, on
         <h3>Filters</h3>
         <div className="label">Fuel</div>
         <Chips
-          options={catalogue.filters.fuel}
+          options={onlyOffered(catalogue.filters.fuel, model && offeredFuels(model), w.fuels)}
           selected={w.fuels}
           onChange={(v) => {
             set({ fuels: v })
@@ -198,7 +198,7 @@ export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, on
         {note('fuel')}
         <div className="label">Transmission</div>
         <Chips
-          options={catalogue.filters.transmission}
+          options={onlyOffered(catalogue.filters.transmission, model && offeredGearboxes(model), w.transmissions)}
           selected={w.transmissions}
           onChange={(v) => {
             set({ transmissions: v as Transmission[] })
@@ -279,4 +279,17 @@ export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, on
       </div>
     </div>
   )
+}
+
+/**
+ * Hide filter options the chosen model was never sold with (no CVT on a
+ * Kia Sonet, say). Options already picked stay visible so they can be
+ * unticked. With no model or no data, every option is shown.
+ */
+function onlyOffered<T extends string | { value: string }>(options: T[], offered: Set<string> | null | undefined, picked: string[]): T[] {
+  if (!offered) return options
+  return options.filter((o) => {
+    const value = typeof o === 'string' ? o : o.value
+    return offered.has(value) || picked.includes(value)
+  })
 }
