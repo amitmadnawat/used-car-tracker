@@ -598,7 +598,8 @@ function TopFx({ f, t, poses, E }: { f: Fx; t: number; poses: Map<string, { x: n
       const open = smooth(f.keys.map((k) => k[0]), f.keys.map((k) => k[1]), t)
       return (
         <g transform={`translate(${E.x} ${E.y}) rotate(${E.rot})`}>
-          <g transform={`translate(0.9 -0.65) rotate(${open * 62})`}>
+          {/* Hinged at its front edge; a negative angle swings the back of the door outwards, away from the car. */}
+          <g transform={`translate(0.9 -0.65) rotate(${-open * 62})`}>
             <rect x={-0.08} y={0} width={0.16} height={1.25} rx={0.06} className="sc-door" />
           </g>
           {open > 0.6 && <circle cx={1.9} cy={0.2} r={0.3} fill="#3b2a20" />}

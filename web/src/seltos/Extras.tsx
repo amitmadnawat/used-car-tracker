@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Hud, Scenario } from './Scenario'
+import { byId } from './features'
 import { SCENES, type Scene } from './scenes'
 import { reducedMotion, scrollToId, useProgress } from './scroll'
 
@@ -420,18 +421,43 @@ export function Interior() {
 
 // ----------------------------------------------------------------- Bangalore
 
+// Story tags are feature ids from features.ts; 'side-sensors' is not an ADAS
+// feature, so it points at the "What the (A) adds" section instead.
+type TagInfo = { code: string; name: string; short: string; target: string }
+function tagInfo(id: string): TagInfo {
+  if (id === 'side-sensors')
+    return { code: 'Side sensors', name: 'Side parking sensors', short: 'Two on each side, for pillars and walls you cannot see', target: 'only-a' }
+  const f = byId(id)
+  return { code: f.code, name: f.name, short: f.short, target: `f-${f.id}` }
+}
+
 const STORIES = [
-  { scene: 'scc', title: 'The Silk Board crawl', text: 'Ninety minutes of brake, creep, brake. Smart Cruise with Stop & Go and the departure alert do the foot work.', tags: ['SCC S&G', 'LVDA', 'FCA'] },
-  { scene: 'bcw', title: 'Scooters on both sides', text: 'Outer Ring Road at 6 pm: two-wheelers in every gap. Blind-spot warning lights the mirror, the Blind View Monitor shows you the gap.', tags: ['BCW', 'BVM', 'BCA'] },
-  { scene: 'fca-ped', title: 'Bus stops and markets', text: 'People step out from behind a stopped BMTC bus. The camera spots them and the car brakes.', tags: ['FCA-Ped', 'FCA-Cyc', 'FCW'] },
-  { scene: 'pcar', title: 'Basement parking', text: 'Pillars, ramps and people walking behind you. Sensors, the 360° view and reverse auto-braking make it a non-event.', tags: ['360°', 'PCA-R', 'Side sensors'] },
-  { scene: 'sew', title: 'Getting out on the road', text: 'A scooter comes up fast as you open the door. Safe Exit Warning says wait.', tags: ['SEW', 'RCCW'] },
-  { scene: 'hba', title: 'Weekend highway runs', text: 'Mysuru expressway, NICE road, a night drive back. Lane following, auto high beam and the break reminder earn their keep.', tags: ['LFA', 'HBA', 'DAW'] },
+  { scene: 'scc', title: 'The Silk Board crawl', text: 'Ninety minutes of brake, creep, brake. Smart Cruise with Stop & Go and the departure alert do the foot work.', tags: ['scc', 'lvda', 'fca-car'] },
+  { scene: 'bcw', title: 'Scooters on both sides', text: 'Outer Ring Road at 6 pm: two-wheelers in every gap. Blind-spot warning lights the mirror, the Blind View Monitor shows you the gap.', tags: ['bcw', 'bvm', 'bca'] },
+  { scene: 'fca-ped', title: 'Bus stops and markets', text: 'People step out from behind a stopped BMTC bus. The camera spots them and the car brakes.', tags: ['fca-ped', 'fca-cyc', 'fcw'] },
+  { scene: 'pcar', title: 'Basement parking', text: 'Pillars, ramps and people walking behind you. Sensors, the 360° view and reverse auto-braking make it a non-event.', tags: ['cam360', 'pcar', 'side-sensors'] },
+  { scene: 'sew', title: 'Getting out on the road', text: 'A scooter comes up fast as you open the door. Safe Exit Warning says wait.', tags: ['sew', 'rccw'] },
+  { scene: 'hba', title: 'Weekend highway runs', text: 'Mysuru expressway, NICE road, a night drive back. Lane following, auto high beam and the break reminder earn their keep.', tags: ['lfa', 'hba', 'daw'] },
 ]
 
 export function Bangalore() {
   const ref = useRef<HTMLElement>(null)
   const p = useProgress(ref, 0.002)
+  // Tag tooltip. It is drawn outside the sideways-moving track (which would clip
+  // it and shift fixed positioning), placed above the hovered tag.
+  const [tip, setTip] = useState<(TagInfo & { x: number; y: number }) | null>(null)
+  const showTip = (el: HTMLElement, t: TagInfo) => {
+    const r = el.getBoundingClientRect()
+    const x = Math.min(Math.max(r.left + r.width / 2, 150), window.innerWidth - 150)
+    setTip({ ...t, x, y: r.top })
+  }
+  // The track moves while you scroll, so drop the tooltip rather than leave it floating.
+  useEffect(() => {
+    if (!tip) return
+    const hide = () => setTip(null)
+    window.addEventListener('scroll', hide, { passive: true })
+    return () => window.removeEventListener('scroll', hide)
+  }, [tip])
   return (
     <section ref={ref} className="blr" id="bangalore">
       <div className="blr-sticky">
@@ -450,9 +476,25 @@ export function Bangalore() {
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
                 <div className="blr-tags">
-                  {s.tags.map((t) => (
-                    <span key={t}>{t}</span>
-                  ))}
+                  {s.tags.map((id) => {
+                    const t = tagInfo(id)
+                    return (
+                      <button
+                        key={id}
+                        aria-label={`${t.name}: ${t.short}. Go to this feature.`}
+                        onMouseEnter={(e) => showTip(e.currentTarget, t)}
+                        onFocus={(e) => showTip(e.currentTarget, t)}
+                        onMouseLeave={() => setTip(null)}
+                        onBlur={() => setTip(null)}
+                        onClick={() => {
+                          setTip(null)
+                          scrollToId(t.target, t.target === 'only-a' ? 0 : 0.08)
+                        }}
+                      >
+                        {t.code}
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
             </article>
@@ -471,6 +513,13 @@ export function Bangalore() {
             </div>
           </article>
         </div>
+        {tip && (
+          <div className="blr-tip" role="tooltip" style={{ left: tip.x, top: tip.y }}>
+            <b>{tip.name}</b>
+            <span>{tip.short}</span>
+            <i>Click to jump to it ↓</i>
+          </div>
+        )}
         <div className="blr-progress">
           <span style={{ transform: `scaleX(${p})` }} />
         </div>

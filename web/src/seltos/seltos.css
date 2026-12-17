@@ -1753,13 +1753,73 @@ body {
   flex-wrap: wrap;
   margin-top: 12px;
 }
-.blr-tags span {
+.blr-tags button {
   font-size: 12px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
+  border: 1px solid transparent;
   background: color-mix(in srgb, var(--a1) 14%, transparent);
   color: var(--a1);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.blr-tags button:hover,
+.blr-tags button:focus-visible {
+  background: color-mix(in srgb, var(--a1) 24%, transparent);
+  border-color: var(--a1);
+  transform: translateY(-2px);
+  outline: none;
+}
+/* Tooltip above a hovered tag, fixed to the screen. */
+.blr-tip {
+  position: fixed;
+  z-index: 70;
+  width: max-content;
+  max-width: 280px;
+  translate: -50% calc(-100% - 10px);
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), var(--glow);
+  pointer-events: none;
+  animation: tipIn 0.15s ease;
+}
+.blr-tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  translate: -50% 0;
+  rotate: 45deg;
+  background: var(--bg2);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.blr-tip b {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+}
+.blr-tip span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink2);
+}
+.blr-tip i {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--a1);
+}
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
 }
 .blr-card.honest {
   grid-template-rows: 1fr;
