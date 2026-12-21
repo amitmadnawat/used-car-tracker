@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-21",
  "sources": [
   "carwale",
   "cars24"
@@ -10,12 +10,12 @@
  "brands": [
   {
    "name": "Maruti Suzuki",
-   "listings": 7345,
+   "listings": 7328,
    "luxury": false,
    "models": [
     {
      "name": "Swift",
-     "listings": 959,
+     "listings": 971,
      "variants": [
       "LXi (O)",
       "LXi",
@@ -169,7 +169,7 @@
     },
     {
      "name": "Wagon R",
-     "listings": 905,
+     "listings": 909,
      "variants": [
       "LX",
       "LXi (O)",
@@ -301,9 +301,8 @@
     },
     {
      "name": "Ertiga",
-     "listings": 759,
+     "listings": 746,
      "variants": [
-      "LXI (O)",
       "LXi",
       "Lxi",
       "LDi",
@@ -324,10 +323,6 @@
      },
      "variant_info": {
       "LDi": {
-       "from": null,
-       "current": false
-      },
-      "LXI (O)": {
        "from": null,
        "current": false
       },
@@ -448,7 +443,7 @@
     },
     {
      "name": "Baleno",
-     "listings": 727,
+     "listings": 714,
      "variants": [
       "Sigma",
       "Delta",
@@ -530,7 +525,7 @@
     },
     {
      "name": "Vitara Brezza",
-     "listings": 499,
+     "listings": 510,
      "variants": [
       "LXi",
       "LDi",
@@ -540,6 +535,7 @@
       "VDi (O)",
       "ZXi",
       "ZDi",
+      "ZXi Plus",
       "Zxi Plus",
       "ZDi Plus",
       "ZDi+"
@@ -590,6 +586,10 @@
        "from": 965651,
        "current": true
       },
+      "ZXi Plus": {
+       "from": 997427,
+       "current": true
+      },
       "Zxi Plus": {
        "from": 997427,
        "current": true
@@ -598,7 +598,7 @@
     },
     {
      "name": "DZire",
-     "listings": 430,
+     "listings": 450,
      "variants": [
       "LXi",
       "LDi",
@@ -702,7 +702,7 @@
     },
     {
      "name": "Celerio",
-     "listings": 410,
+     "listings": 402,
      "variants": [
       "LXi (O)",
       "LXi",
@@ -799,7 +799,7 @@
     },
     {
      "name": "Ciaz",
-     "listings": 390,
+     "listings": 379,
      "variants": [
       "Sigma",
       "Delta",
@@ -976,7 +976,7 @@
     },
     {
      "name": "Swift DZire",
-     "listings": 295,
+     "listings": 276,
      "variants": [
       "LXI",
       "LXi",
@@ -1039,14 +1039,13 @@
     },
     {
      "name": "Grand Vitara",
-     "listings": 277,
+     "listings": 262,
      "variants": [
       "Sigma",
       "Delta",
       "Zeta",
       "Alpha",
       "Alpha (O)",
-      "Delta Plus",
       "Zeta Plus",
       "Zeta Plus (O)",
       "Alpha Plus",
@@ -1123,16 +1122,6 @@
         ]
        ]
       },
-      "Delta Plus": {
-       "from": 1668300,
-       "current": true,
-       "combos": [
-        [
-         "Petrol",
-         "CVT"
-        ]
-       ]
-      },
       "Sigma": {
        "from": 1076500,
        "current": true,
@@ -1184,8 +1173,65 @@
      }
     },
     {
+     "name": "Alto 800",
+     "listings": 260,
+     "variants": [
+      "STD",
+      "LX (O)",
+      "Lx",
+      "Lxi",
+      "LXi (O)",
+      "VXi (O)",
+      "VXi",
+      "Vxi",
+      "Vxi Plus"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-alto-800",
+      "cars24": "maruti-alto-800"
+     },
+     "variant_info": {
+      "LX (O)": {
+       "from": null,
+       "current": false
+      },
+      "LXi (O)": {
+       "from": 419252,
+       "current": true
+      },
+      "Lx": {
+       "from": null,
+       "current": false
+      },
+      "Lxi": {
+       "from": 393668,
+       "current": true
+      },
+      "STD": {
+       "from": 324747,
+       "current": true
+      },
+      "VXi": {
+       "from": 442243,
+       "current": true
+      },
+      "VXi (O)": {
+       "from": null,
+       "current": false
+      },
+      "Vxi": {
+       "from": 442243,
+       "current": true
+      },
+      "Vxi Plus": {
+       "from": 455862,
+       "current": true
+      }
+     }
+    },
+    {
      "name": "XL6",
-     "listings": 256,
+     "listings": 246,
      "variants": [
       "Zeta",
       "Alpha",
@@ -1245,75 +1291,8 @@
      }
     },
     {
-     "name": "Alto 800",
-     "listings": 255,
-     "variants": [
-      "STD",
-      "LX",
-      "LX (O)",
-      "Lx",
-      "LXi",
-      "Lxi",
-      "LXi (O)",
-      "VXi (O)",
-      "VXi",
-      "Vxi",
-      "Vxi Plus"
-     ],
-     "slugs": {
-      "carwale": "maruti-suzuki-alto-800",
-      "cars24": "maruti-alto-800"
-     },
-     "variant_info": {
-      "LX": {
-       "from": null,
-       "current": false
-      },
-      "LX (O)": {
-       "from": null,
-       "current": false
-      },
-      "LXi": {
-       "from": 393668,
-       "current": true
-      },
-      "LXi (O)": {
-       "from": 419252,
-       "current": true
-      },
-      "Lx": {
-       "from": null,
-       "current": false
-      },
-      "Lxi": {
-       "from": 393668,
-       "current": true
-      },
-      "STD": {
-       "from": 324747,
-       "current": true
-      },
-      "VXi": {
-       "from": 442243,
-       "current": true
-      },
-      "VXi (O)": {
-       "from": null,
-       "current": false
-      },
-      "Vxi": {
-       "from": 442243,
-       "current": true
-      },
-      "Vxi Plus": {
-       "from": 455862,
-       "current": true
-      }
-     }
-    },
-    {
      "name": "Alto",
-     "listings": 202,
+     "listings": 200,
      "variants": [
       "Std",
       "LX",
@@ -1356,7 +1335,7 @@
     },
     {
      "name": "Eeco",
-     "listings": 156,
+     "listings": 164,
      "variants": [
       "STD",
       "STD (O)",
@@ -1404,7 +1383,7 @@
     },
     {
      "name": "Ignis",
-     "listings": 145,
+     "listings": 141,
      "variants": [
       "Sigma",
       "Delta",
@@ -1472,7 +1451,7 @@
     },
     {
      "name": "S-Cross",
-     "listings": 131,
+     "listings": 137,
      "variants": [
       "Alpha",
       "Delta",
@@ -1514,7 +1493,7 @@
     },
     {
      "name": "Ritz",
-     "listings": 101,
+     "listings": 102,
      "variants": [
       "LXi",
       "Lxi",
@@ -1561,7 +1540,7 @@
     },
     {
      "name": "Fronx",
-     "listings": 100,
+     "listings": 94,
      "variants": [
       "Sigma",
       "Delta",
@@ -1657,14 +1636,13 @@
     },
     {
      "name": "S-Presso",
-     "listings": 68,
+     "listings": 70,
      "variants": [
       "LXi",
       "LXi (O)",
       "VXi",
       "VXi (O)",
       "VXi Plus",
-      "Vxi Plus",
       "VXi Plus (O)"
      ],
      "slugs": {
@@ -1729,16 +1707,12 @@
          "TC_AT"
         ]
        ]
-      },
-      "Vxi Plus": {
-       "from": null,
-       "current": false
       }
      }
     },
     {
      "name": "Alto K10",
-     "listings": 49,
+     "listings": 50,
      "variants": [
       "LXi",
       "LXi (O)",
@@ -1813,45 +1787,8 @@
      }
     },
     {
-     "name": "SX4",
-     "listings": 39,
-     "variants": [
-      "VXi",
-      "ZXi",
-      "VDI",
-      "ZXi (Opt)",
-      "ZDI"
-     ],
-     "slugs": {
-      "carwale": "maruti-suzuki-sx4",
-      "cars24": "maruti-sx4"
-     },
-     "variant_info": {
-      "VDI": {
-       "from": 840378,
-       "current": true
-      },
-      "VXi": {
-       "from": 747173,
-       "current": true
-      },
-      "ZDI": {
-       "from": 933152,
-       "current": true
-      },
-      "ZXi": {
-       "from": 831390,
-       "current": true
-      },
-      "ZXi (Opt)": {
-       "from": 889431,
-       "current": true
-      }
-     }
-    },
-    {
      "name": "A-Star",
-     "listings": 34,
+     "listings": 39,
      "variants": [
       "LXi",
       "VXI",
@@ -1887,8 +1824,40 @@
      }
     },
     {
+     "name": "SX4",
+     "listings": 36,
+     "variants": [
+      "VXi",
+      "ZXi",
+      "VDI",
+      "ZDI"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-sx4",
+      "cars24": "maruti-sx4"
+     },
+     "variant_info": {
+      "VDI": {
+       "from": 840378,
+       "current": true
+      },
+      "VXi": {
+       "from": 747173,
+       "current": true
+      },
+      "ZDI": {
+       "from": 933152,
+       "current": true
+      },
+      "ZXi": {
+       "from": 831390,
+       "current": true
+      }
+     }
+    },
+    {
      "name": "Celerio X",
-     "listings": 23,
+     "listings": 28,
      "variants": [
       "Vxi",
       "VXi (O)",
@@ -1925,7 +1894,7 @@
     },
     {
      "name": "Invicto",
-     "listings": 22,
+     "listings": 23,
      "variants": [
       "Zeta Plus",
       "Alpha Plus"
@@ -1949,6 +1918,48 @@
        "from": 2527400,
        "current": true,
        "combos": [
+        [
+         "Petrol",
+         "TC_AT"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "name": "Jimny",
+     "listings": 22,
+     "variants": [
+      "Zeta",
+      "Alpha"
+     ],
+     "slugs": {
+      "carwale": "maruti-suzuki-jimny",
+      "cars24": "maruti-jimny"
+     },
+     "variant_info": {
+      "Alpha": {
+       "from": 1355700,
+       "current": true,
+       "combos": [
+        [
+         "Petrol",
+         "MT"
+        ],
+        [
+         "Petrol",
+         "TC_AT"
+        ]
+       ]
+      },
+      "Zeta": {
+       "from": 1269000,
+       "current": true,
+       "combos": [
+        [
+         "Petrol",
+         "MT"
+        ],
         [
          "Petrol",
          "TC_AT"
@@ -1990,51 +2001,10 @@
      }
     },
     {
-     "name": "Jimny",
-     "listings": 21,
-     "variants": [
-      "Zeta",
-      "Alpha"
-     ],
-     "slugs": {
-      "carwale": "maruti-suzuki-jimny",
-      "cars24": "maruti-jimny"
-     },
-     "variant_info": {
-      "Alpha": {
-       "from": 1355700,
-       "current": true,
-       "combos": [
-        [
-         "Petrol",
-         "MT"
-        ],
-        [
-         "Petrol",
-         "TC_AT"
-        ]
-       ]
-      },
-      "Zeta": {
-       "from": 1269000,
-       "current": true,
-       "combos": [
-        [
-         "Petrol",
-         "MT"
-        ],
-        [
-         "Petrol",
-         "TC_AT"
-        ]
-       ]
-      }
-     }
-    },
-    {
      "name": "Omni",
-     "listings": 17,
+     "listings": 18,
      "variants": [
+      "5-STR",
       "5 STR",
       "8 STR",
       "LPG",
@@ -2049,12 +2019,16 @@
        "from": 217000,
        "current": true
       },
+      "5-STR": {
+       "from": 217000,
+       "current": true
+      },
       "8 STR": {
        "from": 219000,
        "current": true
       },
       "E": {
-       "from": 306923,
+       "from": 305680,
        "current": true
       },
       "LPG": {
@@ -2065,7 +2039,7 @@
     },
     {
      "name": "Victoris",
-     "listings": 13,
+     "listings": 15,
      "variants": [
       "LXi",
       "VXi",
@@ -2195,7 +2169,7 @@
     },
     {
      "name": "800",
-     "listings": 10,
+     "listings": 11,
      "variants": [
       "Std",
       "AC",
@@ -2261,18 +2235,18 @@
     },
     {
      "name": "e Vitara",
-     "listings": 6,
+     "listings": 7,
      "variants": [
       "Zeta",
       "Alpha"
      ],
      "slugs": {
       "carwale": "maruti-suzuki-e-vitara",
-      "cars24": "maruti-e-vitara"
+      "cars24": null
      },
      "variant_info": {
       "Alpha": {
-       "from": 1724000,
+       "from": 1998999,
        "current": true,
        "combos": [
         [
@@ -2282,7 +2256,7 @@
        ]
       },
       "Zeta": {
-       "from": 1513639,
+       "from": 1794000,
        "current": true,
        "combos": [
         [
@@ -2381,11 +2355,11 @@
      },
      "variant_info": {
       "King HT": {
-       "from": 664320,
+       "from": 662980,
        "current": true
       },
       "King ST": {
-       "from": 649679,
+       "from": 648336,
        "current": true
       }
      }
@@ -2403,7 +2377,7 @@
     },
     {
      "name": "Wagon R 1.0",
-     "listings": 34,
+     "listings": 33,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -2412,7 +2386,7 @@
     },
     {
      "name": "New Wagon-R",
-     "listings": 18,
+     "listings": 20,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -2421,7 +2395,7 @@
     },
     {
      "name": "Brezza",
-     "listings": 11,
+     "listings": 9,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -2429,17 +2403,8 @@
      }
     },
     {
-     "name": "Omni E",
-     "listings": 1,
-     "variants": [],
-     "slugs": {
-      "carwale": null,
-      "cars24": "maruti-omni-e"
-     }
-    },
-    {
      "name": "Zen Estilo",
-     "listings": 1,
+     "listings": 2,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -2456,6 +2421,15 @@
      }
     },
     {
+     "name": "Omni E",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "maruti-omni-e"
+     }
+    },
+    {
      "name": "Kizashi",
      "listings": 0,
      "variants": [],
@@ -2468,12 +2442,12 @@
   },
   {
    "name": "Hyundai",
-   "listings": 6276,
+   "listings": 6268,
    "luxury": false,
    "models": [
     {
      "name": "Creta",
-     "listings": 1545,
+     "listings": 1533,
      "variants": [
       "E",
       "E Plus",
@@ -2482,6 +2456,7 @@
       "S",
       "S (O)",
       "S Plus",
+      "S Plus Auto",
       "S Plus Knight",
       "S (O) Knight",
       "SX (O)",
@@ -2633,6 +2608,10 @@
        "from": null,
        "current": false
       },
+      "S Plus Auto": {
+       "from": null,
+       "current": false
+      },
       "S Plus Knight": {
        "from": null,
        "current": false
@@ -2695,14 +2674,13 @@
     },
     {
      "name": "Elite i20",
-     "listings": 742,
+     "listings": 726,
      "variants": [
       "Magna",
       "Magna Executive",
       "Magna Plus",
       "Sportz (O)",
       "Sportz",
-      "Sportz (O) Knight Edition",
       "Sportz Plus",
       "Asta",
       "Asta (O)",
@@ -2764,10 +2742,6 @@
        "from": null,
        "current": false
       },
-      "Sportz (O) Knight Edition": {
-       "from": null,
-       "current": false
-      },
       "Sportz Plus": {
        "from": null,
        "current": false
@@ -2776,7 +2750,7 @@
     },
     {
      "name": "Grand i10",
-     "listings": 628,
+     "listings": 612,
      "variants": [
       "Era",
       "Magna",
@@ -2791,7 +2765,7 @@
      },
      "variant_info": {
       "Asta": {
-       "from": 667483,
+       "from": 665666,
        "current": true
       },
       "Asta (O)": {
@@ -2799,26 +2773,26 @@
        "current": false
       },
       "Era": {
-       "from": 499800,
+       "from": 498100,
        "current": true
       },
       "Magna": {
-       "from": 584684,
+       "from": 583109,
        "current": true
       },
       "Sportz": {
-       "from": 618872,
+       "from": 617246,
        "current": true
       },
       "Sportz (O)": {
-       "from": 601281,
+       "from": 599502,
        "current": true
       }
      }
     },
     {
      "name": "Verna",
-     "listings": 566,
+     "listings": 577,
      "variants": [
       "HX 6 Plus",
       "1.6",
@@ -2953,12 +2927,11 @@
     },
     {
      "name": "Venue",
-     "listings": 461,
+     "listings": 457,
      "variants": [
       "HX 2",
       "HX 5",
       "HX 5 Plus",
-      "HX 6T",
       "HX 8",
       "E",
       "E Plus",
@@ -3027,16 +3000,6 @@
       },
       "HX 5 Plus": {
        "from": 999900,
-       "current": true,
-       "combos": [
-        [
-         "Petrol",
-         "MT"
-        ]
-       ]
-      },
-      "HX 6T": {
-       "from": 1091298,
        "current": true,
        "combos": [
         [
@@ -3122,7 +3085,7 @@
     },
     {
      "name": "i10",
-     "listings": 440,
+     "listings": 442,
      "variants": [
       "D-Lite",
       "Era",
@@ -3164,7 +3127,7 @@
     },
     {
      "name": "Grand i10 NIOS",
-     "listings": 296,
+     "listings": 303,
      "variants": [
       "Era",
       "Magna",
@@ -3271,14 +3234,13 @@
     },
     {
      "name": "Santro",
-     "listings": 213,
+     "listings": 221,
      "variants": [
       "Dlite",
       "Era",
       "Magna",
       "Sportz",
       "Sportz SE",
-      "Magna Corporate",
       "Asta",
       "AT",
       "GL",
@@ -3352,10 +3314,6 @@
        "from": 482824,
        "current": true
       },
-      "Magna Corporate": {
-       "from": 524066,
-       "current": true
-      },
       "Non-AC": {
        "from": null,
        "current": false,
@@ -3408,7 +3366,7 @@
     },
     {
      "name": "i20",
-     "listings": 196,
+     "listings": 208,
      "variants": [
       "Era",
       "Magna (O)",
@@ -3502,8 +3460,94 @@
      }
     },
     {
-     "name": "Alcazar",
+     "name": "Aura",
      "listings": 178,
+     "variants": [
+      "E",
+      "S",
+      "SX",
+      "Corporate",
+      "SX (O)",
+      "SX Plus"
+     ],
+     "slugs": {
+      "carwale": "hyundai-aura",
+      "cars24": "hyundai-aura"
+     },
+     "variant_info": {
+      "Corporate": {
+       "from": 799700,
+       "current": true,
+       "combos": [
+        [
+         "CNG",
+         "MT"
+        ]
+       ]
+      },
+      "E": {
+       "from": 599990,
+       "current": true,
+       "combos": [
+        [
+         "Petrol",
+         "MT"
+        ]
+       ]
+      },
+      "S": {
+       "from": 699500,
+       "current": true,
+       "combos": [
+        [
+         "CNG",
+         "MT"
+        ],
+        [
+         "Petrol",
+         "MT"
+        ]
+       ]
+      },
+      "SX": {
+       "from": 778700,
+       "current": true,
+       "combos": [
+        [
+         "CNG",
+         "MT"
+        ],
+        [
+         "Petrol",
+         "MT"
+        ]
+       ]
+      },
+      "SX (O)": {
+       "from": 824700,
+       "current": true,
+       "combos": [
+        [
+         "Petrol",
+         "MT"
+        ]
+       ]
+      },
+      "SX Plus": {
+       "from": 843700,
+       "current": true,
+       "combos": [
+        [
+         "Petrol",
+         "TC_AT"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "name": "Alcazar",
+     "listings": 177,
      "variants": [
       "Prestige (O)",
       "Prestige",
@@ -3574,92 +3618,6 @@
      }
     },
     {
-     "name": "Aura",
-     "listings": 170,
-     "variants": [
-      "E",
-      "S",
-      "SX",
-      "Corporate",
-      "SX (O)",
-      "SX Plus"
-     ],
-     "slugs": {
-      "carwale": "hyundai-aura",
-      "cars24": "hyundai-aura"
-     },
-     "variant_info": {
-      "Corporate": {
-       "from": 799511,
-       "current": true,
-       "combos": [
-        [
-         "CNG",
-         "MT"
-        ]
-       ]
-      },
-      "E": {
-       "from": 599977,
-       "current": true,
-       "combos": [
-        [
-         "Petrol",
-         "MT"
-        ]
-       ]
-      },
-      "S": {
-       "from": 699316,
-       "current": true,
-       "combos": [
-        [
-         "CNG",
-         "MT"
-        ],
-        [
-         "Petrol",
-         "MT"
-        ]
-       ]
-      },
-      "SX": {
-       "from": 778509,
-       "current": true,
-       "combos": [
-        [
-         "CNG",
-         "MT"
-        ],
-        [
-         "Petrol",
-         "MT"
-        ]
-       ]
-      },
-      "SX (O)": {
-       "from": 824511,
-       "current": true,
-       "combos": [
-        [
-         "Petrol",
-         "MT"
-        ]
-       ]
-      },
-      "SX Plus": {
-       "from": 843509,
-       "current": true,
-       "combos": [
-        [
-         "Petrol",
-         "TC_AT"
-        ]
-       ]
-      }
-     }
-    },
-    {
      "name": "Xcent",
      "listings": 150,
      "variants": [
@@ -3682,15 +3640,15 @@
        "other": true
       },
       "E": {
-       "from": 581067,
+       "from": 578720,
        "current": true
       },
       "E Plus": {
-       "from": 603423,
+       "from": 601709,
        "current": true
       },
       "S": {
-       "from": 647053,
+       "from": 644622,
        "current": true
       },
       "S (O)": {
@@ -3698,79 +3656,23 @@
        "current": false
       },
       "SX": {
-       "from": 709081,
+       "from": 706625,
        "current": true
       },
       "SX (O)": {
-       "from": 786347,
-       "current": true
-      }
-     }
-    },
-    {
-     "name": "Eon",
-     "listings": 140,
-     "variants": [
-      "Era",
-      "D-Lite",
-      "Magna",
-      "D-Lite +",
-      "Magna O",
-      "Era +",
-      "Magna +",
-      "Magna + (O)",
-      "Sportz"
-     ],
-     "slugs": {
-      "carwale": "hyundai-eon",
-      "cars24": "hyundai-eon"
-     },
-     "variant_info": {
-      "D-Lite": {
-       "from": 336506,
-       "current": true
-      },
-      "D-Lite +": {
-       "from": 345593,
-       "current": true
-      },
-      "Era": {
-       "from": 315894,
-       "current": true
-      },
-      "Era +": {
-       "from": 387875,
-       "current": true
-      },
-      "Magna": {
-       "from": 341199,
-       "current": true
-      },
-      "Magna +": {
-       "from": 418349,
-       "current": true
-      },
-      "Magna + (O)": {
-       "from": 442794,
-       "current": true
-      },
-      "Magna O": {
-       "from": 351321,
-       "current": true
-      },
-      "Sportz": {
-       "from": 447901,
+       "from": 783885,
        "current": true
       }
      }
     },
     {
      "name": "Tucson",
-     "listings": 131,
+     "listings": 133,
      "variants": [
       "Platinum",
       "Signature",
       "2WD",
+      "CRDi",
       "GL",
       "GLS",
       "gls"
@@ -3781,6 +3683,11 @@
      },
      "variant_info": {
       "2WD": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "CRDi": {
        "from": null,
        "current": false,
        "other": true
@@ -3831,8 +3738,110 @@
      }
     },
     {
-     "name": "Exter",
+     "name": "Eon",
+     "listings": 125,
+     "variants": [
+      "Era",
+      "D-Lite",
+      "Magna",
+      "D-Lite +",
+      "Magna O",
+      "Era +",
+      "Magna +",
+      "Magna + (O)",
+      "Sportz"
+     ],
+     "slugs": {
+      "carwale": "hyundai-eon",
+      "cars24": "hyundai-eon"
+     },
+     "variant_info": {
+      "D-Lite": {
+       "from": 334955,
+       "current": true
+      },
+      "D-Lite +": {
+       "from": 345593,
+       "current": true
+      },
+      "Era": {
+       "from": 315894,
+       "current": true
+      },
+      "Era +": {
+       "from": 386421,
+       "current": true
+      },
+      "Magna": {
+       "from": 341199,
+       "current": true
+      },
+      "Magna +": {
+       "from": 418128,
+       "current": true
+      },
+      "Magna + (O)": {
+       "from": 442794,
+       "current": true
+      },
+      "Magna O": {
+       "from": 351321,
+       "current": true
+      },
+      "Sportz": {
+       "from": 446446,
+       "current": true
+      }
+     }
+    },
+    {
+     "name": "Elantra",
      "listings": 75,
+     "variants": [
+      "S",
+      "SX",
+      "SX (O)",
+      "Base",
+      "CRDi",
+      "GLS"
+     ],
+     "slugs": {
+      "carwale": "hyundai-elantra",
+      "cars24": null
+     },
+     "variant_info": {
+      "Base": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "CRDi": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "GLS": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "S": {
+       "from": 1589860,
+       "current": true
+      },
+      "SX": {
+       "from": 1786095,
+       "current": true
+      },
+      "SX (O)": {
+       "from": 2010778,
+       "current": true
+      }
+     }
+    },
+    {
+     "name": "Exter",
+     "listings": 74,
      "variants": [
       "EX (O)",
       "S",
@@ -3891,53 +3900,8 @@
      }
     },
     {
-     "name": "Elantra",
-     "listings": 73,
-     "variants": [
-      "S",
-      "SX",
-      "SX (O)",
-      "Base",
-      "CRDi",
-      "GLS"
-     ],
-     "slugs": {
-      "carwale": "hyundai-elantra",
-      "cars24": null
-     },
-     "variant_info": {
-      "Base": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "CRDi": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "GLS": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "S": {
-       "from": 1589860,
-       "current": true
-      },
-      "SX": {
-       "from": 1786095,
-       "current": true
-      },
-      "SX (O)": {
-       "from": 2010778,
-       "current": true
-      }
-     }
-    },
-    {
      "name": "i20 N Line",
-     "listings": 71,
+     "listings": 74,
      "variants": [
       "N6",
       "N8"
@@ -3975,11 +3939,10 @@
     },
     {
      "name": "i20 Active",
-     "listings": 67,
+     "listings": 73,
      "variants": [
       "Base",
       "S",
-      "SX (O)",
       "SX"
      ],
      "slugs": {
@@ -3998,50 +3961,12 @@
       "SX": {
        "from": 863672,
        "current": true
-      },
-      "SX (O)": {
-       "from": null,
-       "current": false
-      }
-     }
-    },
-    {
-     "name": "Creta Electric",
-     "listings": 25,
-     "variants": [
-      "Excellence",
-      "Excellence LR"
-     ],
-     "slugs": {
-      "carwale": "hyundai-creta-electric",
-      "cars24": "hyundai-creta-electric"
-     },
-     "variant_info": {
-      "Excellence": {
-       "from": 2130500,
-       "current": true,
-       "combos": [
-        [
-         "Electric",
-         "EV"
-        ]
-       ]
-      },
-      "Excellence LR": {
-       "from": 2397100,
-       "current": true,
-       "combos": [
-        [
-         "Electric",
-         "EV"
-        ]
-       ]
       }
      }
     },
     {
      "name": "Venue N Line",
-     "listings": 22,
+     "listings": 24,
      "variants": [
       "N6",
       "N8",
@@ -4083,8 +4008,42 @@
      }
     },
     {
+     "name": "Creta Electric",
+     "listings": 22,
+     "variants": [
+      "Excellence",
+      "Excellence LR"
+     ],
+     "slugs": {
+      "carwale": "hyundai-creta-electric",
+      "cars24": "hyundai-creta-electric"
+     },
+     "variant_info": {
+      "Excellence": {
+       "from": 2130500,
+       "current": true,
+       "combos": [
+        [
+         "Electric",
+         "EV"
+        ]
+       ]
+      },
+      "Excellence LR": {
+       "from": 2397100,
+       "current": true,
+       "combos": [
+        [
+         "Electric",
+         "EV"
+        ]
+       ]
+      }
+     }
+    },
+    {
      "name": "Creta N Line",
-     "listings": 19,
+     "listings": 22,
      "variants": [
       "N8",
       "N10"
@@ -4112,17 +4071,6 @@
        "from": null,
        "current": false
       }
-     }
-    },
-    {
-     "name": "Ioniq 5",
-     "listings": 16,
-     "variants": [
-      "RWD"
-     ],
-     "slugs": {
-      "carwale": "hyundai-ioniq-5",
-      "cars24": null
      }
     },
     {
@@ -4158,8 +4106,19 @@
      }
     },
     {
+     "name": "Ioniq 5",
+     "listings": 14,
+     "variants": [
+      "RWD"
+     ],
+     "slugs": {
+      "carwale": "hyundai-ioniq-5",
+      "cars24": null
+     }
+    },
+    {
      "name": "Santa Fe",
-     "listings": 15,
+     "listings": 14,
      "variants": [
       "2.2"
      ],
@@ -4180,8 +4139,31 @@
      }
     },
     {
+     "name": "Sonata",
+     "listings": 5,
+     "variants": [
+      "GDi",
+      "2.0"
+     ],
+     "slugs": {
+      "carwale": "hyundai-sonata",
+      "cars24": "hyundai-sonata"
+     },
+     "variant_info": {
+      "2.0": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "GDi": {
+       "from": 1945953,
+       "current": true
+      }
+     }
+    },
+    {
      "name": "Accent",
-     "listings": 6,
+     "listings": 4,
      "variants": [
       "Executive",
       "GLE"
@@ -4203,35 +4185,6 @@
      }
     },
     {
-     "name": "Sonata",
-     "listings": 6,
-     "variants": [
-      "GDi",
-      "2.0",
-      "2.4"
-     ],
-     "slugs": {
-      "carwale": "hyundai-sonata",
-      "cars24": "hyundai-sonata"
-     },
-     "variant_info": {
-      "2.0": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "2.4": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "GDi": {
-       "from": 1945953,
-       "current": true
-      }
-     }
-    },
-    {
      "name": "Genesis",
      "listings": 1,
      "variants": [
@@ -4244,7 +4197,7 @@
     },
     {
      "name": "New I20",
-     "listings": 29,
+     "listings": 25,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -4253,7 +4206,7 @@
     },
     {
      "name": "New Santro",
-     "listings": 15,
+     "listings": 13,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -4262,7 +4215,7 @@
     },
     {
      "name": "New I20 N Line",
-     "listings": 8,
+     "listings": 6,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -4280,7 +4233,7 @@
     },
     {
      "name": "Santro Xing",
-     "listings": 4,
+     "listings": 5,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -4304,30 +4257,21 @@
       "carwale": null,
       "cars24": "hyundai-sonata-transform"
      }
-    },
-    {
-     "name": "prime",
-     "listings": 0,
-     "variants": [],
-     "slugs": {
-      "carwale": null,
-      "cars24": "hyundai-prime"
-     }
     }
    ]
   },
   {
    "name": "Toyota",
-   "listings": 2873,
+   "listings": 2964,
    "luxury": false,
    "models": [
     {
      "name": "Innova Crysta",
-     "listings": 798,
+     "listings": 827,
      "variants": [
       "G",
       "GX",
-      "GX Edtion",
+      "GX Edition",
       "GX Plus",
       "V",
       "VX",
@@ -4359,7 +4303,7 @@
         ]
        ]
       },
-      "GX Edtion": {
+      "GX Edition": {
        "from": null,
        "current": false
       },
@@ -4406,15 +4350,16 @@
     },
     {
      "name": "Fortuner",
-     "listings": 572,
+     "listings": 594,
      "variants": [
       "4X2",
       "4x2",
       "Leader Edition",
+      "4X4",
       "4x4",
+      "GR-S",
       "3.0",
       "Celebratory Edition",
-      "Legender",
       "Sportivo"
      ],
      "slugs": {
@@ -4441,6 +4386,20 @@
         ],
         [
          "Petrol",
+         "TC_AT"
+        ]
+       ]
+      },
+      "4X4": {
+       "from": 3974000,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ],
+        [
+         "Diesel",
          "TC_AT"
         ]
        ]
@@ -4482,6 +4441,16 @@
        "current": false,
        "other": true
       },
+      "GR-S": {
+       "from": 5097000,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "TC_AT"
+        ]
+       ]
+      },
       "Leader Edition": {
        "from": 3651000,
        "current": true,
@@ -4496,11 +4465,6 @@
         ]
        ]
       },
-      "Legender": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
       "Sportivo": {
        "from": null,
        "current": false,
@@ -4510,7 +4474,7 @@
     },
     {
      "name": "Innova Hycross",
-     "listings": 210,
+     "listings": 206,
      "variants": [
       "GX (O)",
       "GX",
@@ -4576,7 +4540,7 @@
     },
     {
      "name": "Innova",
-     "listings": 202,
+     "listings": 199,
      "variants": [
       "G",
       "G1",
@@ -4640,71 +4604,8 @@
      }
     },
     {
-     "name": "Corolla Altis",
-     "listings": 170,
-     "variants": [
-      "G",
-      "GL",
-      "VL",
-      "Aero",
-      "J",
-      "J(S)",
-      "J+",
-      "JS",
-      "Petrol"
-     ],
-     "slugs": {
-      "carwale": "toyota-corolla-altis",
-      "cars24": "toyota-corolla-altis"
-     },
-     "variant_info": {
-      "Aero": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "G": {
-       "from": 1646214,
-       "current": true
-      },
-      "GL": {
-       "from": 1883214,
-       "current": true
-      },
-      "J": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "J(S)": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "J+": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "JS": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Petrol": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "VL": {
-       "from": 2020214,
-       "current": true
-      }
-     }
-    },
-    {
      "name": "Urban Cruiser Hyryder",
-     "listings": 150,
+     "listings": 168,
      "variants": [
       "S",
       "G (O)",
@@ -4793,8 +4694,71 @@
      }
     },
     {
+     "name": "Corolla Altis",
+     "listings": 167,
+     "variants": [
+      "G",
+      "GL",
+      "VL",
+      "Aero",
+      "J",
+      "J(S)",
+      "J+",
+      "JS",
+      "Petrol"
+     ],
+     "slugs": {
+      "carwale": "toyota-corolla-altis",
+      "cars24": "toyota-corolla-altis"
+     },
+     "variant_info": {
+      "Aero": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "G": {
+       "from": 1646214,
+       "current": true
+      },
+      "GL": {
+       "from": 1883214,
+       "current": true
+      },
+      "J": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "J(S)": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "J+": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "JS": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Petrol": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "VL": {
+       "from": 2020214,
+       "current": true
+      }
+     }
+    },
+    {
      "name": "Glanza",
-     "listings": 149,
+     "listings": 166,
      "variants": [
       "E",
       "S",
@@ -4878,11 +4842,10 @@
     },
     {
      "name": "Etios",
-     "listings": 114,
+     "listings": 120,
      "variants": [
       "G",
       "G SP",
-      "GX",
       "V",
       "VX",
       "VX Xclusive",
@@ -4912,10 +4875,6 @@
        "current": true
       },
       "GD SP": {
-       "from": null,
-       "current": false
-      },
-      "GX": {
        "from": null,
        "current": false
       },
@@ -4957,46 +4916,8 @@
      }
     },
     {
-     "name": "Fortuner Legender",
-     "listings": 92,
-     "variants": [
-      "4X2",
-      "4X4"
-     ],
-     "slugs": {
-      "carwale": "toyota-fortuner-legender",
-      "cars24": null
-     },
-     "variant_info": {
-      "4X2": {
-       "from": 4335000,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "TC_AT"
-        ]
-       ]
-      },
-      "4X4": {
-       "from": 4553000,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "MT"
-        ],
-        [
-         "Diesel",
-         "TC_AT"
-        ]
-       ]
-      }
-     }
-    },
-    {
      "name": "Camry",
-     "listings": 85,
+     "listings": 88,
      "variants": [
       "Elegant",
       "2.5",
@@ -5048,8 +4969,46 @@
      }
     },
     {
+     "name": "Fortuner Legender",
+     "listings": 86,
+     "variants": [
+      "4X2",
+      "4X4"
+     ],
+     "slugs": {
+      "carwale": "toyota-fortuner-legender",
+      "cars24": null
+     },
+     "variant_info": {
+      "4X2": {
+       "from": 4335000,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "TC_AT"
+        ]
+       ]
+      },
+      "4X4": {
+       "from": 4553000,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ],
+        [
+         "Diesel",
+         "TC_AT"
+        ]
+       ]
+      }
+     }
+    },
+    {
      "name": "Yaris",
-     "listings": 60,
+     "listings": 67,
      "variants": [
       "J",
       "G",
@@ -5063,7 +5022,7 @@
      },
      "variant_info": {
       "G": {
-       "from": 1054963,
+       "from": 1055036,
        "current": true
       },
       "J": {
@@ -5071,7 +5030,7 @@
        "current": true
       },
       "V": {
-       "from": 1173930,
+       "from": 1174025,
        "current": true
       },
       "V OPT": {
@@ -5079,16 +5038,17 @@
        "current": true
       },
       "VX": {
-       "from": 1295883,
+       "from": 1296009,
        "current": true
       }
      }
     },
     {
      "name": "Etios Liva",
-     "listings": 49,
+     "listings": 50,
      "variants": [
       "G",
+      "GX",
       "GD",
       "V",
       "VX",
@@ -5113,6 +5073,10 @@
        "from": null,
        "current": false
       },
+      "GX": {
+       "from": 568088,
+       "current": true
+      },
       "TRD Sportivo": {
        "from": null,
        "current": false,
@@ -5129,8 +5093,37 @@
      }
     },
     {
+     "name": "Vellfire",
+     "listings": 42,
+     "variants": [
+      "VIP Executive Lounge",
+      "Executive Lounge"
+     ],
+     "slugs": {
+      "carwale": "toyota-vellfire",
+      "cars24": "toyota-vellfire"
+     },
+     "variant_info": {
+      "Executive Lounge": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "VIP Executive Lounge": {
+       "from": 12999000,
+       "current": true,
+       "combos": [
+        [
+         "Petrol",
+         "CVT"
+        ]
+       ]
+      }
+     }
+    },
+    {
      "name": "Urban Cruiser",
-     "listings": 48,
+     "listings": 41,
      "variants": [
       "Mid Grade",
       "High Grade",
@@ -5157,7 +5150,7 @@
     },
     {
      "name": "Land Cruiser",
-     "listings": 35,
+     "listings": 36,
      "variants": [
       "ZX",
       "GR-S",
@@ -5208,39 +5201,11 @@
      }
     },
     {
-     "name": "Vellfire",
-     "listings": 33,
-     "variants": [
-      "VIP Executive Lounge",
-      "Executive Lounge"
-     ],
-     "slugs": {
-      "carwale": "toyota-vellfire",
-      "cars24": "toyota-vellfire"
-     },
-     "variant_info": {
-      "Executive Lounge": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "VIP Executive Lounge": {
-       "from": 12999000,
-       "current": true,
-       "combos": [
-        [
-         "Petrol",
-         "CVT"
-        ]
-       ]
-      }
-     }
-    },
-    {
      "name": "Urban Cruiser Taisor",
-     "listings": 32,
+     "listings": 34,
      "variants": [
       "E",
+      "S",
       "S Plus",
       "G",
       "V"
@@ -5278,6 +5243,20 @@
         ]
        ]
       },
+      "S": {
+       "from": 833000,
+       "current": true,
+       "combos": [
+        [
+         "Petrol",
+         "AMT"
+        ],
+        [
+         "Petrol",
+         "MT"
+        ]
+       ]
+      },
       "S Plus": {
        "from": 868000,
        "current": true,
@@ -5310,7 +5289,7 @@
     },
     {
      "name": "Rumion",
-     "listings": 23,
+     "listings": 22,
      "variants": [
       "S",
       "G",
@@ -5371,29 +5350,31 @@
     },
     {
      "name": "Hilux",
-     "listings": 18,
+     "listings": 20,
      "variants": [
+      "Black Edition",
       "High"
      ],
      "slugs": {
       "carwale": "toyota-hilux",
       "cars24": "toyota-hilux"
-     }
-    },
-    {
-     "name": "Cresta",
-     "listings": 9,
-     "variants": [
-      "Suffire"
-     ],
-     "slugs": {
-      "carwale": "toyota-cresta",
-      "cars24": null
+     },
+     "variant_info": {
+      "Black Edition": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "High": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
      }
     },
     {
      "name": "Prado",
-     "listings": 8,
+     "listings": 9,
      "variants": [
       "TX",
       "VX"
@@ -5450,6 +5431,17 @@
        "from": 900520,
        "current": true
       }
+     }
+    },
+    {
+     "name": "Cresta",
+     "listings": 6,
+     "variants": [
+      "Suffire"
+     ],
+     "slugs": {
+      "carwale": "toyota-cresta",
+      "cars24": null
      }
     },
     {
@@ -5567,12 +5559,12 @@
   },
   {
    "name": "Mercedes-Benz",
-   "listings": 2829,
+   "listings": 2880,
    "luxury": true,
    "models": [
     {
      "name": "E-Class",
-     "listings": 513,
+     "listings": 515,
      "variants": [
       "E200",
       "E200 LWB",
@@ -5618,7 +5610,7 @@
        "other": true
       },
       "450 4MATIC LWB": {
-       "from": 9500000,
+       "from": 9650000,
        "current": true,
        "combos": [
         [
@@ -5677,7 +5669,7 @@
        "current": false
       },
       "E200 LWB": {
-       "from": 8150000,
+       "from": 8200000,
        "current": true,
        "combos": [
         [
@@ -5695,7 +5687,7 @@
        "current": false
       },
       "E220d LWB": {
-       "from": 8350000,
+       "from": 8400000,
        "current": true,
        "combos": [
         [
@@ -5725,7 +5717,7 @@
     },
     {
      "name": "C-Class",
-     "listings": 394,
+     "listings": 412,
      "variants": [
       "C 200",
       "C 220d",
@@ -5796,7 +5788,7 @@
        ]
       },
       "C 220d": {
-       "from": 6120000,
+       "from": 6200000,
        "current": true,
        "combos": [
         [
@@ -5824,7 +5816,7 @@
     },
     {
      "name": "GLS",
-     "listings": 255,
+     "listings": 270,
      "variants": [
       "450",
       "450 4MATIC",
@@ -5881,7 +5873,7 @@
     },
     {
      "name": "GLE",
-     "listings": 251,
+     "listings": 256,
      "variants": [
       "AMG Line",
       "300",
@@ -5964,8 +5956,52 @@
      }
     },
     {
+     "name": "GLC",
+     "listings": 247,
+     "variants": [
+      "220",
+      "220d 4MATIC",
+      "300",
+      "300 4MATIC",
+      "200",
+      "Edition"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-glc",
+      "cars24": null
+     },
+     "variant_info": {
+      "200": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "220": {
+       "from": null,
+       "current": false
+      },
+      "220d 4MATIC": {
+       "from": 7700000,
+       "current": true
+      },
+      "300": {
+       "from": null,
+       "current": false
+      },
+      "300 4MATIC": {
+       "from": 7700000,
+       "current": true
+      },
+      "Edition": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
+     }
+    },
+    {
      "name": "GLA",
-     "listings": 242,
+     "listings": 232,
      "variants": [
       "200",
       "220",
@@ -6020,52 +6056,8 @@
      }
     },
     {
-     "name": "GLC",
-     "listings": 233,
-     "variants": [
-      "220",
-      "220d 4MATIC",
-      "300",
-      "300 4MATIC",
-      "200",
-      "Edition"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-glc",
-      "cars24": null
-     },
-     "variant_info": {
-      "200": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "220": {
-       "from": null,
-       "current": false
-      },
-      "220d 4MATIC": {
-       "from": 7700000,
-       "current": true
-      },
-      "300": {
-       "from": null,
-       "current": false
-      },
-      "300 4MATIC": {
-       "from": 7700000,
-       "current": true
-      },
-      "Edition": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
      "name": "S-Class",
-     "listings": 218,
+     "listings": 209,
      "variants": [
       "320",
       "350",
@@ -6149,7 +6141,7 @@
     },
     {
      "name": "CLA",
-     "listings": 97,
+     "listings": 95,
      "variants": [
       "200",
       "45",
@@ -6184,7 +6176,7 @@
     },
     {
      "name": "A-Class Limousine",
-     "listings": 63,
+     "listings": 67,
      "variants": [
       "200",
       "200d"
@@ -6206,7 +6198,7 @@
     },
     {
      "name": "GL-Class",
-     "listings": 48,
+     "listings": 49,
      "variants": [
       "350",
       "63-amg",
@@ -6233,8 +6225,38 @@
      }
     },
     {
-     "name": "G-Class",
+     "name": "M-Class",
      "listings": 44,
+     "variants": [
+      "250",
+      "320",
+      "350"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-m-class",
+      "cars24": "mercedes-benz-m-class"
+     },
+     "variant_info": {
+      "250": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "320": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "350": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
+     }
+    },
+    {
+     "name": "G-Class",
+     "listings": 43,
      "variants": [
       "G 450 d AMG Line",
       "AMG G63",
@@ -6292,38 +6314,19 @@
      }
     },
     {
-     "name": "M-Class",
-     "listings": 42,
+     "name": "E-Class All-Terrain",
+     "listings": 40,
      "variants": [
-      "250",
-      "320",
-      "350"
+      "E 220"
      ],
      "slugs": {
-      "carwale": "mercedes-benz-m-class",
-      "cars24": "mercedes-benz-m-class"
-     },
-     "variant_info": {
-      "250": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "320": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "350": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
+      "carwale": "mercedes-benz-e-class-all-terrain",
+      "cars24": null
      }
     },
     {
      "name": "V-Class",
-     "listings": 40,
+     "listings": 38,
      "variants": [
       "V 300 d",
       "V 300",
@@ -6379,21 +6382,9 @@
      }
     },
     {
-     "name": "E-Class All-Terrain",
-     "listings": 39,
-     "variants": [
-      "E 220"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-e-class-all-terrain",
-      "cars24": null
-     }
-    },
-    {
      "name": "GLE Coupe",
-     "listings": 36,
+     "listings": 37,
      "variants": [
-      "450-amg",
       "43 4MATIC",
       "43-amg",
       "53-amg"
@@ -6411,10 +6402,6 @@
        "from": 9920000,
        "current": true
       },
-      "450-amg": {
-       "from": 9148665,
-       "current": true
-      },
       "53-amg": {
        "from": 12000000,
        "current": true
@@ -6423,7 +6410,7 @@
     },
     {
      "name": "AMG GLC 43 Coupe",
-     "listings": 26,
+     "listings": 27,
      "variants": [
       "4MATIC"
      ],
@@ -6433,64 +6420,8 @@
      }
     },
     {
-     "name": "EQS",
-     "listings": 26,
-     "variants": [
-      "580 4MATIC"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-eqs",
-      "cars24": null
-     }
-    },
-    {
-     "name": "GLC Coupe",
-     "listings": 24,
-     "variants": [
-      "300",
-      "43-amg"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-glc-coupe",
-      "cars24": null
-     },
-     "variant_info": {
-      "300": {
-       "from": 7245714,
-       "current": true
-      },
-      "43-amg": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
-     "name": "EQB",
-     "listings": 23,
-     "variants": [
-      "300 4MATIC",
-      "350 4MATIC"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-eqb",
-      "cars24": null
-     },
-     "variant_info": {
-      "300 4MATIC": {
-       "from": 7450000,
-       "current": true
-      },
-      "350 4MATIC": {
-       "from": 7890000,
-       "current": true
-      }
-     }
-    },
-    {
      "name": "B-class",
-     "listings": 22,
+     "listings": 27,
      "variants": [
       "180",
       "200",
@@ -6522,6 +6453,84 @@
      }
     },
     {
+     "name": "EQS",
+     "listings": 25,
+     "variants": [
+      "580 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqs",
+      "cars24": null
+     }
+    },
+    {
+     "name": "EQB",
+     "listings": 24,
+     "variants": [
+      "300 4MATIC",
+      "350 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqb",
+      "cars24": null
+     },
+     "variant_info": {
+      "300 4MATIC": {
+       "from": 7450000,
+       "current": true
+      },
+      "350 4MATIC": {
+       "from": 7890000,
+       "current": true
+      }
+     }
+    },
+    {
+     "name": "GLC Coupe",
+     "listings": 22,
+     "variants": [
+      "300",
+      "43-amg"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-glc-coupe",
+      "cars24": null
+     },
+     "variant_info": {
+      "300": {
+       "from": 7245714,
+       "current": true
+      },
+      "43-amg": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
+     }
+    },
+    {
+     "name": "EQS SUV",
+     "listings": 19,
+     "variants": [
+      "450 5 seater",
+      "580 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqs-suv",
+      "cars24": null
+     },
+     "variant_info": {
+      "450 5 seater": {
+       "from": 13350000,
+       "current": true
+      },
+      "580 4MATIC": {
+       "from": 14750000,
+       "current": true
+      }
+     }
+    },
+    {
      "name": "AMG GLA 35",
      "listings": 14,
      "variants": [
@@ -6533,8 +6542,41 @@
      }
     },
     {
+     "name": "AMG A35",
+     "listings": 13,
+     "variants": [
+      "4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-a35",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Maybach GLS",
+     "listings": 13,
+     "variants": [
+      "600",
+      "600 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-maybach-gls",
+      "cars24": null
+     },
+     "variant_info": {
+      "600": {
+       "from": null,
+       "current": false
+      },
+      "600 4MATIC": {
+       "from": 27502405,
+       "current": true
+      }
+     }
+    },
+    {
      "name": "200",
-     "listings": 12,
+     "listings": 11,
      "variants": [
       "Petrol",
       "Diesel"
@@ -6556,7 +6598,7 @@
     },
     {
      "name": "A-Class",
-     "listings": 12,
+     "listings": 11,
      "variants": [
       "180",
       "200",
@@ -6582,19 +6624,8 @@
      }
     },
     {
-     "name": "AMG A35",
-     "listings": 11,
-     "variants": [
-      "4MATIC"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-amg-a35",
-      "cars24": null
-     }
-    },
-    {
      "name": "AMG GLE Coupe",
-     "listings": 11,
+     "listings": 10,
      "variants": [
       "53",
       "53 4Matic Plus"
@@ -6618,7 +6649,7 @@
     },
     {
      "name": "C-Class Cabriolet",
-     "listings": 10,
+     "listings": 9,
      "variants": [
       "300"
      ],
@@ -6628,30 +6659,48 @@
      }
     },
     {
-     "name": "EQS SUV",
-     "listings": 10,
+     "name": "CLS",
+     "listings": 9,
      "variants": [
-      "450 5 seater",
-      "580 4MATIC"
+      "300d",
+      "250 CDI",
+      "320 CDI"
      ],
      "slugs": {
-      "carwale": "mercedes-benz-eqs-suv",
+      "carwale": "mercedes-benz-cls",
       "cars24": null
      },
      "variant_info": {
-      "450 5 seater": {
-       "from": 13350000,
+      "250 CDI": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "300d": {
+       "from": 8470000,
        "current": true
       },
-      "580 4MATIC": {
-       "from": 14750000,
-       "current": true
+      "320 CDI": {
+       "from": null,
+       "current": false,
+       "other": true
       }
      }
     },
     {
+     "name": "EQE SUV",
+     "listings": 9,
+     "variants": [
+      "500 4MATIC"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-eqe-suv",
+      "cars24": null
+     }
+    },
+    {
      "name": "SLK-Class",
-     "listings": 10,
+     "listings": 9,
      "variants": [
       "350",
       "200"
@@ -6673,48 +6722,8 @@
      }
     },
     {
-     "name": "CLS",
-     "listings": 9,
-     "variants": [
-      "300d",
-      "320 CDI",
-      "350"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-cls",
-      "cars24": null
-     },
-     "variant_info": {
-      "300d": {
-       "from": 8470000,
-       "current": true
-      },
-      "320 CDI": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "350": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
-     "name": "EQE SUV",
-     "listings": 9,
-     "variants": [
-      "500 4MATIC"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-eqe-suv",
-      "cars24": null
-     }
-    },
-    {
      "name": "GLB",
-     "listings": 9,
+     "listings": 8,
      "variants": [
       "200",
       "200 Progressive Line",
@@ -6745,28 +6754,6 @@
      }
     },
     {
-     "name": "Maybach GLS",
-     "listings": 9,
-     "variants": [
-      "600",
-      "600 4MATIC"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-maybach-gls",
-      "cars24": null
-     },
-     "variant_info": {
-      "600": {
-       "from": null,
-       "current": false
-      },
-      "600 4MATIC": {
-       "from": 27502405,
-       "current": true
-      }
-     }
-    },
-    {
      "name": "CLA EV",
      "listings": 7,
      "variants": [
@@ -6774,6 +6761,17 @@
      ],
      "slugs": {
       "carwale": "mercedes-benz-cla-ev",
+      "cars24": null
+     }
+    },
+    {
+     "name": "CLE cabriolet",
+     "listings": 7,
+     "variants": [
+      "300 AMG Line"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-cle-cabriolet",
       "cars24": null
      }
     },
@@ -6811,17 +6809,6 @@
      }
     },
     {
-     "name": "CLE cabriolet",
-     "listings": 6,
-     "variants": [
-      "300 AMG Line"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-cle-cabriolet",
-      "cars24": null
-     }
-    },
-    {
      "name": "Maybach S-Class",
      "listings": 5,
      "variants": [
@@ -6841,28 +6828,6 @@
      "slugs": {
       "carwale": "mercedes-benz-amg-e53-cabriolet",
       "cars24": null
-     }
-    },
-    {
-     "name": " AMG GT",
-     "listings": 3,
-     "variants": [
-      "S",
-      "R"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-amg-gt",
-      "cars24": null
-     },
-     "variant_info": {
-      "R": {
-       "from": 23264134,
-       "current": true
-      },
-      "S": {
-       "from": 21607560,
-       "current": true
-      }
      }
     },
     {
@@ -6895,6 +6860,17 @@
      ],
      "slugs": {
       "carwale": "mercedes-benz-eqa",
+      "cars24": null
+     }
+    },
+    {
+     "name": " AMG GT",
+     "listings": 2,
+     "variants": [
+      "S"
+     ],
+     "slugs": {
+      "carwale": "mercedes-benz-amg-gt",
       "cars24": null
      }
     },
@@ -6961,17 +6937,6 @@
      ],
      "slugs": {
       "carwale": "mercedes-benz-amg-c-43",
-      "cars24": null
-     }
-    },
-    {
-     "name": "AMG EQS",
-     "listings": 1,
-     "variants": [
-      "53 4MATIC Plus"
-     ],
-     "slugs": {
-      "carwale": "mercedes-benz-amg-eqs",
       "cars24": null
      }
     },
@@ -7059,12 +7024,12 @@
   },
   {
    "name": "Tata",
-   "listings": 2747,
+   "listings": 2736,
    "luxury": false,
    "models": [
     {
      "name": "Nexon",
-     "listings": 609,
+     "listings": 601,
      "variants": [
       "Smart (O)",
       "Smart",
@@ -7080,7 +7045,6 @@
       "Fearless",
       "Fearless (S)",
       "Fearless Plus",
-      "Fearless Plus (S)",
       "Fearless Plus (PS)",
       "Fearless Plus (S) Purple",
       "Fearless Plus S",
@@ -7246,10 +7210,6 @@
          "MT"
         ]
        ]
-      },
-      "Fearless Plus (S)": {
-       "from": null,
-       "current": false
       },
       "Fearless Plus (S) Purple": {
        "from": null,
@@ -7523,13 +7483,12 @@
     },
     {
      "name": "Tiago",
-     "listings": 408,
+     "listings": 393,
      "variants": [
       "Pure",
       "Creative",
       "Creative Plus",
       "Limited Edition",
-      "Wizz",
       "XB",
       "XE",
       "XE (O)",
@@ -7611,11 +7570,6 @@
         ]
        ]
       },
-      "Wizz": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
       "XB": {
        "from": null,
        "current": false,
@@ -7680,12 +7634,13 @@
     },
     {
      "name": "Harrier",
-     "listings": 287,
+     "listings": 297,
      "variants": [
       "Smart",
       "Pure (O)",
       "Pure X",
       "Adventure",
+      "Adventure X",
       "Pure X Dark Edition",
       "Fearless",
       "Fearless X Plus",
@@ -7704,7 +7659,8 @@
       "XZ",
       "XZ Plus",
       "XZ Plus (O)",
-      "XZ S"
+      "XZ S",
+      "XZA"
      ],
      "slugs": {
       "carwale": "tata-harrier",
@@ -7724,6 +7680,28 @@
        "from": null,
        "current": false,
        "other": true
+      },
+      "Adventure X": {
+       "from": 1736990,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ],
+        [
+         "Diesel",
+         "TC_AT"
+        ],
+        [
+         "Petrol",
+         "MT"
+        ],
+        [
+         "Petrol",
+         "TC_AT"
+        ]
+       ]
       },
       "Fearless": {
        "from": null,
@@ -7878,12 +7856,17 @@
        "from": null,
        "current": false,
        "other": true
+      },
+      "XZA": {
+       "from": null,
+       "current": false,
+       "other": true
       }
      }
     },
     {
      "name": "Altroz",
-     "listings": 226,
+     "listings": 221,
      "variants": [
       "Pure",
       "Pure S",
@@ -7892,7 +7875,6 @@
       "Accomplished S",
       "Accomplished Plus S",
       "Racer R1",
-      "Racer R2",
       "Racer R3",
       "XE",
       "XM",
@@ -8054,11 +8036,6 @@
        "current": false,
        "other": true
       },
-      "Racer R2": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
       "Racer R3": {
        "from": null,
        "current": false,
@@ -8133,7 +8110,7 @@
     },
     {
      "name": "Safari",
-     "listings": 213,
+     "listings": 216,
      "variants": [
       "Smart (O)",
       "Pure",
@@ -8142,6 +8119,7 @@
       "Adventure X Plus",
       "Adventure X Plus Dark",
       "Accomplished",
+      "Accomplished X",
       "Accomplished X Dark",
       "Accomplished X Plus",
       "Accomplished X Plus Dark",
@@ -8153,6 +8131,7 @@
       "GX",
       "LX",
       "Pure Plus",
+      "Pure Plus (S)",
       "VX",
       "XM",
       "XMA",
@@ -8185,6 +8164,28 @@
       },
       "Accomplished Ultra": {
        "from": 2376990,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ],
+        [
+         "Diesel",
+         "TC_AT"
+        ],
+        [
+         "Petrol",
+         "MT"
+        ],
+        [
+         "Petrol",
+         "TC_AT"
+        ]
+       ]
+      },
+      "Accomplished X": {
+       "from": 2141990,
        "current": true,
        "combos": [
         [
@@ -8357,6 +8358,11 @@
        "current": false,
        "other": true
       },
+      "Pure Plus (S)": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
       "Smart (O)": {
        "from": null,
        "current": false
@@ -8440,7 +8446,7 @@
     },
     {
      "name": "Punch",
-     "listings": 204,
+     "listings": 211,
      "variants": [
       "Pure (O)",
       "Pure",
@@ -8602,13 +8608,13 @@
     },
     {
      "name": "Nexon EV",
-     "listings": 182,
+     "listings": 195,
      "variants": [
-      "Creative",
       "Creative Plus",
       "Fearless",
       "Fearless Plus",
       "Fearless Plus S",
+      "Creative",
       "Empowered",
       "Empowered Plus",
       "XM",
@@ -8622,7 +8628,7 @@
      },
      "variant_info": {
       "Creative": {
-       "from": 1171848,
+       "from": 1444000,
        "current": true,
        "combos": [
         [
@@ -8697,7 +8703,7 @@
     },
     {
      "name": "Tigor",
-     "listings": 145,
+     "listings": 151,
      "variants": [
       "XE",
       "XM",
@@ -8775,7 +8781,7 @@
     },
     {
      "name": "Hexa",
-     "listings": 81,
+     "listings": 71,
      "variants": [
       "XE",
       "XM",
@@ -8817,7 +8823,7 @@
     },
     {
      "name": "Nano",
-     "listings": 61,
+     "listings": 62,
      "variants": [
       "CX",
       "Twist XE",
@@ -8871,7 +8877,7 @@
     },
     {
      "name": "Zest",
-     "listings": 57,
+     "listings": 55,
      "variants": [
       "XE",
       "XM",
@@ -8908,12 +8914,13 @@
     },
     {
      "name": "Tiago EV",
-     "listings": 51,
+     "listings": 49,
      "variants": [
       "XE",
       "XT",
       "XZ Plus",
-      "XZ Plus Tech"
+      "XZ Plus Tech",
+      "XZ Plus Tech LUX"
      ],
      "slugs": {
       "carwale": "tata-tiago-ev",
@@ -8936,6 +8943,11 @@
        "other": true
       },
       "XZ Plus Tech": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "XZ Plus Tech LUX": {
        "from": null,
        "current": false,
        "other": true
@@ -9001,11 +9013,10 @@
     },
     {
      "name": "Tigor EV",
-     "listings": 39,
+     "listings": 41,
      "variants": [
       "XE",
       "XM",
-      "XT",
       "XT Plus",
       "XZ Plus",
       "XM Plus",
@@ -9034,16 +9045,6 @@
        "from": null,
        "current": false
       },
-      "XT": {
-       "from": 1299000,
-       "current": true,
-       "combos": [
-        [
-         "Electric",
-         "EV"
-        ]
-       ]
-      },
       "XT Plus": {
        "from": null,
        "current": false
@@ -9071,10 +9072,69 @@
      }
     },
     {
-     "name": "Sierra",
+     "name": "Punch EV",
      "listings": 21,
      "variants": [
       "Smart Plus",
+      "Adventure",
+      "Adventure S",
+      "Empowered S",
+      "Empowered Plus",
+      "Empowered Plus S"
+     ],
+     "slugs": {
+      "carwale": "tata-punch-ev",
+      "cars24": "tata-punch-ev"
+     },
+     "variant_info": {
+      "Adventure": {
+       "from": 1204000,
+       "current": true,
+       "combos": [
+        [
+         "Electric",
+         "EV"
+        ]
+       ]
+      },
+      "Adventure S": {
+       "from": null,
+       "current": false
+      },
+      "Empowered Plus": {
+       "from": null,
+       "current": false
+      },
+      "Empowered Plus S": {
+       "from": 1309000,
+       "current": true,
+       "combos": [
+        [
+         "Electric",
+         "EV"
+        ]
+       ]
+      },
+      "Empowered S": {
+       "from": null,
+       "current": false
+      },
+      "Smart Plus": {
+       "from": 1049000,
+       "current": true,
+       "combos": [
+        [
+         "Electric",
+         "EV"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "name": "Sierra",
+     "listings": 18,
+     "variants": [
       "Pure",
       "Pure Plus",
       "Pure Plus L",
@@ -9195,121 +9255,15 @@
          "MT"
         ]
        ]
-      },
-      "Smart Plus": {
-       "from": 1159000,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "MT"
-        ],
-        [
-         "Petrol",
-         "MT"
-        ]
-       ]
-      }
-     }
-    },
-    {
-     "name": "Punch EV",
-     "listings": 20,
-     "variants": [
-      "Adventure",
-      "Adventure S",
-      "Empowered S",
-      "Empowered Plus",
-      "Empowered Plus S"
-     ],
-     "slugs": {
-      "carwale": "tata-punch-ev",
-      "cars24": "tata-punch-ev"
-     },
-     "variant_info": {
-      "Adventure": {
-       "from": 1204000,
-       "current": true,
-       "combos": [
-        [
-         "Electric",
-         "EV"
-        ]
-       ]
-      },
-      "Adventure S": {
-       "from": null,
-       "current": false
-      },
-      "Empowered Plus": {
-       "from": null,
-       "current": false
-      },
-      "Empowered Plus S": {
-       "from": 1309000,
-       "current": true,
-       "combos": [
-        [
-         "Electric",
-         "EV"
-        ]
-       ]
-      },
-      "Empowered S": {
-       "from": null,
-       "current": false
-      }
-     }
-    },
-    {
-     "name": "Vista",
-     "listings": 15,
-     "variants": [
-      "Aqua",
-      "Aura Plus",
-      "LS",
-      "LX",
-      "VX"
-     ],
-     "slugs": {
-      "carwale": "tata-vista",
-      "cars24": null
-     },
-     "variant_info": {
-      "Aqua": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Aura Plus": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "LS": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "LX": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "VX": {
-       "from": null,
-       "current": false,
-       "other": true
       }
      }
     },
     {
      "name": "Curvv EV",
-     "listings": 12,
+     "listings": 11,
      "variants": [
       "Accomplished",
       "Accomplished Plus (S)",
-      "Empowered Plus",
       "Empowered Plus A"
      ],
      "slugs": {
@@ -9326,11 +9280,6 @@
        "current": false,
        "other": true
       },
-      "Empowered Plus": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
       "Empowered Plus A": {
        "from": null,
        "current": false,
@@ -9340,7 +9289,7 @@
     },
     {
      "name": "Harrier EV",
-     "listings": 12,
+     "listings": 11,
      "variants": [
       "Adventure",
       "Adventure S",
@@ -9353,7 +9302,7 @@
      },
      "variant_info": {
       "Adventure": {
-       "from": 1819472,
+       "from": 2189000,
        "current": true,
        "combos": [
         [
@@ -9432,8 +9381,40 @@
      }
     },
     {
+     "name": "Bolt",
+     "listings": 9,
+     "variants": [
+      "XE",
+      "XM",
+      "XMS",
+      "XT"
+     ],
+     "slugs": {
+      "carwale": "tata-bolt",
+      "cars24": "tata-bolt"
+     },
+     "variant_info": {
+      "XE": {
+       "from": 525085,
+       "current": true
+      },
+      "XM": {
+       "from": 586819,
+       "current": true
+      },
+      "XMS": {
+       "from": 610803,
+       "current": true
+      },
+      "XT": {
+       "from": 677973,
+       "current": true
+      }
+     }
+    },
+    {
      "name": "Indica",
-     "listings": 10,
+     "listings": 9,
      "variants": [
       "LS",
       "LX",
@@ -9472,40 +9453,50 @@
      }
     },
     {
-     "name": "Bolt",
-     "listings": 8,
+     "name": "Vista",
+     "listings": 9,
      "variants": [
-      "XE",
-      "XM",
-      "XMS",
-      "XT"
+      "Aqua",
+      "Aura Plus",
+      "LS",
+      "LX",
+      "VX"
      ],
      "slugs": {
-      "carwale": "tata-bolt",
-      "cars24": "tata-bolt"
+      "carwale": "tata-vista",
+      "cars24": null
      },
      "variant_info": {
-      "XE": {
-       "from": 525085,
-       "current": true
+      "Aqua": {
+       "from": null,
+       "current": false,
+       "other": true
       },
-      "XM": {
-       "from": 586819,
-       "current": true
+      "Aura Plus": {
+       "from": null,
+       "current": false,
+       "other": true
       },
-      "XMS": {
-       "from": 610803,
-       "current": true
+      "LS": {
+       "from": null,
+       "current": false,
+       "other": true
       },
-      "XT": {
-       "from": 677973,
-       "current": true
+      "LX": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "VX": {
+       "from": null,
+       "current": false,
+       "other": true
       }
      }
     },
     {
      "name": "Indigo",
-     "listings": 7,
+     "listings": 8,
      "variants": [
       "GLS",
       "GLX",
@@ -9532,7 +9523,7 @@
     },
     {
      "name": "B-class",
-     "listings": 6,
+     "listings": 5,
      "variants": [],
      "slugs": {
       "carwale": "tata-b-class",
@@ -9541,7 +9532,7 @@
     },
     {
      "name": "Tiago NRG",
-     "listings": 6,
+     "listings": 4,
      "variants": [
       "Diesel",
       "Petrol"
@@ -9615,22 +9606,12 @@
      }
     },
     {
-     "name": "Estate",
-     "listings": 2,
-     "variants": [
-      "Std"
-     ],
-     "slugs": {
-      "carwale": "tata-estate",
-      "cars24": null
-     }
-    },
-    {
      "name": "Sumo",
-     "listings": 2,
+     "listings": 3,
      "variants": [
       "CX",
-      "EX"
+      "EX",
+      "GX"
      ],
      "slugs": {
       "carwale": "tata-sumo",
@@ -9644,7 +9625,22 @@
       "EX": {
        "from": 772817,
        "current": true
+      },
+      "GX": {
+       "from": 892739,
+       "current": true
       }
+     }
+    },
+    {
+     "name": "Estate",
+     "listings": 2,
+     "variants": [
+      "Std"
+     ],
+     "slugs": {
+      "carwale": "tata-estate",
+      "cars24": null
      }
     },
     {
@@ -9682,7 +9678,7 @@
     },
     {
      "name": "Curvv",
-     "listings": 8,
+     "listings": 6,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -9691,7 +9687,7 @@
     },
     {
      "name": "Indica Vista",
-     "listings": 4,
+     "listings": 3,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -9714,15 +9710,6 @@
      "slugs": {
       "carwale": null,
       "cars24": "tata-safari-storme"
-     }
-    },
-    {
-     "name": "Tigor Buzz",
-     "listings": 1,
-     "variants": [],
-     "slugs": {
-      "carwale": null,
-      "cars24": "tata-tigor-buzz"
      }
     },
     {
@@ -9780,12 +9767,12 @@
      }
     },
     {
-     "name": "Movus",
+     "name": "Tigor Buzz",
      "listings": 0,
      "variants": [],
      "slugs": {
       "carwale": null,
-      "cars24": "tata-movus"
+      "cars24": "tata-tigor-buzz"
      }
     },
     {
@@ -9801,12 +9788,12 @@
   },
   {
    "name": "Mahindra",
-   "listings": 2528,
+   "listings": 2484,
    "luxury": false,
    "models": [
     {
      "name": "Thar",
-     "listings": 552,
+     "listings": 539,
      "variants": [
       "AX",
       "AX (O)",
@@ -9868,7 +9855,7 @@
     },
     {
      "name": "XUV500",
-     "listings": 437,
+     "listings": 427,
      "variants": [
       "W4",
       "W5",
@@ -9937,7 +9924,7 @@
     },
     {
      "name": "XUV700",
-     "listings": 420,
+     "listings": 407,
      "variants": [
       "AX3",
       "AX5",
@@ -10034,7 +10021,7 @@
     },
     {
      "name": "Scorpio N",
-     "listings": 207,
+     "listings": 216,
      "variants": [
       "Z2",
       "Z4",
@@ -10183,7 +10170,7 @@
     },
     {
      "name": "XUV300",
-     "listings": 160,
+     "listings": 164,
      "variants": [
       "W4",
       "W6",
@@ -10225,11 +10212,12 @@
     },
     {
      "name": "Scorpio",
-     "listings": 138,
+     "listings": 134,
      "variants": [
       "S",
       "S10",
       "S3",
+      "S4",
       "S4 Plus",
       "S5",
       "S6 Plus",
@@ -10311,6 +10299,10 @@
        "from": null,
        "current": false
       },
+      "S4": {
+       "from": null,
+       "current": false
+      },
       "S4 Plus": {
        "from": null,
        "current": false
@@ -10356,7 +10348,7 @@
     },
     {
      "name": "Thar Roxx",
-     "listings": 101,
+     "listings": 98,
      "variants": [
       "MX1",
       "MX3",
@@ -10391,7 +10383,7 @@
        ]
       },
       "AX7 L": {
-       "from": 1952003,
+       "from": 1952007,
        "current": true,
        "combos": [
         [
@@ -10466,7 +10458,7 @@
     },
     {
      "name": "TUV300",
-     "listings": 68,
+     "listings": 60,
      "variants": [
       "T4",
       "T4 Plus",
@@ -10512,8 +10504,113 @@
      }
     },
     {
+     "name": "Bolero",
+     "listings": 56,
+     "variants": [
+      "B4",
+      "B6",
+      "B6 (O)",
+      "Camper",
+      "DI AC",
+      "N10",
+      "N8",
+      "Power Plus SLE",
+      "Power Plus SLX",
+      "Power Plus ZLX",
+      "SLE",
+      "SLX",
+      "ZLX"
+     ],
+     "slugs": {
+      "carwale": "mahindra-bolero",
+      "cars24": "mahindra-bolero"
+     },
+     "variant_info": {
+      "B4": {
+       "from": 856999,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ]
+       ]
+      },
+      "B6": {
+       "from": 937000,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ]
+       ]
+      },
+      "B6 (O)": {
+       "from": 969000,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ]
+       ]
+      },
+      "Camper": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "DI AC": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "N10": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "N8": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Power Plus SLE": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Power Plus SLX": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Power Plus ZLX": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "SLE": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "SLX": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "ZLX": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
+     }
+    },
+    {
      "name": "XUV 3XO",
-     "listings": 57,
+     "listings": 55,
      "variants": [
       "MX1",
       "REVX M (O)",
@@ -10679,220 +10776,8 @@
      }
     },
     {
-     "name": "Bolero",
-     "listings": 53,
-     "variants": [
-      "B4",
-      "B6",
-      "B6 (O)",
-      "Camper",
-      "DI AC",
-      "N10",
-      "N8",
-      "Power Plus SLE",
-      "Power Plus SLX",
-      "Power Plus ZLX",
-      "SLE",
-      "SLX",
-      "ZLX"
-     ],
-     "slugs": {
-      "carwale": "mahindra-bolero",
-      "cars24": "mahindra-bolero"
-     },
-     "variant_info": {
-      "B4": {
-       "from": 849000,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "MT"
-        ]
-       ]
-      },
-      "B6": {
-       "from": 929000,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "MT"
-        ]
-       ]
-      },
-      "B6 (O)": {
-       "from": 969000,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "MT"
-        ]
-       ]
-      },
-      "Camper": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "DI AC": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "N10": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "N8": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Power Plus SLE": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Power Plus SLX": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Power Plus ZLX": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "SLE": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "SLX": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "ZLX": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
-     "name": "KUV100",
-     "listings": 52,
-     "variants": [
-      "K2",
-      "K2 Plus",
-      "K2 Plus D",
-      "K4",
-      "K4 Plus",
-      "K6",
-      "K6 Plus",
-      "K8",
-      "K6+"
-     ],
-     "slugs": {
-      "carwale": "mahindra-kuv100",
-      "cars24": "mahindra-kuv100"
-     },
-     "variant_info": {
-      "K2": {
-       "from": 496335,
-       "current": true
-      },
-      "K2 Plus": {
-       "from": 516000,
-       "current": true
-      },
-      "K2 Plus D": {
-       "from": null,
-       "current": false
-      },
-      "K4": {
-       "from": null,
-       "current": false
-      },
-      "K4 Plus": {
-       "from": 576838,
-       "current": true
-      },
-      "K6": {
-       "from": null,
-       "current": false
-      },
-      "K6 Plus": {
-       "from": 655424,
-       "current": true
-      },
-      "K6+": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "K8": {
-       "from": 692054,
-       "current": true
-      }
-     }
-    },
-    {
-     "name": "Marazzo",
-     "listings": 48,
-     "variants": [
-      "M2",
-      "M4",
-      "M6",
-      "M6 Plus",
-      "M8"
-     ],
-     "slugs": {
-      "carwale": "mahindra-marazzo",
-      "cars24": "mahindra-marazzo"
-     },
-     "variant_info": {
-      "M2": {
-       "from": 1369636,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "MT"
-        ]
-       ]
-      },
-      "M4": {
-       "from": null,
-       "current": false
-      },
-      "M6": {
-       "from": null,
-       "current": false
-      },
-      "M6 Plus": {
-       "from": 1594150,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "MT"
-        ]
-       ]
-      },
-      "M8": {
-       "from": null,
-       "current": false
-      }
-     }
-    },
-    {
      "name": "Be 6",
-     "listings": 46,
+     "listings": 49,
      "variants": [
       "Batman Edition",
       "Formula E",
@@ -10951,8 +10836,115 @@
      }
     },
     {
+     "name": "KUV100",
+     "listings": 48,
+     "variants": [
+      "K2",
+      "K2 Plus",
+      "K2 Plus D",
+      "K4",
+      "K4 Plus",
+      "K6",
+      "K6 Plus",
+      "K8",
+      "K6+"
+     ],
+     "slugs": {
+      "carwale": "mahindra-kuv100",
+      "cars24": "mahindra-kuv100"
+     },
+     "variant_info": {
+      "K2": {
+       "from": 496335,
+       "current": true
+      },
+      "K2 Plus": {
+       "from": 516000,
+       "current": true
+      },
+      "K2 Plus D": {
+       "from": null,
+       "current": false
+      },
+      "K4": {
+       "from": null,
+       "current": false
+      },
+      "K4 Plus": {
+       "from": 576838,
+       "current": true
+      },
+      "K6": {
+       "from": null,
+       "current": false
+      },
+      "K6 Plus": {
+       "from": 655424,
+       "current": true
+      },
+      "K6+": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "K8": {
+       "from": 692054,
+       "current": true
+      }
+     }
+    },
+    {
+     "name": "Marazzo",
+     "listings": 42,
+     "variants": [
+      "M2",
+      "M4",
+      "M6",
+      "M6 Plus",
+      "M8"
+     ],
+     "slugs": {
+      "carwale": "mahindra-marazzo",
+      "cars24": "mahindra-marazzo"
+     },
+     "variant_info": {
+      "M2": {
+       "from": 1369636,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ]
+       ]
+      },
+      "M4": {
+       "from": null,
+       "current": false
+      },
+      "M6": {
+       "from": null,
+       "current": false
+      },
+      "M6 Plus": {
+       "from": 1594150,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ]
+       ]
+      },
+      "M8": {
+       "from": null,
+       "current": false
+      }
+     }
+    },
+    {
      "name": "XEV 9e",
-     "listings": 34,
+     "listings": 36,
      "variants": [
       "Pack One",
       "Pack Three",
@@ -11010,11 +11002,11 @@
     },
     {
      "name": "Bolero Neo",
-     "listings": 20,
+     "listings": 21,
      "variants": [
       "N4",
       "N8",
-      "N10 (O)",
+      "N11",
       "N10 R"
      ],
      "slugs": {
@@ -11022,8 +11014,12 @@
       "cars24": "mahindra-bolero-neo"
      },
      "variant_info": {
-      "N10 (O)": {
-       "from": 1085000,
+      "N10 R": {
+       "from": null,
+       "current": false
+      },
+      "N11": {
+       "from": 1039000,
        "current": true,
        "combos": [
         [
@@ -11031,10 +11027,6 @@
          "MT"
         ]
        ]
-      },
-      "N10 R": {
-       "from": null,
-       "current": false
       },
       "N4": {
        "from": 906000,
@@ -11059,54 +11051,10 @@
      }
     },
     {
-     "name": "Xylo",
-     "listings": 19,
-     "variants": [
-      "D2",
-      "D4",
-      "H9",
-      "E4",
-      "E8",
-      "Edition"
-     ],
-     "slugs": {
-      "carwale": "mahindra-xylo",
-      "cars24": "mahindra-xylo"
-     },
-     "variant_info": {
-      "D2": {
-       "from": 886026,
-       "current": true
-      },
-      "D4": {
-       "from": 932032,
-       "current": true
-      },
-      "E4": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "E8": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Edition": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "H9": {
-       "from": 1153494,
-       "current": true
-      }
-     }
-    },
-    {
      "name": "XUV 7XO",
-     "listings": 18,
+     "listings": 20,
      "variants": [
+      "AX",
       "AX7",
       "AX7 T",
       "AX7 L"
@@ -11116,6 +11064,20 @@
       "cars24": "mahindra-xuv-7xo"
      },
      "variant_info": {
+      "AX": {
+       "from": 1399000,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "MT"
+        ],
+        [
+         "Petrol",
+         "MT"
+        ]
+       ]
+      },
       "AX7": {
        "from": 1925999,
        "current": true,
@@ -11178,13 +11140,64 @@
     },
     {
      "name": "XUV400",
-     "listings": 18,
+     "listings": 20,
      "variants": [
       "EL PRO"
      ],
      "slugs": {
       "carwale": "mahindra-xuv400",
       "cars24": "mahindra-xuv400"
+     }
+    },
+    {
+     "name": "Xylo",
+     "listings": 18,
+     "variants": [
+      "D2",
+      "D4",
+      "H9",
+      "E2",
+      "E4",
+      "E8",
+      "Edition"
+     ],
+     "slugs": {
+      "carwale": "mahindra-xylo",
+      "cars24": "mahindra-xylo"
+     },
+     "variant_info": {
+      "D2": {
+       "from": 886026,
+       "current": true
+      },
+      "D4": {
+       "from": 932032,
+       "current": true
+      },
+      "E2": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "E4": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "E8": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Edition": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "H9": {
+       "from": 1153494,
+       "current": true
+      }
      }
     },
     {
@@ -11216,7 +11229,7 @@
     },
     {
      "name": "XEV9S",
-     "listings": 8,
+     "listings": 7,
      "variants": [
       "Pack Two Above",
       "Pack Three",
@@ -11260,28 +11273,6 @@
      }
     },
     {
-     "name": "e2o Plus",
-     "listings": 7,
-     "variants": [
-      "P4",
-      "P6"
-     ],
-     "slugs": {
-      "carwale": "mahindra-e2o-plus",
-      "cars24": null
-     },
-     "variant_info": {
-      "P4": {
-       "from": 747744,
-       "current": true
-      },
-      "P6": {
-       "from": 823496,
-       "current": true
-      }
-     }
-    },
-    {
      "name": "Jeep",
      "listings": 6,
      "variants": [
@@ -11314,38 +11305,24 @@
      }
     },
     {
-     "name": "Logan/Verito",
-     "listings": 6,
+     "name": "e2o Plus",
+     "listings": 5,
      "variants": [
-      "D2",
-      "D4",
-      "D6",
-      "D6 Executive"
+      "P4",
+      "P6"
      ],
      "slugs": {
-      "carwale": "mahindra-logan-verito",
+      "carwale": "mahindra-e2o-plus",
       "cars24": null
      },
      "variant_info": {
-      "D2": {
-       "from": null,
-       "current": false,
-       "other": true
+      "P4": {
+       "from": 747744,
+       "current": true
       },
-      "D4": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "D6": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "D6 Executive": {
-       "from": null,
-       "current": false,
-       "other": true
+      "P6": {
+       "from": 823496,
+       "current": true
       }
      }
     },
@@ -11372,32 +11349,44 @@
      }
     },
     {
-     "name": "Bolero Neo Plus",
-     "listings": 3,
+     "name": "Logan/Verito",
+     "listings": 4,
      "variants": [
-      "P10",
-      "N10 (O)"
+      "D2",
+      "D4",
+      "D6"
      ],
      "slugs": {
-      "carwale": "mahindra-bolero-neo-plus",
-      "cars24": "mahindra-bolero-neo-plus"
+      "carwale": "mahindra-logan-verito",
+      "cars24": null
      },
      "variant_info": {
-      "N10 (O)": {
+      "D2": {
        "from": null,
        "current": false,
        "other": true
       },
-      "P10": {
-       "from": 1256000,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "MT"
-        ]
-       ]
+      "D4": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "D6": {
+       "from": null,
+       "current": false,
+       "other": true
       }
+     }
+    },
+    {
+     "name": "Bolero Neo Plus",
+     "listings": 2,
+     "variants": [
+      "P10"
+     ],
+     "slugs": {
+      "carwale": "mahindra-bolero-neo-plus",
+      "cars24": "mahindra-bolero-neo-plus"
      }
     },
     {
@@ -11450,6 +11439,15 @@
      }
     },
     {
+     "name": "E2O",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "mahindra-e2o"
+     }
+    },
+    {
      "name": "Verito",
      "listings": 1,
      "variants": [],
@@ -11465,15 +11463,6 @@
      "slugs": {
       "carwale": null,
       "cars24": "mahindra-be-6e"
-     }
-    },
-    {
-     "name": "E2O",
-     "listings": 0,
-     "variants": [],
-     "slugs": {
-      "carwale": null,
-      "cars24": "mahindra-e2o"
      }
     },
     {
@@ -11525,12 +11514,12 @@
   },
   {
    "name": "Honda",
-   "listings": 2250,
+   "listings": 2305,
    "luxury": false,
    "models": [
     {
      "name": "City",
-     "listings": 938,
+     "listings": 967,
      "variants": [
       "S",
       "SV",
@@ -11595,7 +11584,7 @@
        "current": false
       },
       "SV": {
-       "from": 1203952,
+       "from": 1199952,
        "current": true,
        "combos": [
         [
@@ -11609,7 +11598,7 @@
        "current": false
       },
       "V": {
-       "from": 1354751,
+       "from": 1350751,
        "current": true,
        "combos": [
         [
@@ -11643,7 +11632,7 @@
        "current": false
       },
       "ZX": {
-       "from": 1550751,
+       "from": 1546751,
        "current": true,
        "combos": [
         [
@@ -11660,7 +11649,7 @@
     },
     {
      "name": "Amaze",
-     "listings": 455,
+     "listings": 456,
      "variants": [
       "V",
       "VX (O)",
@@ -11727,7 +11716,7 @@
        "other": true
       },
       "V": {
-       "from": 769077,
+       "from": 765427,
        "current": true,
        "combos": [
         [
@@ -11741,7 +11730,7 @@
        ]
       },
       "VX": {
-       "from": 869078,
+       "from": 865428,
        "current": true,
        "combos": [
         [
@@ -11759,7 +11748,7 @@
        "current": false
       },
       "ZX": {
-       "from": 943077,
+       "from": 939427,
        "current": true,
        "combos": [
         [
@@ -11776,7 +11765,7 @@
     },
     {
      "name": "Jazz",
-     "listings": 239,
+     "listings": 247,
      "variants": [
       "V",
       "VX",
@@ -11825,11 +11814,11 @@
        "other": true
       },
       "V": {
-       "from": 810782,
+       "from": 809133,
        "current": true
       },
       "VX": {
-       "from": 879241,
+       "from": 877646,
        "current": true
       },
       "X": {
@@ -11838,71 +11827,14 @@
        "other": true
       },
       "ZX": {
-       "from": 943214,
+       "from": 941618,
        "current": true
-      }
-     }
-    },
-    {
-     "name": "Brio",
-     "listings": 152,
-     "variants": [
-      "E",
-      "EX",
-      "S(O)",
-      "S",
-      "S(O)MT",
-      "S (O)MT",
-      "V",
-      "VX (O)",
-      "VX"
-     ],
-     "slugs": {
-      "carwale": "honda-brio",
-      "cars24": "honda-brio"
-     },
-     "variant_info": {
-      "E": {
-       "from": 481670,
-       "current": true
-      },
-      "EX": {
-       "from": null,
-       "current": false
-      },
-      "S": {
-       "from": 532371,
-       "current": true
-      },
-      "S (O)MT": {
-       "from": 544113,
-       "current": true
-      },
-      "S(O)": {
-       "from": null,
-       "current": false
-      },
-      "S(O)MT": {
-       "from": null,
-       "current": false
-      },
-      "V": {
-       "from": null,
-       "current": false
-      },
-      "VX": {
-       "from": 605584,
-       "current": true
-      },
-      "VX (O)": {
-       "from": null,
-       "current": false
       }
      }
     },
     {
      "name": "WR-V",
-     "listings": 151,
+     "listings": 166,
      "variants": [
       "Edge",
       "S",
@@ -11949,8 +11881,60 @@
      }
     },
     {
+     "name": "Brio",
+     "listings": 150,
+     "variants": [
+      "E",
+      "EX",
+      "S",
+      "S(O)MT",
+      "S (O)MT",
+      "V",
+      "VX (O)",
+      "VX"
+     ],
+     "slugs": {
+      "carwale": "honda-brio",
+      "cars24": "honda-brio"
+     },
+     "variant_info": {
+      "E": {
+       "from": 479921,
+       "current": true
+      },
+      "EX": {
+       "from": null,
+       "current": false
+      },
+      "S": {
+       "from": 530525,
+       "current": true
+      },
+      "S (O)MT": {
+       "from": 542320,
+       "current": true
+      },
+      "S(O)MT": {
+       "from": null,
+       "current": false
+      },
+      "V": {
+       "from": null,
+       "current": false
+      },
+      "VX": {
+       "from": 603717,
+       "current": true
+      },
+      "VX (O)": {
+       "from": null,
+       "current": false
+      }
+     }
+    },
+    {
      "name": "Elevate",
-     "listings": 61,
+     "listings": 67,
      "variants": [
       "SV",
       "V",
@@ -11963,7 +11947,7 @@
      },
      "variant_info": {
       "SV": {
-       "from": 1184050,
+       "from": 1180050,
        "current": true,
        "combos": [
         [
@@ -11973,7 +11957,7 @@
        ]
       },
       "V": {
-       "from": 1233050,
+       "from": 1229050,
        "current": true,
        "combos": [
         [
@@ -11987,7 +11971,7 @@
        ]
       },
       "VX": {
-       "from": 1397050,
+       "from": 1393050,
        "current": true,
        "combos": [
         [
@@ -12001,7 +11985,7 @@
        ]
       },
       "ZX": {
-       "from": 1543050,
+       "from": 1539050,
        "current": true,
        "combos": [
         [
@@ -12017,58 +12001,8 @@
      }
     },
     {
-     "name": "CR-V",
-     "listings": 55,
-     "variants": [
-      "2WD",
-      "2.0",
-      "2.4",
-      "1.6",
-      "AT"
-     ],
-     "slugs": {
-      "carwale": "honda-cr-v",
-      "cars24": null
-     },
-     "variant_info": {
-      "1.6": {
-       "from": 3283548,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "TC_AT"
-        ]
-       ]
-      },
-      "2.0": {
-       "from": null,
-       "current": false
-      },
-      "2.4": {
-       "from": null,
-       "current": false
-      },
-      "2WD": {
-       "from": 2833510,
-       "current": true,
-       "combos": [
-        [
-         "Diesel",
-         "TC_AT"
-        ]
-       ]
-      },
-      "AT": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
      "name": "Civic",
-     "listings": 53,
+     "listings": 61,
      "variants": [
       "V",
       "VX",
@@ -12110,11 +12044,11 @@
        "other": true
       },
       "V": {
-       "from": 1794663,
+       "from": 1794419,
        "current": true
       },
       "VX": {
-       "from": 1945706,
+       "from": 1945451,
        "current": true,
        "combos": [
         [
@@ -12124,7 +12058,7 @@
        ]
       },
       "ZX": {
-       "from": 2125756,
+       "from": 2125489,
        "current": true,
        "combos": [
         [
@@ -12137,7 +12071,7 @@
     },
     {
      "name": "BR-V",
-     "listings": 50,
+     "listings": 54,
      "variants": [
       "E",
       "S",
@@ -12150,32 +12084,81 @@
      },
      "variant_info": {
       "E": {
-       "from": 961069,
+       "from": 958017,
        "current": true
       },
       "S": {
-       "from": 1075439,
+       "from": 1072332,
        "current": true
       },
       "V": {
-       "from": 1176018,
+       "from": 1172961,
        "current": true
       },
       "VX": {
-       "from": 1265086,
+       "from": 1262241,
        "current": true
       }
      }
     },
     {
+     "name": "CR-V",
+     "listings": 50,
+     "variants": [
+      "2WD",
+      "2.0",
+      "2.4",
+      "1.6",
+      "AT"
+     ],
+     "slugs": {
+      "carwale": "honda-cr-v",
+      "cars24": null
+     },
+     "variant_info": {
+      "1.6": {
+       "from": 3277229,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "TC_AT"
+        ]
+       ]
+      },
+      "2.0": {
+       "from": null,
+       "current": false
+      },
+      "2.4": {
+       "from": null,
+       "current": false
+      },
+      "2WD": {
+       "from": 2827199,
+       "current": true,
+       "combos": [
+        [
+         "Diesel",
+         "TC_AT"
+        ]
+       ]
+      },
+      "AT": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
+     }
+    },
+    {
      "name": "Mobilio",
-     "listings": 47,
+     "listings": 44,
      "variants": [
       "E",
       "S",
       "V",
       "V (O)",
-      "RS",
       "RS(O)"
      ],
      "slugs": {
@@ -12185,10 +12168,6 @@
      "variant_info": {
       "E": {
        "from": 729142,
-       "current": true
-      },
-      "RS": {
-       "from": 1186904,
        "current": true
       },
       "RS(O)": {
@@ -12211,7 +12190,7 @@
     },
     {
      "name": "Accord",
-     "listings": 35,
+     "listings": 29,
      "variants": [
       "2.4",
       "3.0",
@@ -12269,6 +12248,15 @@
      }
     },
     {
+     "name": "City ZX",
+     "listings": 1,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "honda-city-zx"
+     }
+    },
+    {
      "name": "Crv",
      "listings": 0,
      "variants": [],
@@ -12281,12 +12269,12 @@
   },
   {
    "name": "Kia",
-   "listings": 1890,
+   "listings": 1867,
    "luxury": false,
    "models": [
     {
      "name": "Seltos",
-     "listings": 902,
+     "listings": 903,
      "variants": [
       "HTE",
       "HTE (O)",
@@ -12519,7 +12507,7 @@
     },
     {
      "name": "Sonet",
-     "listings": 446,
+     "listings": 439,
      "variants": [
       "HTE",
       "HTE (O)",
@@ -12712,7 +12700,7 @@
     },
     {
      "name": "Carens",
-     "listings": 270,
+     "listings": 258,
      "variants": [
       "Premium",
       "Premium (O)",
@@ -12802,7 +12790,7 @@
     },
     {
      "name": "Carnival",
-     "listings": 181,
+     "listings": 179,
      "variants": [
       "Limousine",
       "Limousine Plus",
@@ -12842,7 +12830,7 @@
     },
     {
      "name": "Syros",
-     "listings": 50,
+     "listings": 47,
      "variants": [
       "HTK",
       "HTK (O)",
@@ -13070,12 +13058,12 @@
   },
   {
    "name": "BMW",
-   "listings": 1765,
+   "listings": 1809,
    "luxury": true,
    "models": [
     {
      "name": "X1",
-     "listings": 354,
+     "listings": 360,
      "variants": [
       "sDrive",
       "sDrive18i M Sport",
@@ -13138,11 +13126,10 @@
     },
     {
      "name": "5-Series",
-     "listings": 210,
+     "listings": 219,
      "variants": [
       "520d",
       "520i",
-      "523i",
       "525d",
       "525i",
       "530d",
@@ -13161,11 +13148,6 @@
        "other": true
       },
       "520i": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "523i": {
        "from": null,
        "current": false,
        "other": true
@@ -13203,14 +13185,105 @@
      }
     },
     {
-     "name": "X3",
+     "name": "X5",
      "listings": 154,
+     "variants": [
+      "xDrive",
+      "xDrive40i xLine",
+      "xDrive30d xLine",
+      "xDrive40i M Sport",
+      "xDrive30d M Sport",
+      "3.0",
+      "Expedition",
+      "M Sport",
+      "Pure Experience",
+      "SAV",
+      "Sport",
+      "SportX",
+      "SportX Plus",
+      "xLine"
+     ],
+     "slugs": {
+      "carwale": "bmw-x5",
+      "cars24": "bmw-x5"
+     },
+     "variant_info": {
+      "3.0": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Expedition": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "M Sport": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Pure Experience": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "SAV": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Sport": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "SportX": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "SportX Plus": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "xDrive": {
+       "from": null,
+       "current": false
+      },
+      "xDrive30d M Sport": {
+       "from": 11340000,
+       "current": true
+      },
+      "xDrive30d xLine": {
+       "from": 9890000,
+       "current": true
+      },
+      "xDrive40i M Sport": {
+       "from": 11140000,
+       "current": true
+      },
+      "xDrive40i xLine": {
+       "from": 9690000,
+       "current": true
+      },
+      "xLine": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
+     }
+    },
+    {
+     "name": "X3",
+     "listings": 149,
      "variants": [
       "xDrive",
       "xDrive20",
       "xDrive20d",
       "xDrive20d M Sport",
-      "2.5si",
+      "2.0i",
       "Expedition",
       "Luxury Edition",
       "Luxury Line",
@@ -13224,7 +13297,7 @@
       "cars24": "bmw-x3"
      },
      "variant_info": {
-      "2.5si": {
+      "2.0i": {
        "from": null,
        "current": false,
        "other": true
@@ -13295,87 +13368,8 @@
      }
     },
     {
-     "name": "X5",
-     "listings": 150,
-     "variants": [
-      "xDrive",
-      "xDrive40i xLine",
-      "xDrive30d xLine",
-      "xDrive40i M Sport",
-      "xDrive30d M Sport",
-      "3.0",
-      "Expedition",
-      "M Sport",
-      "Pure Experience",
-      "SAV",
-      "SportX Plus",
-      "xLine"
-     ],
-     "slugs": {
-      "carwale": "bmw-x5",
-      "cars24": "bmw-x5"
-     },
-     "variant_info": {
-      "3.0": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Expedition": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "M Sport": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Pure Experience": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "SAV": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "SportX Plus": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "xDrive": {
-       "from": null,
-       "current": false
-      },
-      "xDrive30d M Sport": {
-       "from": 11340000,
-       "current": true
-      },
-      "xDrive30d xLine": {
-       "from": 9890000,
-       "current": true
-      },
-      "xDrive40i M Sport": {
-       "from": 11140000,
-       "current": true
-      },
-      "xDrive40i xLine": {
-       "from": 9690000,
-       "current": true
-      },
-      "xLine": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
      "name": "7-Series",
-     "listings": 119,
+     "listings": 117,
      "variants": [
       "740i",
       "730Ld",
@@ -13416,7 +13410,7 @@
     },
     {
      "name": "X7",
-     "listings": 106,
+     "listings": 109,
      "variants": [
       "xDrive40d",
       "xDrive40i",
@@ -13462,7 +13456,6 @@
       "320d",
       "320i",
       "325i",
-      "325tds",
       "328i",
       "330i",
       "Edition"
@@ -13483,11 +13476,6 @@
        "other": true
       },
       "325i": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "325tds": {
        "from": null,
        "current": false,
        "other": true
@@ -13542,7 +13530,7 @@
     },
     {
      "name": "3 Series Gran Limousine",
-     "listings": 88,
+     "listings": 89,
      "variants": [
       "330Li",
       "330Li M Sport",
@@ -13596,7 +13584,7 @@
     },
     {
      "name": "M340i",
-     "listings": 66,
+     "listings": 69,
      "variants": [
       "xDrive"
      ],
@@ -13607,7 +13595,7 @@
     },
     {
      "name": "2 Series Gran Coupe",
-     "listings": 39,
+     "listings": 47,
      "variants": [
       "218 M Sport",
       "220d M Sport",
@@ -13641,8 +13629,49 @@
      }
     },
     {
+     "name": "X4",
+     "listings": 39,
+     "variants": [
+      "xDrive M40i",
+      "Black Shadow Edition",
+      "M",
+      "M Sport X",
+      "Silver Shadow Edition"
+     ],
+     "slugs": {
+      "carwale": "bmw-x4",
+      "cars24": null
+     },
+     "variant_info": {
+      "Black Shadow Edition": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "M": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "M Sport X": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Silver Shadow Edition": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "xDrive M40i": {
+       "from": 9100000,
+       "current": true
+      }
+     }
+    },
+    {
      "name": "iX",
-     "listings": 35,
+     "listings": 38,
      "variants": [
       "xDrive 50",
       "xDrive 40"
@@ -13664,38 +13693,19 @@
      }
     },
     {
-     "name": "X4",
+     "name": "5-Series LWB",
      "listings": 34,
      "variants": [
-      "Black Shadow Edition",
-      "M Sport X",
-      "Silver Shadow Edition"
+      "530Li"
      ],
      "slugs": {
-      "carwale": "bmw-x4",
+      "carwale": "bmw-5-series-lwb",
       "cars24": null
-     },
-     "variant_info": {
-      "Black Shadow Edition": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "M Sport X": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Silver Shadow Edition": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
      }
     },
     {
      "name": "i7",
-     "listings": 34,
+     "listings": 32,
      "variants": [
       "eDrive50",
       "xDrive60"
@@ -13718,19 +13728,8 @@
      }
     },
     {
-     "name": "5-Series LWB",
-     "listings": 26,
-     "variants": [
-      "530Li"
-     ],
-     "slugs": {
-      "carwale": "bmw-5-series-lwb",
-      "cars24": null
-     }
-    },
-    {
      "name": "Z4",
-     "listings": 24,
+     "listings": 23,
      "variants": [
       "M 40i",
       "Coupe",
@@ -13768,6 +13767,7 @@
      "listings": 19,
      "variants": [
       "30d",
+      "40d",
       "M Coupe",
       "M Sport"
      ],
@@ -13777,6 +13777,11 @@
      },
      "variant_info": {
       "30d": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "40d": {
        "from": null,
        "current": false,
        "other": true
@@ -13805,8 +13810,31 @@
      }
     },
     {
+     "name": "M4",
+     "listings": 9,
+     "variants": [
+      "Competition",
+      "CS"
+     ],
+     "slugs": {
+      "carwale": "bmw-m4",
+      "cars24": null
+     },
+     "variant_info": {
+      "CS": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Competition": {
+       "from": 16290000,
+       "current": true
+      }
+     }
+    },
+    {
      "name": "iX1",
-     "listings": 7,
+     "listings": 8,
      "variants": [
       "xDrive30 M Sport",
       "eDrive20L"
@@ -13851,7 +13879,7 @@
     },
     {
      "name": "6-Series",
-     "listings": 4,
+     "listings": 3,
      "variants": [
       "640d",
       "650i"
@@ -13873,7 +13901,7 @@
     },
     {
      "name": "M2",
-     "listings": 4,
+     "listings": 3,
      "variants": [
       "3.0",
       "Competition"
@@ -13905,35 +13933,6 @@
      }
     },
     {
-     "name": "M5",
-     "listings": 3,
-     "variants": [
-      "Competition",
-      "4.4",
-      "Sedan"
-     ],
-     "slugs": {
-      "carwale": "bmw-m5",
-      "cars24": null
-     },
-     "variant_info": {
-      "4.4": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Competition": {
-       "from": 21150000,
-       "current": true
-      },
-      "Sedan": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
      "name": "M3",
      "listings": 1,
      "variants": [
@@ -13945,13 +13944,13 @@
      }
     },
     {
-     "name": "M4",
+     "name": "M5",
      "listings": 1,
      "variants": [
-      "Competition"
+      "Sedan"
      ],
      "slugs": {
-      "carwale": "bmw-m4",
+      "carwale": "bmw-m5",
       "cars24": null
      }
     },
@@ -13963,17 +13962,6 @@
      ],
      "slugs": {
       "carwale": "bmw-m6",
-      "cars24": null
-     }
-    },
-    {
-     "name": "X3 M40i",
-     "listings": 1,
-     "variants": [
-      "xDrive"
-     ],
-     "slugs": {
-      "carwale": "bmw-x3-m40i",
       "cars24": null
      }
     },
@@ -14003,12 +13991,12 @@
   },
   {
    "name": "Volkswagen",
-   "listings": 1490,
+   "listings": 1487,
    "luxury": false,
    "models": [
     {
      "name": "Polo",
-     "listings": 553,
+     "listings": 556,
      "variants": [
       "Trendline",
       "Comfortline",
@@ -14044,15 +14032,15 @@
        "other": true
       },
       "Comfortline": {
-       "from": 681017,
+       "from": 676003,
        "current": true
       },
       "Comfortline Plus": {
-       "from": 686907,
+       "from": 681937,
        "current": true
       },
       "ComfortlineL": {
-       "from": 855758,
+       "from": 850736,
        "current": true
       },
       "GT": {
@@ -14100,18 +14088,18 @@
        "other": true
       },
       "Trendline": {
-       "from": 586976,
+       "from": 581710,
        "current": true
       },
       "TrendlineL": {
-       "from": 738854,
+       "from": 733834,
        "current": true
       }
      }
     },
     {
      "name": "Vento",
-     "listings": 273,
+     "listings": 274,
      "variants": [
       "Trendline",
       "Comfortline",
@@ -14131,7 +14119,7 @@
        "other": true
       },
       "Comfortline": {
-       "from": 999228,
+       "from": 999209,
        "current": true
       },
       "Highline": {
@@ -14148,14 +14136,14 @@
        "other": true
       },
       "Trendline": {
-       "from": 881493,
+       "from": 876500,
        "current": true
       }
      }
     },
     {
      "name": "Taigun",
-     "listings": 240,
+     "listings": 231,
      "variants": [
       "Comfortline",
       "Highline",
@@ -14265,7 +14253,7 @@
     },
     {
      "name": "Virtus",
-     "listings": 162,
+     "listings": 160,
      "variants": [
       "Comfortline",
       "Highline",
@@ -14370,7 +14358,7 @@
     },
     {
      "name": "Ameo",
-     "listings": 90,
+     "listings": 86,
      "variants": [
       "TrendlineL",
       "Trendline",
@@ -14386,15 +14374,15 @@
      },
      "variant_info": {
       "CUP": {
-       "from": 659675,
+       "from": 654766,
        "current": true
       },
       "Comfortline": {
-       "from": 620867,
+       "from": 615798,
        "current": true
       },
       "Comfortline Plus": {
-       "from": 641185,
+       "from": 636197,
        "current": true
       },
       "Highline": {
@@ -14406,18 +14394,18 @@
        "current": true
       },
       "Trendline": {
-       "from": 598615,
+       "from": 593601,
        "current": true
       },
       "TrendlineL": {
-       "from": 566764,
+       "from": 561798,
        "current": true
       }
      }
     },
     {
      "name": "Tiguan",
-     "listings": 63,
+     "listings": 68,
      "variants": [
       "Elegance",
       "Comfortline",
@@ -14446,7 +14434,7 @@
     },
     {
      "name": "Jetta",
-     "listings": 35,
+     "listings": 36,
      "variants": [
       "Trendline",
       "Comfortline",
@@ -14501,7 +14489,7 @@
     },
     {
      "name": "Passat",
-     "listings": 17,
+     "listings": 18,
      "variants": [
       "Comfortline",
       "Highline",
@@ -14540,6 +14528,17 @@
      }
     },
     {
+     "name": "Tiguan R-Line",
+     "listings": 10,
+     "variants": [
+      "2.0L TSI"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-tiguan-r-line",
+      "cars24": null
+     }
+    },
+    {
      "name": "Golf GTI",
      "listings": 9,
      "variants": [
@@ -14551,19 +14550,8 @@
      }
     },
     {
-     "name": "Tiguan R-Line",
-     "listings": 9,
-     "variants": [
-      "2.0L TSI"
-     ],
-     "slugs": {
-      "carwale": "volkswagen-tiguan-r-line",
-      "cars24": null
-     }
-    },
-    {
      "name": "Tiguan AllSpace",
-     "listings": 7,
+     "listings": 9,
      "variants": [
       "2.0 TSI"
      ],
@@ -14573,24 +14561,24 @@
      }
     },
     {
-     "name": "Beetle",
-     "listings": 5,
-     "variants": [
-      "2.0"
-     ],
-     "slugs": {
-      "carwale": "volkswagen-beetle",
-      "cars24": null
-     }
-    },
-    {
      "name": "GTi",
-     "listings": 2,
+     "listings": 3,
      "variants": [
       "TSI"
      ],
      "slugs": {
       "carwale": "volkswagen-gti",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Beetle",
+     "listings": 2,
+     "variants": [
+      "2.0"
+     ],
+     "slugs": {
+      "carwale": "volkswagen-beetle",
       "cars24": null
      }
     },
@@ -14618,12 +14606,12 @@
   },
   {
    "name": "Skoda",
-   "listings": 1329,
+   "listings": 1314,
    "luxury": false,
    "models": [
     {
      "name": "Superb",
-     "listings": 251,
+     "listings": 246,
      "variants": [
       "Ambition",
       "Elegance",
@@ -14665,7 +14653,7 @@
     },
     {
      "name": "Kushaq",
-     "listings": 232,
+     "listings": 237,
      "variants": [
       "Signature",
       "Prestige",
@@ -14673,7 +14661,6 @@
       "Active",
       "Ambition",
       "Ambition Classic",
-      "AmbitionL",
       "Anniversary Edition",
       "ONYX",
       "Style",
@@ -14698,11 +14685,6 @@
        "other": true
       },
       "Ambition Classic": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "AmbitionL": {
        "from": null,
        "current": false,
        "other": true
@@ -14792,7 +14774,7 @@
     },
     {
      "name": "Slavia",
-     "listings": 232,
+     "listings": 227,
      "variants": [
       "Signature",
       "Sportline",
@@ -14891,77 +14873,8 @@
      }
     },
     {
-     "name": "Rapid",
-     "listings": 201,
-     "variants": [
-      "Active",
-      "Active Plus",
-      "Ambition",
-      "Ambition Plus",
-      "Ambition Plus Alloy",
-      "Monte Carlo",
-      "Style",
-      "Style Plus",
-      "Edition",
-      "Elegance",
-      "Elegance Plus"
-     ],
-     "slugs": {
-      "carwale": "skoda-rapid",
-      "cars24": "skoda-rapid"
-     },
-     "variant_info": {
-      "Active": {
-       "from": 881527,
-       "current": true
-      },
-      "Active Plus": {
-       "from": null,
-       "current": false
-      },
-      "Ambition": {
-       "from": 998166,
-       "current": true
-      },
-      "Ambition Plus": {
-       "from": null,
-       "current": false
-      },
-      "Ambition Plus Alloy": {
-       "from": null,
-       "current": false
-      },
-      "Edition": {
-       "from": 1115287,
-       "current": true
-      },
-      "Elegance": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Elegance Plus": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Monte Carlo": {
-       "from": 1081050,
-       "current": true
-      },
-      "Style": {
-       "from": 1115099,
-       "current": true
-      },
-      "Style Plus": {
-       "from": null,
-       "current": false
-      }
-     }
-    },
-    {
      "name": "Octavia",
-     "listings": 194,
+     "listings": 200,
      "variants": [
       "Style",
       "Style Plus",
@@ -15035,8 +14948,77 @@
      }
     },
     {
+     "name": "Rapid",
+     "listings": 192,
+     "variants": [
+      "Active",
+      "Active Plus",
+      "Ambition",
+      "Ambition Plus",
+      "Ambition Plus Alloy",
+      "Monte Carlo",
+      "Style",
+      "Style Plus",
+      "Edition",
+      "Elegance",
+      "Elegance Plus"
+     ],
+     "slugs": {
+      "carwale": "skoda-rapid",
+      "cars24": "skoda-rapid"
+     },
+     "variant_info": {
+      "Active": {
+       "from": 881527,
+       "current": true
+      },
+      "Active Plus": {
+       "from": null,
+       "current": false
+      },
+      "Ambition": {
+       "from": 998166,
+       "current": true
+      },
+      "Ambition Plus": {
+       "from": null,
+       "current": false
+      },
+      "Ambition Plus Alloy": {
+       "from": null,
+       "current": false
+      },
+      "Edition": {
+       "from": 1115287,
+       "current": true
+      },
+      "Elegance": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Elegance Plus": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Monte Carlo": {
+       "from": 1081050,
+       "current": true
+      },
+      "Style": {
+       "from": 1115099,
+       "current": true
+      },
+      "Style Plus": {
+       "from": null,
+       "current": false
+      }
+     }
+    },
+    {
      "name": "Kodiaq",
-     "listings": 130,
+     "listings": 129,
      "variants": [
       "Sportline",
       "Selection L&K",
@@ -15088,7 +15070,7 @@
     },
     {
      "name": "Kylaq",
-     "listings": 34,
+     "listings": 30,
      "variants": [
       "Classic",
       "Signature",
@@ -15156,7 +15138,7 @@
     },
     {
      "name": "Fabia",
-     "listings": 17,
+     "listings": 19,
      "variants": [
       "Classic",
       "Active",
@@ -15188,7 +15170,7 @@
     },
     {
      "name": "Laura",
-     "listings": 16,
+     "listings": 14,
      "variants": [
       "Ambiente",
       "Ambition",
@@ -15225,7 +15207,7 @@
     },
     {
      "name": "Karoq",
-     "listings": 14,
+     "listings": 13,
      "variants": [
       "1.5 TSI"
      ],
@@ -15246,17 +15228,6 @@
      }
     },
     {
-     "name": "Yeti",
-     "listings": 2,
-     "variants": [
-      "Ambition"
-     ],
-     "slugs": {
-      "carwale": "skoda-yeti",
-      "cars24": "skoda-yeti"
-     }
-    },
-    {
      "name": "Kodiaq RS",
      "listings": 1,
      "variants": [
@@ -15266,17 +15237,28 @@
       "carwale": "skoda-kodiaq-rs",
       "cars24": null
      }
+    },
+    {
+     "name": "Yeti",
+     "listings": 1,
+     "variants": [
+      "Ambition"
+     ],
+     "slugs": {
+      "carwale": "skoda-yeti",
+      "cars24": "skoda-yeti"
+     }
     }
    ]
   },
   {
    "name": "MG",
-   "listings": 1159,
+   "listings": 1184,
    "luxury": false,
    "models": [
     {
      "name": "Hector",
-     "listings": 420,
+     "listings": 427,
      "variants": [
       "Style",
       "Shine",
@@ -15288,6 +15270,7 @@
       "Sharp",
       "Sharp Pro",
       "Savvy Pro",
+      "Snowstorm",
       "Blackstorm"
      ],
      "slugs": {
@@ -15369,6 +15352,16 @@
         ]
        ]
       },
+      "Snowstorm": {
+       "from": 1999800,
+       "current": true,
+       "combos": [
+        [
+         "Petrol",
+         "CVT"
+        ]
+       ]
+      },
       "Style": {
        "from": 1214000,
        "current": true,
@@ -15387,7 +15380,7 @@
     },
     {
      "name": "Gloster",
-     "listings": 165,
+     "listings": 164,
      "variants": [
       "Super",
       "Smart",
@@ -15453,13 +15446,14 @@
     },
     {
      "name": "Hector Plus",
-     "listings": 155,
+     "listings": 153,
      "variants": [
       "Sharp",
       "Sharp Pro",
       "Savvy Pro",
       "Select",
       "Smart",
+      "Snowstorm",
       "Style",
       "Super"
      ],
@@ -15506,6 +15500,11 @@
        "current": false,
        "other": true
       },
+      "Snowstorm": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
       "Style": {
        "from": null,
        "current": false,
@@ -15520,7 +15519,7 @@
     },
     {
      "name": "Astor",
-     "listings": 144,
+     "listings": 142,
      "variants": [
       "Sprint",
       "Shine",
@@ -15626,7 +15625,7 @@
     },
     {
      "name": "Comet EV",
-     "listings": 93,
+     "listings": 99,
      "variants": [
       "Executive",
       "Excite",
@@ -15642,7 +15641,7 @@
      },
      "variant_info": {
       "Excite": {
-       "from": 757381,
+       "from": 899800,
        "current": true,
        "combos": [
         [
@@ -15652,7 +15651,7 @@
        ]
       },
       "Excite FC": {
-       "from": 784381,
+       "from": 926800,
        "current": true,
        "combos": [
         [
@@ -15662,7 +15661,7 @@
        ]
       },
       "Exclusive": {
-       "from": 852275,
+       "from": 989800,
        "current": true,
        "combos": [
         [
@@ -15672,7 +15671,7 @@
        ]
       },
       "Executive": {
-       "from": 647865,
+       "from": 789800,
        "current": true,
        "combos": [
         [
@@ -15700,7 +15699,7 @@
     },
     {
      "name": "Windsor EV",
-     "listings": 76,
+     "listings": 89,
      "variants": [
       "Excite",
       "Exclusive",
@@ -15714,7 +15713,7 @@
      },
      "variant_info": {
       "Essence": {
-       "from": 1475197,
+       "from": 1714800,
        "current": true,
        "combos": [
         [
@@ -15724,7 +15723,7 @@
        ]
       },
       "Essence Pro": {
-       "from": 1660894,
+       "from": 1914800,
        "current": true,
        "combos": [
         [
@@ -15734,7 +15733,7 @@
        ]
       },
       "Excite": {
-       "from": 1246880,
+       "from": 1484800,
        "current": true,
        "combos": [
         [
@@ -15744,7 +15743,7 @@
        ]
       },
       "Exclusive": {
-       "from": 1375197,
+       "from": 1614800,
        "current": true,
        "combos": [
         [
@@ -15754,7 +15753,7 @@
        ]
       },
       "Exclusive Pro": {
-       "from": 1550894,
+       "from": 1804800,
        "current": true,
        "combos": [
         [
@@ -15767,7 +15766,7 @@
     },
     {
      "name": "ZS EV",
-     "listings": 61,
+     "listings": 60,
      "variants": [
       "Excite",
       "Excite Pro",
@@ -15782,7 +15781,7 @@
      },
      "variant_info": {
       "100-Year": {
-       "from": 1713485,
+       "from": 1974600,
        "current": true,
        "combos": [
         [
@@ -15792,7 +15791,7 @@
        ]
       },
       "Essence": {
-       "from": 1813485,
+       "from": 2074600,
        "current": true,
        "combos": [
         [
@@ -15806,7 +15805,7 @@
        "current": false
       },
       "Excite Pro": {
-       "from": 1613485,
+       "from": 1874600,
        "current": true,
        "combos": [
         [
@@ -15820,7 +15819,7 @@
        "current": false
       },
       "Exclusive Plus": {
-       "from": 1713485,
+       "from": 1974600,
        "current": true,
        "combos": [
         [
@@ -15833,7 +15832,7 @@
     },
     {
      "name": "Cyberster",
-     "listings": 17,
+     "listings": 21,
      "variants": [
       "GT"
      ],
@@ -15865,7 +15864,7 @@
        ]
       },
       "Presidential Limo": {
-       "from": 7502371,
+       "from": 7994800,
        "current": true,
        "combos": [
         [
@@ -15878,7 +15877,7 @@
     },
     {
      "name": "Majestor",
-     "listings": 13,
+     "listings": 14,
      "variants": [
       "Savvy"
      ],
@@ -15900,12 +15899,12 @@
   },
   {
    "name": "Audi",
-   "listings": 1035,
+   "listings": 1067,
    "luxury": true,
    "models": [
     {
      "name": "A4",
-     "listings": 219,
+     "listings": 234,
      "variants": [
       "Premium",
       "Premium Sport",
@@ -15965,8 +15964,65 @@
      }
     },
     {
+     "name": "A6",
+     "listings": 183,
+     "variants": [
+      "Premium",
+      "Premium Plus",
+      "Technology",
+      "2.5",
+      "35",
+      "FSI",
+      "TDI",
+      "quattro Premium"
+     ],
+     "slugs": {
+      "carwale": "audi-a6",
+      "cars24": "audi-a6"
+     },
+     "variant_info": {
+      "2.5": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "35": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "FSI": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Premium": {
+       "from": null,
+       "current": false
+      },
+      "Premium Plus": {
+       "from": 6481000,
+       "current": true
+      },
+      "TDI": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Technology": {
+       "from": 7166000,
+       "current": true
+      },
+      "quattro Premium": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
+     }
+    },
+    {
      "name": "Q3",
-     "listings": 182,
+     "listings": 181,
      "variants": [
       "Base",
       "Dynamic",
@@ -16025,77 +16081,13 @@
      }
     },
     {
-     "name": "A6",
-     "listings": 177,
-     "variants": [
-      "Premium",
-      "Premium Plus",
-      "Technology",
-      "2.5",
-      "35",
-      "FSI",
-      "TDI",
-      "quattro",
-      "quattro Premium"
-     ],
-     "slugs": {
-      "carwale": "audi-a6",
-      "cars24": "audi-a6"
-     },
-     "variant_info": {
-      "2.5": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "35": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "FSI": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Premium": {
-       "from": null,
-       "current": false
-      },
-      "Premium Plus": {
-       "from": 6481000,
-       "current": true
-      },
-      "TDI": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Technology": {
-       "from": 7166000,
-       "current": true
-      },
-      "quattro": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "quattro Premium": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
      "name": "Q7",
-     "listings": 138,
+     "listings": 149,
      "variants": [
       "Premium",
       "Premium Plus",
       "Technology",
       "Technology Pack",
-      "Black Styling",
       "quattro"
      ],
      "slugs": {
@@ -16103,11 +16095,6 @@
       "cars24": "audi-q7"
      },
      "variant_info": {
-      "Black Styling": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
       "Premium": {
        "from": null,
        "current": false
@@ -16133,7 +16120,7 @@
     },
     {
      "name": "Q5",
-     "listings": 116,
+     "listings": 117,
      "variants": [
       "Premium",
       "Premium Plus",
@@ -16176,7 +16163,7 @@
     },
     {
      "name": "A3",
-     "listings": 53,
+     "listings": 52,
      "variants": [
       "Premium",
       "Premium Plus",
@@ -16221,7 +16208,7 @@
     },
     {
      "name": "A8 L",
-     "listings": 27,
+     "listings": 28,
      "variants": [
       "Technology",
       "50",
@@ -16250,7 +16237,7 @@
     },
     {
      "name": "Q8",
-     "listings": 21,
+     "listings": 25,
      "variants": [
       "55",
       "3.0"
@@ -16272,31 +16259,8 @@
      }
     },
     {
-     "name": "TT",
-     "listings": 17,
-     "variants": [
-      "TFSI",
-      "quattro"
-     ],
-     "slugs": {
-      "carwale": "audi-tt",
-      "cars24": null
-     },
-     "variant_info": {
-      "TFSI": {
-       "from": 6543141,
-       "current": true
-      },
-      "quattro": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
      "name": "Q3 Sportback",
-     "listings": 13,
+     "listings": 17,
      "variants": [
       "Bold",
       "Technology Plus"
@@ -16317,14 +16281,26 @@
      }
     },
     {
-     "name": "e-tron GT",
-     "listings": 12,
+     "name": "TT",
+     "listings": 16,
      "variants": [
-      "RS"
+      "TFSI",
+      "quattro"
      ],
      "slugs": {
-      "carwale": "audi-e-tron-gt",
+      "carwale": "audi-tt",
       "cars24": null
+     },
+     "variant_info": {
+      "TFSI": {
+       "from": 6543141,
+       "current": true
+      },
+      "quattro": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
      }
     },
     {
@@ -16365,8 +16341,7 @@
      "listings": 7,
      "variants": [
       "Premium",
-      "Premium Plus",
-      "Technology"
+      "Premium Plus"
      ],
      "slugs": {
       "carwale": "audi-q2",
@@ -16379,10 +16354,6 @@
       },
       "Premium Plus": {
        "from": 4464706,
-       "current": true
-      },
-      "Technology": {
-       "from": 4889773,
        "current": true
       }
      }
@@ -16426,6 +16397,17 @@
      }
     },
     {
+     "name": "e-tron GT",
+     "listings": 6,
+     "variants": [
+      "RS"
+     ],
+     "slugs": {
+      "carwale": "audi-e-tron-gt",
+      "cars24": null
+     }
+    },
+    {
      "name": "R8",
      "listings": 5,
      "variants": [
@@ -16434,29 +16416,6 @@
      "slugs": {
       "carwale": "audi-r8",
       "cars24": null
-     }
-    },
-    {
-     "name": "RS5",
-     "listings": 5,
-     "variants": [
-      "Sportback",
-      "Coupe"
-     ],
-     "slugs": {
-      "carwale": "audi-rs5",
-      "cars24": null
-     },
-     "variant_info": {
-      "Coupe": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Sportback": {
-       "from": 10668378,
-       "current": true
-      }
      }
     },
     {
@@ -16501,6 +16460,17 @@
      }
     },
     {
+     "name": "A7",
+     "listings": 3,
+     "variants": [
+      "3.0"
+     ],
+     "slugs": {
+      "carwale": "audi-a7",
+      "cars24": null
+     }
+    },
+    {
      "name": "e-tron",
      "listings": 3,
      "variants": [
@@ -16512,14 +16482,26 @@
      }
     },
     {
-     "name": "A7",
-     "listings": 1,
+     "name": "RS5",
+     "listings": 2,
      "variants": [
-      "3.0"
+      "Sportback",
+      "Coupe"
      ],
      "slugs": {
-      "carwale": "audi-a7",
+      "carwale": "audi-rs5",
       "cars24": null
+     },
+     "variant_info": {
+      "Coupe": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Sportback": {
+       "from": 10668378,
+       "current": true
+      }
      }
     },
     {
@@ -16532,19 +16514,29 @@
       "carwale": "audi-q8-e-tron-sportback",
       "cars24": null
      }
+    },
+    {
+     "name": "A8L",
+     "listings": 0,
+     "variants": [],
+     "slugs": {
+      "carwale": null,
+      "cars24": "audi-a8l"
+     }
     }
    ]
   },
   {
    "name": "Ford",
-   "listings": 987,
+   "listings": 1015,
    "luxury": false,
    "models": [
     {
      "name": "Ecosport",
-     "listings": 461,
+     "listings": 472,
      "variants": [
       "Ambiente",
+      "TrendL",
       "Trend",
       "Trend +",
       "Trend+",
@@ -16615,6 +16607,10 @@
       "Trend+": {
        "from": null,
        "current": false
+      },
+      "TrendL": {
+       "from": 870943,
+       "current": true
       }
      }
     },
@@ -16671,12 +16667,12 @@
     },
     {
      "name": "Figo",
-     "listings": 137,
+     "listings": 147,
      "variants": [
       "Titanium",
       "Titanium Opt",
+      "Titanium Sports",
       "Trend",
-      "Trend Plus",
       "Titanium Blu",
       "Titanium Plus",
       "Celebration",
@@ -16720,13 +16716,13 @@
        "from": 820000,
        "current": true
       },
+      "Titanium Sports": {
+       "from": null,
+       "current": false
+      },
       "Trend": {
        "from": 609299,
        "current": true
-      },
-      "Trend Plus": {
-       "from": null,
-       "current": false
       },
       "ZXI": {
        "from": null,
@@ -16737,7 +16733,7 @@
     },
     {
      "name": "Aspire",
-     "listings": 58,
+     "listings": 64,
      "variants": [
       "Ambiente",
       "Trend",
@@ -16784,7 +16780,7 @@
     },
     {
      "name": "Freestyle",
-     "listings": 29,
+     "listings": 28,
      "variants": [
       "Ambiente",
       "Trend",
@@ -16820,8 +16816,19 @@
      }
     },
     {
-     "name": "Fiesta/Classic",
+     "name": "Mustang",
      "listings": 25,
+     "variants": [
+      "GT"
+     ],
+     "slugs": {
+      "carwale": "ford-mustang",
+      "cars24": null
+     }
+    },
+    {
+     "name": "Fiesta/Classic",
+     "listings": 24,
      "variants": [
       "CLXi",
       "EXi",
@@ -16874,19 +16881,8 @@
      }
     },
     {
-     "name": "Mustang",
-     "listings": 23,
-     "variants": [
-      "GT"
-     ],
-     "slugs": {
-      "carwale": "ford-mustang",
-      "cars24": null
-     }
-    },
-    {
      "name": "Fiesta",
-     "listings": 6,
+     "listings": 7,
      "variants": [
       "Titanium",
       "Titanium+"
@@ -16915,7 +16911,7 @@
      ],
      "slugs": {
       "carwale": "ford-ikon",
-      "cars24": "ford-ikon"
+      "cars24": null
      },
      "variant_info": {
       "CLXi": {
@@ -16976,7 +16972,7 @@
     },
     {
      "name": "Figo Aspire",
-     "listings": 14,
+     "listings": 16,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -16985,7 +16981,7 @@
     },
     {
      "name": "New Figo",
-     "listings": 6,
+     "listings": 4,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -16994,7 +16990,7 @@
     },
     {
      "name": "Classic",
-     "listings": 1,
+     "listings": 2,
      "variants": [],
      "slugs": {
       "carwale": null,
@@ -17005,12 +17001,12 @@
   },
   {
    "name": "Renault",
-   "listings": 955,
+   "listings": 969,
    "luxury": false,
    "models": [
     {
      "name": "Kwid",
-     "listings": 385,
+     "listings": 403,
      "variants": [
       "Evolution",
       "CLIMBER (O)",
@@ -17123,7 +17119,7 @@
     },
     {
      "name": "Duster",
-     "listings": 232,
+     "listings": 215,
      "variants": [
       "Adventure RXL",
       "Adventure RXZ",
@@ -17207,7 +17203,7 @@
     },
     {
      "name": "Triber",
-     "listings": 149,
+     "listings": 162,
      "variants": [
       "Emotion",
       "RXE",
@@ -17280,7 +17276,7 @@
     },
     {
      "name": "Kiger",
-     "listings": 144,
+     "listings": 141,
      "variants": [
       "Evolution",
       "Techno",
@@ -17370,7 +17366,7 @@
     },
     {
      "name": "Lodgy",
-     "listings": 13,
+     "listings": 14,
      "variants": [
       "RxL",
       "RxE",
@@ -17478,8 +17474,10 @@
     },
     {
      "name": "Captur",
-     "listings": 5,
+     "listings": 7,
      "variants": [
+      "RXE",
+      "RXL",
       "RXT",
       "Platine"
      ],
@@ -17491,6 +17489,14 @@
       "Platine": {
        "from": 1205373,
        "current": true
+      },
+      "RXE": {
+       "from": 950498,
+       "current": true
+      },
+      "RXL": {
+       "from": null,
+       "current": false
       },
       "RXT": {
        "from": null,
@@ -17546,7 +17552,7 @@
   },
   {
    "name": "Jeep",
-   "listings": 522,
+   "listings": 516,
    "luxury": false,
    "models": [
     {
@@ -17682,7 +17688,7 @@
     },
     {
      "name": "Meridian",
-     "listings": 88,
+     "listings": 84,
      "variants": [
       "Limited",
       "Limited (O)",
@@ -17730,7 +17736,7 @@
     },
     {
      "name": "Wrangler",
-     "listings": 39,
+     "listings": 35,
      "variants": [
       "Unlimited",
       "Rubicon",
@@ -17770,7 +17776,7 @@
     },
     {
      "name": "Cherokee",
-     "listings": 21,
+     "listings": 23,
      "variants": [
       "Limited (O)",
       "SRT",
@@ -17813,12 +17819,12 @@
   },
   {
    "name": "Nissan",
-   "listings": 306,
+   "listings": 318,
    "luxury": false,
    "models": [
     {
      "name": "Magnite",
-     "listings": 129,
+     "listings": 139,
      "variants": [
       "Visia",
       "Visia Plus",
@@ -17996,7 +18002,7 @@
     },
     {
      "name": "Micra",
-     "listings": 68,
+     "listings": 63,
      "variants": [
       "XL",
       "XL (O)",
@@ -18039,7 +18045,7 @@
     },
     {
      "name": "Sunny",
-     "listings": 53,
+     "listings": 52,
      "variants": [
       "XE",
       "XL",
@@ -18066,7 +18072,7 @@
     },
     {
      "name": "Terrano",
-     "listings": 37,
+     "listings": 42,
      "variants": [
       "XL",
       "XL Plus",
@@ -18108,7 +18114,7 @@
     },
     {
      "name": "Kicks",
-     "listings": 17,
+     "listings": 15,
      "variants": [
       "XL",
       "XV",
@@ -18144,6 +18150,46 @@
      }
     },
     {
+     "name": "Patrol",
+     "listings": 4,
+     "variants": [
+      "Ti-L Reserve"
+     ],
+     "slugs": {
+      "carwale": "nissan-patrol",
+      "cars24": null
+     }
+    },
+    {
+     "name": "X-Trail",
+     "listings": 2,
+     "variants": [
+      "Mild Hybrid CVT",
+      "SLX"
+     ],
+     "slugs": {
+      "carwale": "nissan-x-trail",
+      "cars24": "nissan-x-trail"
+     },
+     "variant_info": {
+      "Mild Hybrid CVT": {
+       "from": 4819862,
+       "current": true,
+       "combos": [
+        [
+         "Petrol",
+         "CVT"
+        ]
+       ]
+      },
+      "SLX": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
+     }
+    },
+    {
      "name": "Teana",
      "listings": 1,
      "variants": [
@@ -18152,17 +18198,6 @@
      "slugs": {
       "carwale": "nissan-teana",
       "cars24": "nissan-teana"
-     }
-    },
-    {
-     "name": "X-Trail",
-     "listings": 1,
-     "variants": [
-      "Mild Hybrid CVT"
-     ],
-     "slugs": {
-      "carwale": "nissan-x-trail",
-      "cars24": "nissan-x-trail"
      }
     },
     {
@@ -18187,12 +18222,12 @@
   },
   {
    "name": "Volvo",
-   "listings": 300,
+   "listings": 308,
    "luxury": true,
    "models": [
     {
      "name": "XC60",
-     "listings": 98,
+     "listings": 109,
      "variants": [
       "B5 Ultra",
       "B5 Inscription",
@@ -18200,6 +18235,7 @@
       "D5",
       "Inscription",
       "Kinetic D3",
+      "Kinetic D4",
       "Momentum",
       "Summum D4"
      ],
@@ -18233,6 +18269,11 @@
        "other": true
       },
       "Kinetic D3": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Kinetic D4": {
        "from": null,
        "current": false,
        "other": true
@@ -18315,12 +18356,11 @@
     },
     {
      "name": "XC40",
-     "listings": 40,
+     "listings": 42,
      "variants": [
       "B4 Ultimate",
       "D4 R-Design",
       "Inscription",
-      "Momentum",
       "T4 R-Design"
      ],
      "slugs": {
@@ -18338,11 +18378,6 @@
        "other": true
       },
       "Inscription": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Momentum": {
        "from": null,
        "current": false,
        "other": true
@@ -18379,7 +18414,7 @@
     },
     {
      "name": "S90",
-     "listings": 23,
+     "listings": 22,
      "variants": [
       "B5 Ultimate",
       "B5 Inscription",
@@ -18420,12 +18455,13 @@
     },
     {
      "name": "S60",
-     "listings": 20,
+     "listings": 18,
      "variants": [
       "T6",
       "Cross Country Inscription",
       "D4",
       "D4 R",
+      "D5",
       "Inscription",
       "Kinetic",
       "Momentum",
@@ -18448,6 +18484,11 @@
        "other": true
       },
       "D4 R": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "D5": {
        "from": null,
        "current": false,
        "other": true
@@ -18484,19 +18525,8 @@
      }
     },
     {
-     "name": "EC40",
-     "listings": 4,
-     "variants": [
-      "E80"
-     ],
-     "slugs": {
-      "carwale": "volvo-ec40",
-      "cars24": null
-     }
-    },
-    {
      "name": "V40",
-     "listings": 4,
+     "listings": 5,
      "variants": [
       "D3 Kinetic",
       "D3 R-Design"
@@ -18517,13 +18547,13 @@
      }
     },
     {
-     "name": "V90 Cross Country",
+     "name": "EC40",
      "listings": 4,
      "variants": [
-      "D5 Inscription"
+      "E80"
      ],
      "slugs": {
-      "carwale": "volvo-v90-cross-country",
+      "carwale": "volvo-ec40",
       "cars24": null
      }
     },
@@ -18555,13 +18585,13 @@
      }
     },
     {
-     "name": "EX30",
-     "listings": 2,
+     "name": "V90 Cross Country",
+     "listings": 3,
      "variants": [
-      "RWD Ultra"
+      "D5 Inscription"
      ],
      "slugs": {
-      "carwale": "volvo-ex30",
+      "carwale": "volvo-v90-cross-country",
       "cars24": null
      }
     },
@@ -18607,15 +18637,6 @@
      }
     },
     {
-     "name": "C40 Recharge",
-     "listings": 0,
-     "variants": [],
-     "slugs": {
-      "carwale": null,
-      "cars24": "volvo-c40-recharge"
-     }
-    },
-    {
      "name": "Xc 40",
      "listings": 0,
      "variants": [],
@@ -18628,12 +18649,12 @@
   },
   {
    "name": "Mini",
-   "listings": 170,
+   "listings": 181,
    "luxury": true,
    "models": [
     {
      "name": "Cooper",
-     "listings": 61,
+     "listings": 71,
      "variants": [
       "S",
       "s",
@@ -18689,7 +18710,7 @@
     },
     {
      "name": "Countryman",
-     "listings": 53,
+     "listings": 47,
      "variants": [
       "JCW All4",
       "Cooper D",
@@ -18736,7 +18757,7 @@
     },
     {
      "name": "Convertible",
-     "listings": 26,
+     "listings": 35,
      "variants": [
       "S",
       "1.6",
@@ -18765,7 +18786,7 @@
     },
     {
      "name": "Clubman",
-     "listings": 11,
+     "listings": 12,
      "variants": [
       "Cooper S"
      ],
@@ -18775,35 +18796,12 @@
      }
     },
     {
-     "name": "Cooper SE",
-     "listings": 7,
-     "variants": [
-      "3 Door",
-      "Charged"
-     ],
-     "slugs": {
-      "carwale": "mini-cooper-se",
-      "cars24": null
-     },
-     "variant_info": {
-      "3 Door": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "Charged": {
-       "from": null,
-       "current": false,
-       "other": true
-      }
-     }
-    },
-    {
      "name": "Countryman electric",
-     "listings": 7,
+     "listings": 8,
      "variants": [
       "E",
-      "Favoured Pack"
+      "Favoured Pack",
+      "JCW"
      ],
      "slugs": {
       "carwale": "mini-countryman-electric",
@@ -18829,12 +18827,41 @@
          "EV"
         ]
        ]
+      },
+      "JCW": {
+       "from": null,
+       "current": false,
+       "other": true
+      }
+     }
+    },
+    {
+     "name": "Cooper SE",
+     "listings": 4,
+     "variants": [
+      "3 Door",
+      "Charged"
+     ],
+     "slugs": {
+      "carwale": "mini-cooper-se",
+      "cars24": null
+     },
+     "variant_info": {
+      "3 Door": {
+       "from": null,
+       "current": false,
+       "other": true
+      },
+      "Charged": {
+       "from": null,
+       "current": false,
+       "other": true
       }
      }
     },
     {
      "name": "Cooper JCW",
-     "listings": 4,
+     "listings": 3,
      "variants": [
       "jcw"
      ],
@@ -18858,12 +18885,12 @@
   },
   {
    "name": "Chevrolet",
-   "listings": 98,
+   "listings": 92,
    "luxury": false,
    "models": [
     {
      "name": "Beat",
-     "listings": 33,
+     "listings": 34,
      "variants": [
       "PS",
       "LS",
@@ -18895,7 +18922,7 @@
     },
     {
      "name": "Cruze",
-     "listings": 21,
+     "listings": 20,
      "variants": [
       "LT",
       "LTZ"
@@ -18917,11 +18944,10 @@
     },
     {
      "name": "Sail Sedan",
-     "listings": 13,
+     "listings": 11,
      "variants": [
       "Base",
-      "LS",
-      "LT"
+      "LS"
      ],
      "slugs": {
       "carwale": "chevrolet-sail-sedan",
@@ -18934,11 +18960,6 @@
        "other": true
       },
       "LS": {
-       "from": null,
-       "current": false,
-       "other": true
-      },
-      "LT": {
        "from": null,
        "current": false,
        "other": true
@@ -18980,7 +19001,7 @@
     },
     {
      "name": "Captiva",
-     "listings": 6,
+     "listings": 5,
      "variants": [
       "LT",
       "LTZ"
@@ -19002,7 +19023,7 @@
     },
     {
      "name": "Enjoy",
-     "listings": 6,
+     "listings": 5,
      "variants": [
       "LS",
       "LT",
@@ -19069,7 +19090,7 @@
      ],
      "slugs": {
       "carwale": "chevrolet-tavera",
-      "cars24": "chevrolet-tavera"
+      "cars24": null
      }
     },
     {
@@ -19081,28 +19102,6 @@
      "slugs": {
       "carwale": "chevrolet-aveo-u-va",
       "cars24": "chevrolet-aveo-u-va"
-     }
-    },
-    {
-     "name": "Fleetline",
-     "listings": 1,
-     "variants": [
-      "Master"
-     ],
-     "slugs": {
-      "carwale": "chevrolet-fleetline",
-      "cars24": null
-     }
-    },
-    {
-     "name": "Forester",
-     "listings": 1,
-     "variants": [
-      "AWD"
-     ],
-     "slugs": {
-      "carwale": "chevrolet-forester",
-      "cars24": null
      }
     },
     {
