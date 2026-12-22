@@ -289,37 +289,38 @@ function paintMaterial(kind: 'body' | 'cabin', paint: PaintUniforms, door: { val
       if(vObjN.x>.2 && x>-.2) band=min(band,y-1.488);
       if(vObjN.x<-.2) band=max(1.13-y,y-1.485);
       float clad=max(ink(band),1.-smoothstep(.018,.021,gs));
-      float edge=.004*smoothstep(.0,.012,gs);
+      float edge=0.; rubber=1.-smoothstep(.01,.01+max(px,.001),gs); // matte seals around the glass
       if(side>.5 && x>-1.7){ gap=min(gap,seg(vObj.xy,vec2(-.2,1.05),vec2(-.24,1.5))); }`
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 uBase; uniform vec3 uFlop; uniform float uMetal; uniform float uFlake;\nvec3 leanN; float gClad; float gGap; float gH=0.; float gAO=1.; uniform vec4 uLamps; uniform vec2 uBlink; vec3 glow=vec3(0.); float satin=0.;' + GLSL)
+      .replace('#include <common>', '#include <common>\nuniform vec3 uBase; uniform vec3 uFlop; uniform float uMetal; uniform float uFlake;\nvec3 leanN; float gClad; float gGap; float gH=0.; float gAO=1.; uniform vec4 uLamps; uniform vec2 uBlink; vec3 glow=vec3(0.); float satin=0.; float rubber=0.; float gVar=0.;' + GLSL)
       .replace(
         '#include <color_fragment>',
         /* glsl */ `px=max(.75*length(vec2(length(dFdx(vObj)),length(dFdy(vObj)))),.0003);
         doorCut();
         ${detail}
         gClad=clad;
-        float aa=px; gGap=1.-smoothstep(.0021,.0021+max(aa,.0008),gap);
-        gGap*=clamp(.006/max(aa,.0001),.35,1.);
+        // Panel gaps are 4 mm wide. Further away they get fainter, not thicker.
+        float half_=max(.0021,px*.5); gGap=clamp(.5-(gap-half_)/px,0.,1.)*clamp(.0021/half_,.28,1.);
         float facing=clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.);
         vec3 coat=mix(uFlop,uBase,smoothstep(.05,.75,facing));
-        coat*=1.-.35*exp(-gap/.012);
+        coat*=1.-.16*exp(-gap/.012);
         diffuseColor.rgb=mix(mix(coat,vec3(.012),clad),vec3(.5,.51,.53),satin);
         clad=max(clad,satin); gClad=clad;
         diffuseColor.rgb*=1.-gGap*.95;
         // Relief: rounded edges along every gap, and a small step where the cladding starts.
-        float near=clamp(.0065/px-.7,0.,1.);
+        float near=clamp(.0024/px-.6,0.,1.);
         gH+=(-.0035*(1.-smoothstep(0.,.0065,gap))+edge)*near;
         // Less light reaches the gaps, the wheel arches and the underside.
-        gAO*=1.-.5*exp(-gap/.012);
+        gAO*=1.-.25*exp(-gap/.012);
         if(!gl_FrontFacing) diffuseColor.rgb=vec3(.02);`,
       )
       .replace(
         '#include <roughnessmap_fragment>',
         /* glsl */ `#include <roughnessmap_fragment>
         float under=smoothstep(.37,.29,vObj.y); // plain dull plastic along the very bottom
-        roughnessFactor=mix(mix(mix(.42,.3,uMetal),.24,gClad),.34,satin);
-        roughnessFactor=mix(roughnessFactor,1.,max(gGap,under*(1.-satin)));`,
+        roughnessFactor=mix(mix(mix(.42,.3,uMetal),.14,gClad),.34,satin);
+        roughnessFactor=mix(roughnessFactor,1.,max(gGap,under*(1.-satin)));
+        roughnessFactor=mix(roughnessFactor,.75,rubber);`,
       )
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor=mix(mix(uMetal,0.,max(gClad,gGap)),.9,satin);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=glow;')
@@ -333,14 +334,17 @@ function paintMaterial(kind: 'body' | 'cabin', paint: PaintUniforms, door: { val
           normal=normalize(abs(det)*normal-lean);
         }
         { // Tiny tilted metal flakes, faded out once they are smaller than a pixel.
-          vec3 cell=floor(vObj*420.); float fp=px*560.;
+          vec3 cell=floor(vObj*420.); float fp=px*900.;
           vec3 j=vec3(hash(cell),hash(cell+7.),hash(cell+13.))-.5;
           leanN=normal;
-          normal=normalize(normal+j*uFlake*.38*(1.-gClad)/(1.+fp*fp*.5));
+          // How much the surface turns within one pixel. The highlights below are widened
+          // by that much, which stops them from sparkling and breaking up into dots.
+          vec3 nx=dFdx(normal), ny=dFdy(normal); gVar=min(.35*(dot(nx,nx)+dot(ny,ny)),.22);
+          normal=normalize(normal+j*uFlake*.2*(1.-gClad)/(1.+fp*fp*.5));
         }`,
       )
       .replace('#include <clearcoat_normal_fragment_begin>', 'vec3 clearcoatNormal=leanN;')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat*=1.-max(gGap,under);')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat*=1.-max(max(gGap,under),rubber);\nfloat dull=1.-.8*gClad*(1.-satin); material.specularColorBlended*=dull; material.specularF90*=dull;\nmaterial.roughness=sqrt(sqrt(pow(material.roughness,4.)+gVar)); material.clearcoatRoughness=sqrt(sqrt(pow(material.clearcoatRoughness,4.)+gVar));')
       .replace(
         '#include <lights_fragment_end>',
         /* glsl */ `#include <lights_fragment_end>
@@ -383,11 +387,29 @@ function glassMaterial(door: { value: number }) {
         '#include <color_fragment>',
         /* glsl */ `doorCut(); if(glassSd()>0. || vObjN.y<-.5) discard;
         float fr=pow(1.-clamp(dot(normalize(vNormal),normalize(vViewPosition)),0.,1.),3.);
-        float dark=vObj.x<-.24?.86:(vObjN.y>.75?.88:.52); // rear privacy glass and sunroof are darker
+        float dark=vObj.x<-.24?.93:(vObjN.y>.75?.94:.72); // rear privacy glass and sunroof are darker
         diffuseColor.a=mix(dark,1.,fr);`,
       )
   }
   m.customProgramCacheKey = () => 'seltos-glass'
+  return m
+}
+
+/** For shadows: leaves the wheel arches and windows open, as the paint does. */
+function shadowShape(kind: 'body' | 'cabin', door: { value: number }) {
+  const m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide })
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uDoor = door
+    VERT(s)
+    const open =
+      kind === 'body'
+        ? `vec2 wv=vObj.xy-vec2(sign(vObj.x)*${AXLE},${WHEEL_R});
+        if(abs(vObj.z)>.5 && (length(wv)<.4 || (vObj.y<${WHEEL_R} && abs(wv.x)<.4))) discard;
+        if(vObjN.y>.5 && vObj.x<.86 && vObj.x>-2.02 && abs(vObj.z)<.81) discard;`
+        : 'if(glassSd()<0.) discard;'
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + GLSL).replace('#include <map_fragment>', '#include <map_fragment>\n' + open)
+  }
+  m.customProgramCacheKey = () => `seltos-shadow-${kind}`
   return m
 }
 
@@ -517,9 +539,9 @@ function trim() {
         path.closePath()
         return path
       }
-      const sh = outline(new THREE.Shape(), ring(0.708, 0.12, 0.125, 0.055), 0.035)
-      sh.holes.push(outline(new THREE.Path(), ring(0.722, 0.078, 0.092, 0.036), 0.022))
-      const g = new THREE.ExtrudeGeometry(sh, { depth: 0.09, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.012, bevelSegments: 5, curveSegments: 6 })
+      const sh = outline(new THREE.Shape(), ring(0.708, 0.112, 0.12, 0.05), 0.016)
+      sh.holes.push(outline(new THREE.Path(), ring(0.72, 0.08, 0.09, 0.034), 0.012))
+      const g = new THREE.ExtrudeGeometry(sh, { depth: 0.09, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 4, curveSegments: 6 })
       g.rotateY(-Math.PI / 2) // the outline now faces along the car, its width along z
       if (back) g.translate(-2.15, 0, 0)
       else g.translate(2.24, 0, 0)
@@ -712,7 +734,7 @@ function sidewall() {
     g.arc(0, 0, at(r), 0, 7)
     g.stroke()
   }
-  g.fillStyle = 'rgba(140,144,150,.42)'
+  g.fillStyle = 'rgba(110,114,120,.3)'
   g.textAlign = 'center'
   g.textBaseline = 'middle'
   const write = (text: string, turn: number, size: number) => {
@@ -725,10 +747,10 @@ function sidewall() {
       g.restore()
     })
   }
-  write('RADIAL', 0, 74)
-  write('RADIAL', Math.PI, 74)
-  write('215/55 R18 95V', Math.PI / 2, 40)
-  write('215/55 R18 95V', -Math.PI / 2, 40)
+  write('RADIAL', 0, 46)
+  write('RADIAL', Math.PI, 46)
+  write('215/55 R18 95V', Math.PI / 2, 30)
+  write('215/55 R18 95V', -Math.PI / 2, 30)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.anisotropy = 8
@@ -825,8 +847,12 @@ export interface Seltos {
   setDoor: (v: number) => void
 }
 
-/** detail: 1 for the big hero car, about 0.6 for the scenes, 0.35 for blurred reflections. */
-export function buildSeltos(paint: Paint, opts: { detail?: number; door?: boolean; shadows?: boolean } = {}): Seltos {
+/**
+ * detail: 1 or more for the big hero car, about 0.6 for the scenes, 0.35 for blurred reflections.
+ * shadows: a simple stand-in casts the car's shadow on the street.
+ * selfShadow: every part casts and receives shadows, for close-ups.
+ */
+export function buildSeltos(paint: Paint, opts: { detail?: number; door?: boolean; shadows?: boolean; selfShadow?: boolean } = {}): Seltos {
   const d = opts.detail ?? 1
   const car = new THREE.Group()
   const uniforms: PaintUniforms = {
@@ -841,8 +867,8 @@ export function buildSeltos(paint: Paint, opts: { detail?: number; door?: boolea
 
   const add = (geo: THREE.BufferGeometry, mat: THREE.Material, to: THREE.Object3D = car, cast = false) => {
     const m = new THREE.Mesh(geo, mat)
-    m.castShadow = cast
-    m.receiveShadow = false
+    m.castShadow = cast || !!opts.selfShadow
+    m.receiveShadow = !!opts.selfShadow
     to.add(m)
     return m
   }
@@ -866,10 +892,11 @@ export function buildSeltos(paint: Paint, opts: { detail?: number; door?: boolea
   }
 
   const bodyMat = paintMaterial('body', uniforms, shellDoor)
-  add(lower, bodyMat)
-  add(cabin, paintMaterial('cabin', uniforms, shellDoor))
+  add(lower, bodyMat).customDepthMaterial = shadowShape('body', shellDoor)
+  add(cabin, paintMaterial('cabin', uniforms, shellDoor)).customDepthMaterial = shadowShape('cabin', shellDoor)
   const glass = add(cabin, glassMaterial(shellDoor))
   glass.renderOrder = 2
+  glass.castShadow = glass.receiveShadow = false
 
   // The driver's door is the same surface with everything but the door cut away.
   let door: THREE.Group | null = null
@@ -956,7 +983,7 @@ export function buildSeltos(paint: Paint, opts: { detail?: number; door?: boolea
 
   // Cabin: two-tone brown and grey, with the glowing panoramic display.
   add(I.tub, std(0x1d1a18, 0.95, 0, { side: THREE.BackSide }))
-  add(I.brown, std(0x6d4f3b, 0.62))
+  add(I.brown, std(0x4d382b, 0.62))
   add(I.grey, std(0x34373b, 0.7))
   add(I.wheel, std(0x15161a, 0.5))
   add(I.screenBack, std(0x07080a, 0.3))
@@ -1019,7 +1046,7 @@ export function buildSeltos(paint: Paint, opts: { detail?: number; door?: boolea
     for (const [m, twin] of twins) twin.emissiveIntensity = m.emissiveIntensity
     for (const g of glows) {
       const v = g.kind === 'head' ? h * 0.42 : g.kind === 'tail' ? h * 0.16 + brake * 0.75 : (g.kind === 'l' ? left : right) ? 0.8 : 0
-      g.s.material.opacity = v
+      g.s.material.opacity = opts.selfShadow ? v * 0.25 : v // close-ups get a real bloom instead
       g.s.visible = v > 0.01
     }
   }

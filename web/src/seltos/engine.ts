@@ -5,7 +5,7 @@
 import * as THREE from 'three'
 import type { SceneClock } from './clock'
 import { EXPOSURE, TONE, environment, photos } from './light'
-import { Pace, pixelRatio } from './pace'
+import { Pace, pixelRatio, sharpRatio } from './pace'
 import { getPaint } from './paint'
 import type { Scene } from './scenes'
 import { World, type Light } from './world'
@@ -187,7 +187,7 @@ class Engine {
     this.slots.delete(v.id)
     this.slots.set(v.id, slot)
     const world = slot.world
-    const k = pixelRatio(v.w, v.h, this.q.phone) * this.pace.scale
+    const k = Math.max(pixelRatio(v.w, v.h, this.q.phone) * this.pace.scale, this.q.phone ? 1.3 : sharpRatio(v.w, v.h, false))
     const w = Math.round(v.w * k)
     const h = Math.round(v.h * k)
     if (w < 8 || h < 8) return

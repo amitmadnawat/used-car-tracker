@@ -445,7 +445,9 @@ body {
 }
 .hero-copy h1 {
   margin-top: 10px;
-  font-size: clamp(44px, 5.4vw, 84px);
+  text-wrap: balance;
+  /* Also follows the window's height, to leave room for the car below. */
+  font-size: clamp(44px, min(5.4vw, 9vh), 84px);
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.05em;
@@ -453,7 +455,7 @@ body {
 .hero-copy p {
   text-wrap: balance;
   margin: 14px auto 0;
-  max-width: 520px;
+  max-width: 660px;
   color: var(--ink2);
   font-size: 16px;
   line-height: 1.5;

@@ -5,7 +5,8 @@
 import * as THREE from 'three'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
 import { EXPOSURE, TONE, environment, photos, type Mood } from './light'
-import { Pace, pixelRatio } from './pace'
+import { Crisp } from './crisp'
+import { Pace, sharpRatio } from './pace'
 
 export interface Stage {
   scene: THREE.Scene
@@ -25,30 +26,49 @@ export interface Stage {
 /** Objects on this layer appear in the floor's mirror but not in the picture itself. */
 const MIRROR_LAYER = 3
 
+/** The lamps of the studio. The key light casts soft shadows of the car onto itself and the floor. */
+export function studioLights(scene: THREE.Scene, renderer: THREE.WebGLRenderer, simple: boolean) {
+  scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x202028, 0.25))
+  const key = new THREE.DirectionalLight(0xfff8f0, simple ? 0.9 : 1.3)
+  key.position.set(3, 7.5, 7)
+  scene.add(key)
+  const rim = new THREE.DirectionalLight(0xd4e8ff, simple ? 0.35 : 0.45)
+  rim.position.set(-7, 4, -5)
+  scene.add(rim)
+  if (simple) return
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFShadowMap
+  key.castShadow = true
+  key.shadow.mapSize.set(2048, 2048)
+  key.shadow.radius = 3
+  key.shadow.bias = -0.0004
+  key.shadow.normalBias = 0.012
+  Object.assign(key.shadow.camera, { left: -2.9, right: 2.9, top: 2.4, bottom: -2.4, near: 4, far: 17 })
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.45, depthWrite: false }))
+  ground.position.y = 0.012
+  ground.receiveShadow = true
+  scene.add(ground)
+}
+
 export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; particles?: boolean; mirror?: boolean } = {}): Stage {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' })
   renderer.toneMapping = TONE
   renderer.debug.checkShaderErrors = import.meta.env.DEV
   renderer.outputColorSpace = THREE.SRGBColorSpace
 
   const phone = window.matchMedia('(pointer: coarse)').matches
   const pace = new Pace(0.5)
+  const crisp = new Crisp(renderer)
   const scene = new THREE.Scene()
   // One reflection map per theme, baked the first time it is needed.
   const envs = new Map<Mood, THREE.Texture>()
   const applyEnv = (mood: Mood) => {
-    if (!envs.has(mood)) envs.set(mood, environment(renderer, mood, phone ? 256 : 512))
+    if (!envs.has(mood)) envs.set(mood, environment(renderer, mood, phone ? 512 : opts.mirror ? 1024 : 512))
     scene.environment = envs.get(mood)!
   }
 
   const camera = new THREE.PerspectiveCamera(opts.fov ?? 30, 1, 0.1, 400)
-  scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x202028, 0.35))
-  const key = new THREE.DirectionalLight(0xffffff, 0.8)
-  key.position.set(5, 8, 4)
-  scene.add(key)
-  const rim = new THREE.DirectionalLight(0xa9e4ff, 0.35)
-  rim.position.set(-6, 3, -5)
-  scene.add(rim)
+  studioLights(scene, renderer, !opts.mirror)
 
   // Neon floor: a grid plus glowing rings that pulse outwards like a radar wave.
   const floor = new THREE.Group()
@@ -177,7 +197,7 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
   watch.observe(canvas)
   const resize = () => {
     if (!w || !h) return
-    const k = pixelRatio(w, h, phone) * pace.scale
+    const k = sharpRatio(w, h, phone)
     if (Math.abs(renderer.getPixelRatio() - k) > 0.01 || canvas.width !== Math.floor(w * k) || canvas.height !== Math.floor(h * k)) {
       renderer.setPixelRatio(k)
       renderer.setSize(w, h, false)
@@ -185,6 +205,8 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
       camera.updateProjectionMatrix()
     }
   }
+  /** Hidden dots per screen dot and side: as many as the device can manage, at least one. */
+  const extra = () => Math.max(1, Math.min(2, Math.sqrt((phone ? 3.4e6 : 6e6) / (canvas.width * canvas.height))) * pace.scale)
   const step = (now: number) => {
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016
     last = now
@@ -200,7 +222,7 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
       dust.position.y = Math.sin(time * 0.3) * 0.2
     }
     frameFns.forEach((fn) => fn(time, dt))
-    renderer.render(scene, camera)
+    crisp.render(scene, camera, canvas.width, canvas.height, extra())
   }
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop)
@@ -208,7 +230,10 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
     step(now)
     pace.measure(now)
   }
-  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
+  const io = new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting
+    if (!visible) crisp.rest()
+  })
   io.observe(canvas)
 
   const begin = async () => {
@@ -216,6 +241,7 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
     if (gone) return
     running = true
     applyEnv(mood)
+    crisp.aim()
     await renderer.compileAsync(scene, camera)
     if (gone) return
     step(performance.now())
@@ -238,6 +264,7 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
       cancelAnimationFrame(raf)
       io.disconnect()
       envs.forEach((t) => t.dispose())
+      crisp.dispose()
       renderer.dispose()
     },
   }

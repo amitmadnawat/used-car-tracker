@@ -16,7 +16,7 @@ npm run build   # output in dist/
 ### Showcase files (`src/seltos/`)
 
 - `carModel.ts` is the car, `world.ts` the streets, `paint.ts` the colours, `light.ts` the lighting and reflections.
-- `engine.ts` draws all feature scenes with one shared renderer; `stage.ts` draws the opening and sensor sections; `pace.ts` lowers the resolution slightly when a device can't keep up.
+- `engine.ts` draws all feature scenes with one shared renderer; `stage.ts` draws the opening and sensor sections; `crisp.ts` is their anti-aliasing: it draws larger than the screen and scales down. `pace.ts` lowers that extra resolution when a device can't keep up, but never below the screen's own on ordinary displays.
 - `clock.ts` and `playback.ts` decide how a feature scene plays: looping by itself ("Auto-play") or following the scroll position ("On scroll"). `/seltos?play=auto` and `/seltos?play=scroll` open the page in either mode.
 - `scroll.ts` runs everything that moves with the page.
 - `photos/` holds the surroundings reflected in the paint. They are CC0 panoramas from [Poly Haven](https://polyhaven.com), via the `@pmndrs/assets` package.

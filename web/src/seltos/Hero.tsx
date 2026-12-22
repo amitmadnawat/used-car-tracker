@@ -53,7 +53,7 @@ export const Hero = memo(function Hero({ dark }: { dark: boolean }) {
   useEffect(() => {
     if (!webgl()) return // very old browser: the page still works, without the 3D car
     const stage = makeStage(canvas.current!, { fov: 28, mirror: true })
-    const seltos = buildSeltos(getPaint(), { detail: quality().phone ? 0.65 : 1 })
+    const seltos = buildSeltos(getPaint(), { detail: quality().phone ? 0.9 : 1.6, selfShadow: true })
     const { car, setPaint: paintCar } = seltos
     const shadow = contact(3.1, 5.9)
     shadow.rotation.y = Math.PI / 2
@@ -142,11 +142,11 @@ export const Hero = memo(function Hero({ dark }: { dark: boolean }) {
       const narrow = vw < 900 && !flat
       // Tall phone screens see less width, so pull the camera back until the car fits.
       const fit = flat ? 0.98 : Math.max(1, 0.95 / stage.camera.aspect)
-      const r = (13.2 - sp * 2.2) * fit
+      const r = ((flat || narrow ? 13.2 : 11.5) - sp * (flat || narrow ? 2.2 : 1.2)) * fit
       const h = (3.4 - sp * 1.8) * (narrow ? 1.6 : 1)
       stage.camera.position.set(r * 0.92, h, r * 0.4)
       // Looking above the car's middle places it lower on screen, under the headline.
-      stage.camera.lookAt(0, (flat ? 0.75 : narrow ? 0.9 : 1.45) - sp * (flat ? 0.1 : 0.5), 0)
+      stage.camera.lookAt(0, (flat ? 0.75 : narrow ? 0.9 : 1.5) - sp * (flat ? 0.1 : 0.5), 0)
       // Sideways phones show the text on the left, so the car moves to the right.
       if (flat) stage.camera.setViewOffset(vw, vh, -vw * 0.2, 0, vw, vh)
       else if (stage.camera.view?.enabled) stage.camera.clearViewOffset()

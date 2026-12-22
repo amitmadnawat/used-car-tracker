@@ -1,6 +1,7 @@
 // Keeps the 3D smooth on any machine. It learns the screen's refresh rate,
 // skips refreshes evenly on very fast screens, and lowers or raises the number
-// of pixels drawn depending on how well the device keeps up.
+// of pixels drawn depending on how well the device keeps up. It never goes below
+// the screen's own sharpness: a slow machine gets fewer frames instead.
 
 export class Pace {
   /** Multiplies the drawing resolution. */
@@ -11,8 +12,7 @@ export class Pace {
   private last = 0
   private n = 0
   private drawn = 0
-  private slow = 0
-  private count = 0
+  private gaps: number[] = []
   private good = 0
   private retry = 6000
   private born = 0
@@ -29,7 +29,8 @@ export class Pace {
       this.deltas.push(d)
       if (this.deltas.length > 60) this.deltas.shift()
       // The quickest frames show the true refresh rate, even when others are late.
-      if (this.deltas.length > 20 && this.n % 30 === 0) this.refresh = [...this.deltas].sort((a, b) => a - b)[Math.floor(this.deltas.length * 0.15)]
+      // Screens run at 60 Hz or more, so anything slower means the device is struggling.
+      if (this.deltas.length > 20 && this.n % 30 === 0) this.refresh = Math.min(17, [...this.deltas].sort((a, b) => a - b)[Math.floor(this.deltas.length * 0.15)])
     }
     this.n++
     // 144 Hz and faster: draw every 2nd (or 3rd) refresh, still 70+ frames a second.
@@ -42,13 +43,15 @@ export class Pace {
     const d = now - this.drawn
     this.drawn = now
     this.born ||= now
-    // Pauses are not slowness, and the first second is spent loading.
-    if (d > 150 || now - this.born < 1500) return
+    // Pauses are not slowness, and the first seconds are spent loading.
+    if (d > 250 || now - this.born < 3000) return
+    this.gaps.push(d)
+    if (this.gaps.length < 45) return
+    // The middle value ignores single hiccups, such as a scene being prepared.
+    const usual = this.gaps.sort((a, b) => a - b)[this.gaps.length >> 1]
+    this.gaps = []
     const want = Math.max(this.refresh * Math.max(1, Math.floor(17 / this.refresh)), 8)
-    this.slow += d / want
-    if (++this.count < 40) return
-    const ratio = this.slow / this.count
-    this.slow = this.count = 0
+    const ratio = usual / want
     if (ratio > 1.3 && this.scale > this.min) {
       this.scale = Math.max(this.min, this.scale * (ratio > 1.8 ? 0.75 : 0.87))
       this.good = now
@@ -58,6 +61,12 @@ export class Pace {
       this.good = now
     }
   }
+}
+
+/** The least that still looks sharp: the screen's own dots, up to about a 1440p screen's worth. */
+export function sharpRatio(w: number, h: number, phone: boolean) {
+  const screen = window.devicePixelRatio || 1
+  return Math.min(phone ? Math.min(screen, 2.5) : screen, Math.max(1, Math.sqrt((phone ? 2.6e6 : 4.2e6) / Math.max(1, w * h))))
 }
 
 /** Screen pixels per CSS pixel to aim for: a little extra on ordinary monitors keeps edges crisp. */
