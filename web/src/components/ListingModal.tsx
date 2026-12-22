@@ -9,7 +9,9 @@ import { useRefresh } from '../lib/refresh'
 import { highlights, variantStory } from '../lib/variants'
 import { PriceChart } from './PriceChart'
 import { RefreshButton } from './RefreshButton'
-import { IconCar, IconChevron, IconClose, IconExternal, IconLayers, IconPin } from './Icons'
+import { StockImage } from './StockImage'
+import type { StockPhoto } from '../lib/stock'
+import { IconChevron, IconClose, IconExternal, IconLayers, IconPin } from './Icons'
 
 
 const STATUS_LABEL: Record<Listing['status'], string> = {
@@ -25,6 +27,8 @@ interface Props {
   copies: Listing[]
   /** Show another listing of the same car in this window. */
   onSwitch: (l: Listing) => void
+  /** The maker's picture to show when the listing has no photos. */
+  stock?: StockPhoto | null
   flag?: Flag
   model?: CatalogueModel
   store: DataStore
@@ -32,7 +36,7 @@ interface Props {
   onClose: () => void
 }
 
-export function ListingModal({ listing: l, copies, onSwitch, flag, model, store, reload, onClose }: Props) {
+export function ListingModal({ listing: l, copies, onSwitch, stock, flag, model, store, reload, onClose }: Props) {
   const closeBtn = useRef<HTMLButtonElement>(null)
   const [versions, setVersions] = useState<ModelVersion[]>([])
   const refresh = useRefresh(store, reload, [l.id])
@@ -94,7 +98,7 @@ export function ListingModal({ listing: l, copies, onSwitch, flag, model, store,
           <IconClose width={20} height={20} />
         </button>
 
-        <Carousel key={l.id} photos={photos} status={l.status} />
+        <Carousel key={l.id} photos={photos} status={l.status} stock={stock} />
 
         <div className="modal-body">
           <div className="modal-head">
@@ -243,7 +247,7 @@ function Diff({ title, kind, items }: { title: string; kind: 'plus' | 'minus'; i
   )
 }
 
-function Carousel({ photos, status }: { photos: string[]; status: Listing['status'] }) {
+function Carousel({ photos, status, stock }: { photos: string[]; status: Listing['status']; stock?: StockPhoto | null }) {
   const track = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   const [broken, setBroken] = useState<Set<number>>(new Set())
@@ -268,22 +272,18 @@ function Carousel({ photos, status }: { photos: string[]; status: Listing['statu
   return (
     <div className={`carousel ${status !== 'available' ? 'dimmed' : ''}`}>
       <div className="carousel-track" ref={track} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
-        {photos.length === 0 && (
-          <div className="slide placeholder">
-            <IconCar width={56} height={56} />
-          </div>
-        )}
+        {(photos.length === 0 || broken.size === photos.length) && <StockImage stock={stock} className="slide" iconSize={56} />}
         {photos.map((src, i) =>
           broken.has(i) ? (
-            <div key={src} className="slide placeholder">
-              <IconCar width={56} height={56} />
-            </div>
+            broken.size === photos.length ? null : (
+              <StockImage key={src} stock={stock} className="slide" iconSize={56} />
+            )
           ) : (
             <img key={src} className="slide" src={src} alt={`Photo ${i + 1} of ${photos.length}`} loading={i < 2 ? 'eager' : 'lazy'} referrerPolicy="no-referrer" onError={() => setBroken(new Set(broken).add(i))} />
           ),
         )}
       </div>
-      {photos.length > 1 && (
+      {photos.length > 1 && broken.size < photos.length && (
         <>
           <button type="button" className="carousel-arrow left" onClick={() => go(index - 1)} aria-label="Previous photo">
             <IconChevron dir="left" width={20} height={20} />

@@ -14,6 +14,7 @@ A small, private web app that watches India's used car marketplaces for the cars
 - **New listings, price drops and removals.** Every listing seen is stored with its price and availability history.
 - **Car detail view.** Tapping a car opens it in a window (a full-screen sheet on phones): a photo carousel, key facts, a price-history chart since tracking began, booked/sold status, and what its variant adds over the trim below and lacks against the trim above.
 - **One card per car.** The same car listed on two sites, or relisted under a new ID, is grouped into one card. Its window lists every copy with its price and status, so the cheapest one is easy to spot. Copies are matched on year, trim, fuel, gearbox, kilometres (within 0.3%), owners, colour, registration month and RTO; any disagreement keeps them apart. A grouped car alerts once.
+- **Stock photos as a fallback.** When a listing has no photo, the card shows the maker's picture of that model in the nearest reported paint colour, labelled "Stock photo".
 - **Share a watch.** A Share button on each watch makes a link. Whoever opens it and signs in can add their own copy of the watch with the same filters, prices and current results.
 - **Matches by watch.** The Matches page shows all watches together or one watch at a time.
 - **Refresh on demand.** Refresh buttons on each car and on the Matches and All cars pages fetch the latest prices and status within a couple of minutes, without waiting for the schedule.
@@ -118,7 +119,7 @@ Running cost is ₹0. A scheduled run takes under a minute, which keeps the trac
 | `flags` | Listings matching a watch, with reasons, score and the last alerted price |
 | `watch_shares` | Share links for watches; copies are made by the `import_shared_watch` database function |
 | `source_runs` | Per-page read results and problems, used by checks and repairs |
-| `model_features` | Equipment of every current version of a watched model, for the variant comparison |
+| `model_features` | Equipment of every current version of a watched model (for the variant comparison) and its paint colours with stock pictures |
 
 Row level security lets each person see only their own profile, watches and flags. Listings are readable by any signed-in user. Only the tracker writes listings, using the project's secret key.
 

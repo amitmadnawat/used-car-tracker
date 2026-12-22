@@ -11,13 +11,15 @@
 
 import './index.css'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { Catalogue, Flag, Listing, Profile, Watch } from './types'
+import type { Catalogue, Flag, Listing, Profile, StockColour, Watch } from './types'
 import { createStore } from './lib/store'
+import type { StockPhoto } from './lib/stock'
 import { WatchEditor } from './components/WatchEditor'
 import { CarCard } from './components/CarCard'
 import { ListingModal } from './components/ListingModal'
 import { ImportDialog, ShareDialog } from './components/Share'
 import { capturePendingShare, clearPendingShare, pendingShare } from './lib/share'
+import { stockPhoto } from './lib/stock'
 import { bestFirst, carKey, copiesByCar, onePerCar } from './lib/groups'
 import { RefreshButton } from './components/RefreshButton'
 import { useRefresh } from './lib/refresh'
@@ -48,6 +50,8 @@ export default function App() {
   const [watches, setWatches] = useState<Watch[]>([])
   const [listings, setListings] = useState<Listing[]>([])
   const [flags, setFlags] = useState<Flag[]>([])
+  // Maker's pictures per paint colour, for listings without a photo.
+  const [colours, setColours] = useState<Record<string, StockColour[]>>({})
   const [editing, setEditing] = useState<Watch | 'new' | null>(null)
   const [error, setError] = useState<string | null>(null)
   // The car open in the detail window, and the watch flag it was opened from.
@@ -78,6 +82,7 @@ export default function App() {
       setWatches(ws)
       setListings(ls)
       setFlags(await store.listFlags(ws, ls))
+      store.modelColours(ws).then(setColours, () => {})
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     }
@@ -108,6 +113,7 @@ export default function App() {
   }
   // Copies of the same car (on two sites, or relisted) count and show as one car.
   const cars = copiesByCar(listings)
+  const stockFor = (l: Listing) => stockPhoto(l, colours[`${l.make}|${l.model}`])
   const keyOfId = new Map(listings.map((l) => [l.id, carKey(l)]))
   const flaggedCars = new Set(flags.map((f) => keyOfId.get(f.listingId) ?? f.listingId)).size
   const openCar = (l: Listing, flag?: Flag) => setOpened({ id: l.id, flag, snapshot: l })
@@ -193,11 +199,11 @@ export default function App() {
             }
           />
         ) : tab === 'flagged' ? (
-          <FlaggedView profile={profile} flags={flags} listings={listings} watches={watches} onNew={() => setEditing('new')} onOpen={openCar} cars={cars} reload={refresh} past={past} setPast={setPast} />
+          <FlaggedView profile={profile} flags={flags} listings={listings} watches={watches} onNew={() => setEditing('new')} onOpen={openCar} cars={cars} stockFor={stockFor} reload={refresh} past={past} setPast={setPast} />
         ) : tab === 'watches' ? (
           <WatchesView watches={watches} flags={flags} onEdit={setEditing} onNew={() => setEditing('new')} onShare={setSharing} />
         ) : tab === 'all' ? (
-          <AllView listings={listings} watches={watches} onOpen={openCar} cars={cars} reload={refresh} past={past} setPast={setPast} />
+          <AllView listings={listings} watches={watches} onOpen={openCar} cars={cars} stockFor={stockFor} reload={refresh} past={past} setPast={setPast} />
         ) : (
           <ProfileView
             profile={profile}
@@ -235,6 +241,7 @@ export default function App() {
         <ListingModal
           key={carKey(openedCar)}
           listing={openedCar}
+          stock={stockFor(openedCar)}
           copies={[...(cars.get(carKey(openedCar)) ?? [openedCar])].sort(bestFirst)}
           onSwitch={(l) => setOpened({ id: l.id, flag: flags.find((f) => f.listingId === l.id && (!opened?.flag || f.watchId === opened.flag.watchId)), snapshot: l })}
           flag={opened?.flag}
@@ -291,6 +298,8 @@ interface PastFilter {
 interface CarListProps {
   /** Every listing of each car, by carKey. */
   cars: Map<string, Listing[]>
+  /** The stock picture to show when a listing has no photo. */
+  stockFor: (l: Listing) => StockPhoto | null
   onOpen: (l: Listing, flag?: Flag) => void
   reload: () => Promise<void>
   past: PastFilter
@@ -324,7 +333,7 @@ function PastToggles({ past, setPast, listings }: { past: PastFilter; setPast: (
   )
 }
 
-function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpen, cars, reload, past, setPast }: { profile: Profile | null; flags: Flag[]; listings: Listing[]; watches: Watch[]; onNew: () => void } & CarListProps) {
+function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpen, cars, stockFor, reload, past, setPast }: { profile: Profile | null; flags: Flag[]; listings: Listing[]; watches: Watch[]; onNew: () => void } & CarListProps) {
   const byId = useMemo(() => new Map(listings.map((l) => [l.id, l])), [listings])
   const pageRefresh = useRefresh(store, reload)
   const raw = (profile?.name || '').trim().split(' ')[0]
@@ -425,7 +434,7 @@ function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpe
                 .sort((a, b) => gone(byId.get(a.listingId)) - gone(byId.get(b.listingId)) || b.score - a.score)
                 .map((f) => {
                   const l = byId.get(f.listingId)
-                  return l ? <CarCard key={f.listingId} listing={l} copies={cars.get(carKey(l))} flag={f} onOpen={() => onOpen(l, f)} /> : null
+                  return l ? <CarCard key={f.listingId} listing={l} copies={cars.get(carKey(l))} stock={stockFor(l)} flag={f} onOpen={() => onOpen(l, f)} /> : null
                 })}
             </div>
           </section>
@@ -475,7 +484,7 @@ function WatchesView({ watches, flags, onEdit, onNew, onShare }: { watches: Watc
   )
 }
 
-function AllView({ listings, watches, onOpen, cars, reload, past, setPast }: { listings: Listing[]; watches: Watch[] } & CarListProps) {
+function AllView({ listings, watches, onOpen, cars, stockFor, reload, past, setPast }: { listings: Listing[]; watches: Watch[] } & CarListProps) {
   const pageRefresh = useRefresh(store, reload)
   const [watchId, setWatchId] = useState<string>(watches[0]?.id ?? '')
   const [sort, setSort] = useState<'price' | 'km' | 'year' | 'new'>('price')
@@ -513,7 +522,7 @@ function AllView({ listings, watches, onOpen, cars, reload, past, setPast }: { l
       <PastToggles past={past} setPast={setPast} listings={forWatch} />
       <div className="cards">
         {rows.map((l) => (
-          <CarCard key={l.id} listing={l} copies={cars.get(carKey(l))} onOpen={() => onOpen(l)} />
+          <CarCard key={l.id} listing={l} copies={cars.get(carKey(l))} stock={stockFor(l)} onOpen={() => onOpen(l)} />
         ))}
       </div>
     </>

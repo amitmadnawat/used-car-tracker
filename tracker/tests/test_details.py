@@ -71,3 +71,33 @@ def test_trim_features():
     assert by_trim["GTX Plus"]["features"]["Cruise Control"] == "Yes"
     assert by_trim["GTX Plus"]["gearbox"] == "DCT"
     assert "Fuel Type" not in by_trim["HTE"]["features"]
+
+
+def test_stock_colours_from_carwale():
+    from tracker.features import parse_colours
+
+    colours = parse_colours((FIXTURES / "carwale_colours.html").read_text(encoding="utf-8"))
+    names = [c["name"] for c in colours]
+    assert len(colours) == 10 and "Glacier White Pearl" in names and "Aurora Black Pearl" in names
+    assert all(c["image"].startswith("https://imgd.aeplcdn.com/") for c in colours)
+
+
+def test_colours_are_fetched_once_even_when_features_are_fresh():
+    from tracker import run as tracker_run
+    from tracker.collect import ModelGroup
+    from tracker.store import MemoryStore
+    from tracker.tests.conftest import FakeFetcher
+
+    store = MemoryStore()
+    store.save_model_features("Kia", "Sonet", [{"name": "HTX"}])  # read today, before colours existed
+    fetcher = FakeFetcher({
+        "/kia-cars/sonet/colours/": "carwale_colours.html",
+        "/htk-plus/": "carwale_trim_page.html",
+        "/kia-cars/sonet/": '<html>"trimMaskingName":"htk-plus"</html>',  # model page; checked last
+    })
+    group = ModelGroup("Bangalore", "Kia", "Sonet", {"carwale": "kia-sonet"}, set())
+    tracker_run.refresh_features(store, fetcher, group)
+    assert store.has_model_colours("Kia", "Sonet")
+    asked = len(fetcher.requested)
+    tracker_run.refresh_features(store, fetcher, group)
+    assert len(fetcher.requested) == asked  # fresh and complete: nothing fetched

@@ -138,3 +138,10 @@ export interface Catalogue {
     features: string[]
   }
 }
+
+/** A paint colour of a model, with the maker's stock picture of it. */
+export interface StockColour {
+  name: string
+  hex: string | null
+  image: string
+}

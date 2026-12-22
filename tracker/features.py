@@ -8,6 +8,10 @@ the feature items (not engine numbers) per version, so the website can show
 what a trim adds over the one below it and what it misses compared with the
 one above.
 
+The model's colours page (e.g. /kia-cars/sonet/colours/) gives a stock
+picture of the car in each paint colour. The website shows one, clearly
+labelled, when a listing has no photo of its own.
+
 Only models someone is watching are read, at most once a week.
 """
 
@@ -69,3 +73,28 @@ def read_model(fetcher: Fetcher, make: str, carwale_slug: str) -> list[dict]:
         return []
     page = fetcher.get(f"{model_url}{trims[0]}/", referer=model_url)
     return parse_versions(page.text, model_part) if page.status_code == 200 else []
+
+
+def parse_colours(html: str) -> list[dict]:
+    """Paint colours on a CarWale colours page: name, hex code and stock picture."""
+    colours: list[dict] = []
+    for m in re.finditer(r'"colors":\[\{', html):
+        try:
+            # The array sits in an object; read that object and take the array.
+            obj = enclosing_object(html, m.start())
+        except ValueError:
+            continue
+        for c in obj.get("colors") or []:
+            name, image = (c.get("name") or "").strip(), c.get("imagePath") or ""
+            if name and image.startswith("https://") and all(x["name"] != name for x in colours):
+                colours.append({"name": name, "hex": (c.get("hexCode") or "").strip() or None, "image": image})
+        if colours:
+            break
+    return colours
+
+
+def read_colours(fetcher: Fetcher, make: str, carwale_slug: str) -> list[dict]:
+    """Fetch and read the model's colours page ([] if there is none)."""
+    url = f"{new_car_url(make, carwale_slug)}colours/"
+    resp = fetcher.get(url)
+    return parse_colours(resp.text) if resp.status_code == 200 else []

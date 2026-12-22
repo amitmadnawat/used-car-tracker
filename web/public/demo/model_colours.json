@@ -1,0 +1,54 @@
+{
+ "Kia|Sonet": [
+  {
+   "name": "Pewter Olive",
+   "hex": "282a1d",
+   "image": "https://imgd.aeplcdn.com/664x374/n/ltan3cb_1726711.png?q=80"
+  },
+  {
+   "name": "Glacier White Pearl",
+   "hex": "F4FBFD",
+   "image": "https://imgd.aeplcdn.com/664x374/n/v9cn3cb_1726713.png?q=80"
+  },
+  {
+   "name": "Gravity Grey",
+   "hex": "36373C",
+   "image": "https://imgd.aeplcdn.com/664x374/n/34fn3cb_1726717.png?q=80"
+  },
+  {
+   "name": "Aurora Black Pearl",
+   "hex": "151718",
+   "image": "https://imgd.aeplcdn.com/664x374/n/v4hn3cb_1726719.png?q=80"
+  },
+  {
+   "name": "Magma Red",
+   "hex": "791113",
+   "image": "https://imgd.aeplcdn.com/664x374/n/5ibei8b_1926152.jpg?q=80"
+  },
+  {
+   "name": "Imperial Blue",
+   "hex": "2b2c71",
+   "image": "https://imgd.aeplcdn.com/664x374/n/qkkn3cb_1726723.png?q=80"
+  },
+  {
+   "name": "Magma Red with Aurora Black Pearl",
+   "hex": "791113,151616",
+   "image": "https://imgd.aeplcdn.com/664x374/n/lu7n3cb_1726725.png?q=80"
+  },
+  {
+   "name": "Glacier White Pearl with Aurora Black Pearl",
+   "hex": "F4F8F9,151616",
+   "image": "https://imgd.aeplcdn.com/664x374/n/5d6n3cb_1726729.png?q=80"
+  },
+  {
+   "name": "Matte Graphite",
+   "hex": "3b3d3e",
+   "image": "https://imgd.aeplcdn.com/664x374/n/5dqn3cb_1726731.png?q=80"
+  },
+  {
+   "name": "Clear White",
+   "hex": "EFF5F5",
+   "image": "https://imgd.aeplcdn.com/664x374/n/sc5n3cb_1726733.jpg?q=80"
+  }
+ ]
+}
