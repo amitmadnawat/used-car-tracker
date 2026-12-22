@@ -24,6 +24,7 @@ from collections import defaultdict
 from datetime import date
 
 from .fetch import Fetcher
+from . import cities
 from .sources import carwale, cars24
 
 log = logging.getLogger(__name__)
@@ -147,7 +148,7 @@ def build(fetcher: Fetcher) -> dict:
     return {
         "generated": date.today().isoformat(),
         "sources": ["carwale", "cars24"],
-        "cities": ["Bangalore"],
+        "cities": list(cities.CITIES),
         "brands": brands,
         "filters": FILTER_OPTIONS,
     }

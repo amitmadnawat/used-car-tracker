@@ -12,6 +12,8 @@ export interface Watch {
   active: boolean
   priority: Priority
   city: string
+  /** Also watch the city's nearby cities (e.g. Jamshedpur for Ranchi). */
+  includeNearby: boolean
   make: string
   model: string
   variants: string[] // empty = any variant
@@ -41,6 +43,7 @@ export interface PricePoint {
 export interface Listing {
   id: string // "<source>:<source_id>"
   source: string
+  city: string
   sourceId: string
   url: string
   make: string

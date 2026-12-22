@@ -248,3 +248,48 @@ def test_missing_cars24_year_page_is_not_a_problem():
     assert res.ok and res.listings
     assert all(not p.problems for p in res.pages)
     assert any("-2026-cars-" in p.url for p in res.pages)
+
+
+def test_watch_covers_its_city_and_nearby_cities():
+    from tracker.cities import site_slug, watch_cities
+
+    ranchi = {**WATCH, "city": "Ranchi"}
+    assert watch_cities(ranchi) == ["Ranchi", "Jamshedpur", "Bokaro", "Dhanbad"]
+    assert watch_cities({**ranchi, "include_nearby": False}) == ["Ranchi"]
+    assert watch_cities(WATCH) == ["Bangalore"]
+    assert site_slug("Bokaro", "carwale") is None and site_slug("Bokaro", "cars24") == "bokaro"
+    groups = tracker_run.group_watches([ranchi], {})
+    assert sorted(g.city for g, _ in groups) == ["Bokaro", "Dhanbad", "Jamshedpur", "Ranchi"]
+    # A car in a nearby city matches; a Bangalore one doesn't.
+    from tracker.flags import matches_filters
+    car = {"make": "Kia", "model": "Sonet", "year": 2022, "fuel": "Diesel", "transmission": "TC_AT", "km": 30000, "owners": 1}
+    assert matches_filters(ranchi, {**car, "city": "Jamshedpur"})
+    assert not matches_filters(ranchi, {**car, "city": "Bangalore"})
+
+
+def test_city_without_this_model_is_empty_not_broken():
+    """Small cities often have none of a model: Cars24 answers 404, CarWale shows filler cars from elsewhere or redirects."""
+    from tracker.collect import ModelGroup, read_carwale, read_cars24
+    from tracker.sources import carwale
+    from tracker.tests.conftest import FakeResponse
+
+    filler = {"usedSearch": {"totalCount": 1, "stocks": [{"cityName": "Kolkata", "rootName": "Sonet", "stockId": "x1"}]}}
+    assert carwale.parse_batch(filler["usedSearch"], "Kia", "Sonet", "Ranchi").total == 0
+
+    class Fetcher(FakeFetcher):
+        def get(self, url, referer=None, accept_json=False, retries=2):
+            self.requested.append(url)
+            if "cars24" in url:
+                return FakeResponse("<html>not found</html>", 404)
+            resp = FakeResponse("<html>city page</html>")
+            resp.url = "https://www.carwale.com/used/ranchi/#makeRootCityRedirect=true"
+            return resp
+
+    group = ModelGroup("Ranchi", "Kia", "Sonet", {"cars24": "kia-sonet", "carwale": "kia-sonet"}, {2022})
+    for read in (read_cars24, read_carwale):
+        res = read(Fetcher({}), group)
+        assert res.ok and res.listings == [], read.__name__
+    # A city CarWale doesn't cover is skipped without reading anything.
+    fetcher = Fetcher({})
+    res = read_carwale(fetcher, ModelGroup("Bokaro", "Kia", "Sonet", {"carwale": "kia-sonet"}, {2022}))
+    assert res.ok and not res.complete and fetcher.requested == []

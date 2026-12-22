@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import type { Flag, Listing } from '../types'
 import { copiesNote } from '../lib/groups'
-import { daysAgo, km, ordinal, rupees, SOURCE_NAME, TRANSMISSION_SHORT } from '../lib/format'
+import { place, daysAgo, km, ordinal, rupees, SOURCE_NAME, TRANSMISSION_SHORT } from '../lib/format'
 import { IconArrow, IconDown, IconLayers, IconPin } from './Icons'
 import { StockImage } from './StockImage'
 import type { StockPhoto } from '../lib/stock'
@@ -91,7 +91,7 @@ export function CarCard({ listing: l, copies, flag, stock, onOpen }: { listing: 
 
         <div className="car-foot">
           <span className="where">
-            <IconPin width={14} height={14} /> {l.area ?? 'Bangalore'} · {l.status === 'sold' || l.status === 'removed' ? `last seen ${daysAgo(l.lastSeen)}` : daysAgo(l.firstSeen)}
+            <IconPin width={14} height={14} /> {place(l)} · {l.status === 'sold' || l.status === 'removed' ? `last seen ${daysAgo(l.lastSeen)}` : daysAgo(l.firstSeen)}
           </span>
           <span className="open">
             Details <IconArrow width={14} height={14} />

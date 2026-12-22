@@ -15,6 +15,7 @@ A small, private web app that watches India's used car marketplaces for the cars
 - **Car detail view.** Tapping a car opens it in a window (a full-screen sheet on phones): a photo carousel, key facts, a price-history chart since tracking began, booked/sold status, and what its variant adds over the trim below and lacks against the trim above.
 - **One card per car.** The same car listed on two sites, or relisted under a new ID, is grouped into one card. Its window lists every copy with its price and status, so the cheapest one is easy to spot. Copies are matched on year, trim, fuel, gearbox, kilometres (within 0.3%), owners, colour, registration month and RTO; any disagreement keeps them apart. A grouped car alerts once.
 - **Stock photos as a fallback.** When a listing has no photo, the card shows the maker's picture of that model, as sold in the car's model year, in the nearest reported paint colour, labelled "Stock photo".
+- **Cities.** Bangalore and Ranchi, plus Jamshedpur, Bokaro and Dhanbad. A Ranchi watch can also include its nearby cities. Cities are listed in `tracker/cities.py` with each site's page name; a site without pages for a city is skipped there.
 - **Share a watch.** A Share button on each watch makes a link. Whoever opens it and signs in can add their own copy of the watch with the same filters, prices and current results.
 - **Matches by watch.** The Matches page shows all watches together or one watch at a time.
 - **Refresh on demand.** Refresh buttons on each car and on the Matches and All cars pages fetch the latest prices and status within a couple of minutes, without waiting for the schedule.
@@ -94,6 +95,7 @@ Running cost is ₹0. A scheduled run takes under a minute, which keeps the trac
 │   ├── notify.py                Email and Telegram alerts
 │   ├── repair.py                Quarantine of bad pages
 │   ├── run.py                   One scheduled run, or a Refresh for one person or a few cars
+│   ├── cities.py                Supported cities, site page names and nearby cities
 │   ├── dedupe.py                Groups copies of the same car across sites and relists
 │   ├── details.py               Reads single car pages (photos, features, booked/sold)
 │   ├── features.py              Trim features for the variant comparison

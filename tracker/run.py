@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import features, notify, repair
+from . import cities, features, notify, repair
 from .dedupe import assign_groups
 from .collect import ModelGroup, SourceResult, collect
 from .details import check_listings
@@ -93,16 +93,20 @@ def load_catalogue() -> dict[tuple[str, str], dict]:
 
 
 def group_watches(watches: list[dict], catalogue: dict) -> list[tuple[ModelGroup, list[dict]]]:
-    """Put watches for the same model and city together so each page is read once."""
+    """
+    Put watches for the same model and city together so each page is read once.
+    A watch that includes nearby cities joins the group of each of those cities.
+    """
     groups: dict[tuple, tuple[ModelGroup, list[dict]]] = {}
     for w in watches:
-        key = (w["city"].lower(), w["make"].lower(), w["model"].lower())
-        if key not in groups:
-            slugs = catalogue.get((w["make"].lower(), w["model"].lower()), {})
-            groups[key] = (ModelGroup(w["city"], w["make"], w["model"], slugs, set()), [])
-        g, ws = groups[key]
-        g.years.update(range(w["year_from"], w["year_to"] + 1))
-        ws.append(w)
+        for city in cities.watch_cities(w):
+            key = (city.lower(), w["make"].lower(), w["model"].lower())
+            if key not in groups:
+                slugs = catalogue.get((w["make"].lower(), w["model"].lower()), {})
+                groups[key] = (ModelGroup(city, w["make"], w["model"], slugs, set()), [])
+            g, ws = groups[key]
+            g.years.update(range(w["year_from"], w["year_to"] + 1))
+            ws.append(w)
     return list(groups.values())
 
 
@@ -367,7 +371,7 @@ def refresh_listings(store, listing_ids: list[str], fetcher: Fetcher | None = No
     models = {(r["make"].lower(), r["model"].lower(), (r.get("city") or "").lower()): r for r in rows}
     watches = store.active_watches()
     for (make, model, city), r in models.items():
-        ws = [w for w in watches if (w["make"].lower(), w["model"].lower(), w["city"].lower()) == (make, model, city)]
+        ws = [w for w in watches if (w["make"].lower(), w["model"].lower()) == (make, model) and city in {c.lower() for c in cities.watch_cities(w)}]
         if not ws:
             continue
         report.groups += 1

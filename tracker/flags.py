@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import date
 
+from . import cities
+
 
 def rupees(n: int) -> str:
     """1234567 -> '₹12,34,567' (Indian digit grouping)."""
@@ -45,6 +47,9 @@ def matches_filters(w: dict, item: dict) -> bool:
     if (item.get("make") or "").lower() != w["make"].lower():
         return False
     if (item.get("model") or "").lower() != w["model"].lower():
+        return False
+    city = (item.get("city") or "").lower()
+    if city and city not in {c.lower() for c in cities.watch_cities(w)}:
         return False
     year = item.get("year")
     if year is not None and not w["year_from"] <= year <= w["year_to"]:

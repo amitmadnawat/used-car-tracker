@@ -151,7 +151,7 @@ export default function App() {
           <div className="avatar">{(profile?.name || user.email || '?').slice(0, 1).toUpperCase()}</div>
           <div className="who">
             <strong>{profile?.name || 'You'}</strong>
-            <span>Bangalore</span>
+            <span>{[...new Set(watches.map((w) => w.city))].join(', ') || 'Bangalore'}</span>
           </div>
         </div>
       </aside>
@@ -697,7 +697,7 @@ function SignIn({ onDone }: { onDone: () => void }) {
         </div>
         <div className="hero-copy">
           <h1>Your next car, at your price.</h1>
-          <p>We watch Bangalore's used car sites for the exact car you want, and alert you by email or Telegram the moment one hits your price.</p>
+          <p>We watch used car sites in Bangalore, Ranchi and nearby cities for the exact car you want, and alert you by email or Telegram the moment one hits your price.</p>
           <ul className="hero-points">
             <li>
               <IconSpark width={18} height={18} /> New listings and price drops, checked every few hours

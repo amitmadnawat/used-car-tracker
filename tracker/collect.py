@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from .fetch import Fetcher
 from .models import Listing
 from .reference import resolve_transmission
+from . import cities
 from .sources import cars24, carwale
 from .validate import check_page
 
@@ -59,22 +60,24 @@ class ModelGroup:
     years: set[int]
 
 
-def city_slug(city: str) -> str:
-    return city.lower().replace(" ", "-")
+def city_slug(city: str, source: str) -> str | None:
+    return cities.site_slug(city, source)
 
 
 def read_cars24(f: Fetcher, g: ModelGroup) -> SourceResult:
     res = SourceResult("cars24")
     slug = g.slugs.get("cars24")
-    if not slug:
+    city = city_slug(g.city, "cars24")
+    if not slug or not city:
+        res.complete = False  # nothing read here, so nothing can be judged gone
         return res
     seen: dict[str, Listing] = {}
 
-    def read(url: str, year: int | None = None) -> cars24.SearchPage:
+    def read(url: str) -> cars24.SearchPage:
         resp = f.get(url)
         body = resp.text
-        if year and resp.status_code == 404:
-            # No page for this model year (e.g. a year with no used cars yet): nothing to read.
+        if resp.status_code == 404:
+            # No page for this model in this city or year (no used cars there yet): nothing to read.
             res.pages.append(PageResult(url, body, [], 0))
             return cars24.SearchPage([], 0, 1)
         page = cars24.parse_search(body, g.make, g.model, g.city)
@@ -85,14 +88,14 @@ def read_cars24(f: Fetcher, g: ModelGroup) -> SourceResult:
                 seen.setdefault(item.source_id, item)
         return page
 
-    first = read(cars24.page_url(slug, city_slug(g.city)))
+    first = read(cars24.page_url(slug, city))
     if first.complete or not res.ok:
         res.listings = list(seen.values())
         return res
 
     # More cars than one page shows: read the year pages the watches need.
     for year in sorted(g.years)[:MAX_CARS24_YEAR_PAGES]:
-        page = read(cars24.page_url(slug, city_slug(g.city), year), year)
+        page = read(cars24.page_url(slug, city, year))
         if not page.complete:
             res.complete = False  # over ~20 cars in a single year
     if g.years:
@@ -106,10 +109,17 @@ def read_cars24(f: Fetcher, g: ModelGroup) -> SourceResult:
 def read_carwale(f: Fetcher, g: ModelGroup) -> SourceResult:
     res = SourceResult("carwale")
     slug = g.slugs.get("carwale")
-    if not slug:
+    city = city_slug(g.city, "carwale")
+    if not slug or not city:
+        res.complete = False  # nothing read here, so nothing can be judged gone
         return res
-    url = carwale.page_url(slug, city_slug(g.city))
-    body = f.get(url).text
+    url = carwale.page_url(slug, city)
+    resp = f.get(url)
+    body = resp.text
+    if resp.status_code == 404 or f"/used/{city}/{slug}/" not in (getattr(resp, "url", None) or url):
+        # No page for this model in this city (redirected to the city's general page): no cars.
+        res.pages.append(PageResult(url, body, [], 0))
+        return res
     page = carwale.parse_search(body, g.make, g.model, g.city)
     problems = check_page(page.listings, page.total, g.make, g.model)
     res.pages.append(PageResult(url, body, problems, len(page.listings)))

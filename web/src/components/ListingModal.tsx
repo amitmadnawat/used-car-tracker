@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CatalogueModel, Flag, Listing, ModelVersion } from '../types'
 import type { DataStore } from '../lib/store'
-import { daysAgo, km, ordinal, rupees, SOURCE_NAME, TRANSMISSION_SHORT } from '../lib/format'
+import { place, daysAgo, km, ordinal, rupees, SOURCE_NAME, TRANSMISSION_SHORT } from '../lib/format'
 import { useRefresh } from '../lib/refresh'
 import { highlights, variantStory } from '../lib/variants'
 import { PriceChart } from './PriceChart'
@@ -118,7 +118,7 @@ export function ListingModal({ listing: l, copies, onSwitch, stock, flag, model,
               {l.originalPrice && l.price && l.originalPrice > l.price && <span className="was">{rupees(l.originalPrice)}</span>}
             </div>
             <span className="muted where">
-              <IconPin width={14} height={14} /> {l.area ?? 'Bangalore'} · listed {daysAgo(l.firstSeen)} · {SOURCE_NAME[l.source] ?? l.source}
+              <IconPin width={14} height={14} /> {place(l)} · listed {daysAgo(l.firstSeen)} · {SOURCE_NAME[l.source] ?? l.source}
             </span>
           </div>
 

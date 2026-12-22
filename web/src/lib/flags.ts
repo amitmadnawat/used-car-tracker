@@ -3,12 +3,14 @@
 // the two in step when changing either.
 
 import type { Flag, Listing, Watch } from '../types'
+import { watchCities } from './cities'
 import { rupees } from './format'
 
 /** Does this listing satisfy the watch's filters (ignoring price)? */
 export function matchesFilters(w: Watch, l: Listing): boolean {
   if (l.make.toLowerCase() !== w.make.toLowerCase()) return false
   if (l.model.toLowerCase() !== w.model.toLowerCase()) return false
+  if (l.city && !watchCities(w).some((c) => c.toLowerCase() === l.city.toLowerCase())) return false
   if (l.year != null && (l.year < w.yearFrom || l.year > w.yearTo)) return false
   if (w.variants.length && !w.variants.some((v) => l.variant.toLowerCase().includes(v.toLowerCase()))) return false
   if (w.fuels.length && (!l.fuel || !w.fuels.includes(l.fuel))) return false

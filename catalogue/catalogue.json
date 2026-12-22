@@ -5,7 +5,11 @@
   "cars24"
  ],
  "cities": [
-  "Bangalore"
+  "Bangalore",
+  "Ranchi",
+  "Jamshedpur",
+  "Bokaro",
+  "Dhanbad"
  ],
  "brands": [
   {

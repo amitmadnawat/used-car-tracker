@@ -9,6 +9,7 @@ import { Chips } from './Chips'
 import { VariantPicker } from './VariantPicker'
 import { PRIORITY_LABEL, km } from '../lib/format'
 import { newId } from '../lib/store'
+import { CITIES, nearbyOf } from '../lib/cities'
 import { fuelFits, offeredFuels, offeredGearboxes, pickFuel, pickTransmission, pickVariant, transmissionFits, variantFits } from '../lib/compat'
 
 interface Props {
@@ -28,6 +29,7 @@ export function blankWatch(catalogue: Catalogue, defaults: Partial<Watch> = {}):
     active: true,
     priority: 'normal',
     city: 'Bangalore',
+    includeNearby: true,
     make: '',
     model: '',
     variants: [],
@@ -94,12 +96,22 @@ export function WatchEditor({ catalogue, initial, defaults, onSave, onCancel, on
       <section>
         <h3>Car</h3>
         <div className="grid2">
-          <label>
-            City
-            <select value={w.city} onChange={(e) => set({ city: e.target.value })}>
-              <option>Bangalore</option>
-            </select>
-          </label>
+          <div className="field-stack">
+            <label>
+              City
+              <select value={w.city} onChange={(e) => set({ city: e.target.value })}>
+                {Object.keys(CITIES).map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            {nearbyOf(w.city).length > 0 && (
+              <label className="inline-check">
+                <input type="checkbox" checked={w.includeNearby} onChange={(e) => set({ includeNearby: e.target.checked })} />
+                <span>Also nearby: {nearbyOf(w.city).join(', ')}</span>
+              </label>
+            )}
+          </div>
           <label>
             Brand
             <select value={w.make} onChange={(e) => set({ make: e.target.value, model: '', variants: [] })}>

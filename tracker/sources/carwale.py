@@ -69,10 +69,14 @@ def parse_more(data: dict, make: str, model: str, city: str = "Bangalore") -> Se
 def parse_batch(search: dict, make: str, model: str, city: str) -> SearchPage:
     listings: list[Listing] = []
     seen: set[str] = set()
-    for stock in search.get("stocks", []):
+    stocks = search.get("stocks", [])
+    elsewhere = 0  # cars from other cities or "similar" models, shown as filler
+    for stock in stocks:
         if stock.get("isSimilarStockListing") or stock.get("isNearbyCityListing"):
+            elsewhere += 1
             continue
         if (stock.get("cityName") or "").lower() != city.lower():
+            elsewhere += 1
             continue
         if (stock.get("rootName") or "").lower() != model.lower():
             continue
@@ -81,9 +85,14 @@ def parse_batch(search: dict, make: str, model: str, city: str) -> SearchPage:
             continue
         seen.add(sid)
         listings.append(_to_listing(stock, make, model, city))
+    total = search.get("totalCount")
+    if stocks and not listings and elsewhere == len(stocks):
+        # None of this model in the city: the site fills the page with cars
+        # from elsewhere (e.g. one in Kolkata for a Ranchi search).
+        total = 0
     return SearchPage(
         listings=listings,
-        total=search.get("totalCount"),
+        total=total,
         page=search.get("pageNumber"),
         manufacturers=search.get("manufacturers") or [],
         next_url=(BASE + search["nextPageUrl"]) if search.get("nextPageUrl") else None,

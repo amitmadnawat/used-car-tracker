@@ -60,3 +60,10 @@ export function lakh(value: number): string {
 }
 
 export const SOURCE_NAME: Record<string, string> = { cars24: 'Cars24', carwale: 'CarWale', cardekho: 'CarDekho', olx: 'OLX', manual: 'Added by hand' }
+
+/** "Kokar, Ranchi": the area, with the city added when the area doesn't already name it. */
+export function place(l: { area: string | null; city: string }): string {
+  const city = l.city || 'Bangalore'
+  if (!l.area) return city
+  return l.area.toLowerCase().includes(city.toLowerCase()) ? l.area : `${l.area}, ${city}`
+}

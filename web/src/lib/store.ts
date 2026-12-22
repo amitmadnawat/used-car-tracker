@@ -128,7 +128,7 @@ class DemoStore implements DataStore {
   }
 
   async listWatches() {
-    return this.load()?.watches ?? []
+    return (this.load()?.watches ?? []).map((w) => ({ ...w, includeNearby: w.includeNearby ?? true }))
   }
 
   async saveWatch(w: Watch) {
@@ -172,7 +172,7 @@ class DemoStore implements DataStore {
     if (!this.cache) {
       const res = await fetch(`${import.meta.env.BASE_URL}demo/listings.json`)
       const raw: Listing[] = res.ok ? await res.json() : []
-      this.cache = raw.map((l) => ({ ...l, images: l.images ?? [], details: l.details ?? {}, checkedAt: l.checkedAt ?? null, groupId: l.groupId ?? null }))
+      this.cache = raw.map((l) => ({ ...l, images: l.images ?? [], details: l.details ?? {}, checkedAt: l.checkedAt ?? null, groupId: l.groupId ?? null, city: l.city || 'Bangalore' }))
     }
     return this.cache
   }
@@ -231,6 +231,7 @@ function watchToRow(w: Watch, userId: string) {
     active: w.active,
     priority: w.priority,
     city: w.city,
+    include_nearby: w.includeNearby,
     make: w.make,
     model: w.model,
     variants: w.variants,
@@ -258,6 +259,7 @@ function rowToWatch(r: any): Watch {
     active: r.active,
     priority: r.priority,
     city: r.city,
+    includeNearby: r.include_nearby ?? true,
     make: r.make,
     model: r.model,
     variants: r.variants ?? [],
@@ -284,6 +286,7 @@ function rowToListing(r: any, history: PricePoint[]): Listing {
     id: r.id,
     source: r.source,
     sourceId: r.source_id,
+    city: r.city ?? '',
     url: r.url,
     make: r.make,
     model: r.model,
