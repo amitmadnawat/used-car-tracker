@@ -3,7 +3,9 @@
 // allow only a few WebGL contexts, and this page shows more than 25 scenes.
 
 import * as THREE from 'three'
-import { environment } from './light'
+import type { SceneClock } from './clock'
+import { EXPOSURE, TONE, environment, photos } from './light'
+import { Pace, pixelRatio } from './pace'
 import { getPaint } from './paint'
 import type { Scene } from './scenes'
 import { World, type Light } from './world'
@@ -12,14 +14,18 @@ export interface View {
   canvas: HTMLCanvasElement
   id: string
   scene: Scene
-  /** Current scene time, 0–1. */
-  t: () => number
+  clock: SceneClock
   dark: () => boolean
-  /** Small looping cards run at half rate. */
+  /** Looping cards share their turns when several are on screen. */
   small: boolean
   visible: boolean
-  /** About to scroll into view: get its world ready ahead of time. */
+  /** How much of it is on screen, 0–1. */
+  share: number
+  /** Coming up soon: get its world ready ahead of time. */
   near: boolean
+  /** Size on the page, in CSS pixels. */
+  w: number
+  h: number
 }
 
 const phone = () => window.matchMedia('(pointer: coarse)').matches
@@ -27,7 +33,7 @@ const phone = () => window.matchMedia('(pointer: coarse)').matches
 /** Detail levels, picked once from the device. */
 export const quality = () => {
   const p = phone()
-  return { phone: p, shadows: true, detail: p ? 0.5 : 0.7, shadowSize: p ? 1024 : 2048, dpr: Math.min(window.devicePixelRatio || 1, 2) }
+  return { phone: p, shadows: true, detail: p ? 0.5 : 0.7, shadowSize: p ? 1024 : 2048 }
 }
 
 export const webgl = (() => {
@@ -47,30 +53,42 @@ export const webgl = (() => {
   }
 })()
 
+/** How many built worlds to keep, so going back up the page is instant. */
+const KEEP = 12
+
+interface Slot {
+  world: World
+  /** Shaders compiled and models uploaded: drawing it no longer stalls. */
+  ready: boolean
+}
+
 class Engine {
   private r: THREE.WebGLRenderer
   private views = new Set<View>()
-  private worlds = new Map<string, World>()
+  private slots = new Map<string, Slot>()
   private envs = new Map<Light, THREE.Texture>()
   private raf = 0
   private n = 0
   private q = quality()
-  /** Lowered automatically if the device can't keep up. */
-  private scale = 1
-  private slow = 0
-  private last = 0
+  private pace = new Pace()
+  private building = false
+  /** Every world borrows this one shadow picture; it is redrawn each time anyway. */
+  private shadow: THREE.WebGLRenderTarget | null = null
 
   constructor() {
-    this.r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
+    this.r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', stencil: false })
     this.r.setPixelRatio(1)
     this.r.setSize(16, 16, false)
-    this.r.toneMapping = THREE.ACESFilmicToneMapping
+    this.r.toneMapping = TONE
     this.r.shadowMap.enabled = this.q.shadows
     this.r.shadowMap.type = THREE.PCFShadowMap
     this.r.setScissorTest(true)
+    // Checking every shader for errors makes the browser wait for each one.
+    this.r.debug.checkShaderErrors = import.meta.env.DEV
   }
 
   add(v: View) {
+    v.clock.waiting = !v.canvas.classList.contains('live')
     this.views.add(v)
     if (!this.raf) this.raf = requestAnimationFrame(this.loop)
     return () => {
@@ -82,52 +100,96 @@ class Engine {
     }
   }
 
-  private world(v: View) {
-    let w = this.worlds.get(v.id)
-    if (w) this.worlds.delete(v.id)
-    else w = new World(v.id, v.scene, getPaint(), this.q)
-    // Most recently used last; drop the oldest so memory stays flat.
-    this.worlds.set(v.id, w)
-    if (this.worlds.size > 9) {
-      const [k, old] = this.worlds.entries().next().value!
-      old.dispose()
-      this.worlds.delete(k)
+  /** The world this view needs next: one on screen first, then the closest below or above. */
+  private upcoming() {
+    const all = [...this.views]
+    const missing = (v: View) => !this.slots.has(v.id)
+    const now = all.find((v) => v.visible && missing(v))
+    if (now) return now
+    const here = all.findIndex((v) => v.visible)
+    return all
+      .map((v, i) => ({ v, far: i >= here ? i - here : (here - i) * 1.5 }))
+      .filter(({ v }) => v.near && missing(v))
+      .sort((a, b) => a.far - b.far)[0]?.v
+  }
+
+  private mode = (v: View): Light => (v.scene.night ? 'night' : v.scene.dusk || v.dark() ? 'dusk' : 'day')
+
+  private light(world: World, mode: Light) {
+    if (!this.envs.has(mode)) {
+      this.r.setScissorTest(false)
+      this.envs.set(mode, environment(this.r, mode))
+      this.r.setScissorTest(true)
     }
-    return w
+    world.setLight(mode, this.envs.get(mode)!)
+  }
+
+  /** Builds a world and compiles its shaders in the background, before it is needed. */
+  private async build(v: View) {
+    this.building = true
+    try {
+      await photos // the lighting pictures
+      const world = new World(v.id, v.scene, getPaint(), this.q)
+      const slot = { world, ready: false }
+      this.slots.set(v.id, slot)
+      this.trim()
+      this.light(world, this.mode(v))
+      world.shareShadow(this.shadow)
+      world.update(0, 0, 1.4)
+      await this.r.compileAsync(world.scene, world.camera)
+      // One tiny drawing uploads the models and textures.
+      this.r.setViewport(0, 0, 8, 8)
+      this.r.setScissor(0, 0, 8, 8)
+      this.r.render(world.scene, world.camera)
+      this.shadow = world.shadowMap() ?? this.shadow
+      slot.ready = true
+    } finally {
+      this.building = false
+    }
+  }
+
+  /** Drops the worlds unused for longest, so memory stays flat. */
+  private trim() {
+    const inUse = new Set([...this.views].filter((v) => v.visible).map((v) => v.id))
+    for (const [k, s] of this.slots) {
+      if (this.slots.size <= KEEP) return
+      if (inUse.has(k) || !s.ready) continue
+      s.world.dispose()
+      this.slots.delete(k)
+    }
   }
 
   private loop = (now: number) => {
     this.raf = requestAnimationFrame(this.loop)
+    if (!this.pace.tick(now)) return
     this.n++
-    const seen = [...this.views].filter((v) => v.visible)
-    // Build one upcoming world at a time, before it is needed, so scrolling doesn't stutter.
-    if (this.n % 6 === 0) {
-      const next = [...this.views].find((v) => v.near && !v.visible && !this.worlds.has(v.id))
-      if (next) this.draw(next, now / 1000)
+    if (!this.building) {
+      const next = this.upcoming()
+      if (next) void this.build(next)
     }
-    if (!seen.length) {
-      this.last = 0
-      return
+    const seen = [...this.views].filter((v) => v.visible && this.slots.get(v.id)?.ready).sort((a, b) => b.share - a.share)
+    if (!seen.length) return
+    // The main picture every time; anything else on screen takes turns.
+    if (seen[0].small) {
+      this.draw(seen[(this.n * 2) % seen.length], now)
+      if (seen.length > 1) this.draw(seen[(this.n * 2 + 1) % seen.length], now)
+    } else {
+      this.draw(seen[0], now)
+      if (seen.length > 1) this.draw(seen[1 + (this.n % (seen.length - 1))], now)
     }
-    if (this.last) {
-      const ms = now - this.last
-      this.slow = ms < 200 ? this.slow * 0.95 + ms * 0.05 : this.slow
-      if (this.slow > 30 && this.scale > 0.55) {
-        this.scale *= 0.85
-        this.slow = 18
-      }
-    }
-    this.last = now
-    seen.forEach((v, i) => {
-      if (v.small && (this.n + i) % 2) return
-      this.draw(v, now / 1000)
-    })
+    this.pace.measure(now)
   }
 
-  draw(v: View, time: number) {
-    const k = this.q.dpr * (v.small ? 0.85 : 1) * this.scale
-    const w = Math.round(v.canvas.clientWidth * k)
-    const h = Math.round(v.canvas.clientHeight * k)
+  draw(v: View, now: number) {
+    const slot = this.slots.get(v.id)
+    if (!slot?.ready) return
+    // Most recently used last.
+    this.slots.delete(v.id)
+    this.slots.set(v.id, slot)
+    const world = slot.world
+    const k = pixelRatio(v.w, v.h, this.q.phone) * this.pace.scale
+    const w = Math.round(v.w * k)
+    const h = Math.round(v.h * k)
     if (w < 8 || h < 8) return
     if (v.canvas.width !== w || v.canvas.height !== h) {
       v.canvas.width = w
@@ -135,22 +197,18 @@ class Engine {
     }
     const buf = this.r.domElement
     if (buf.width < w || buf.height < h) this.r.setSize(Math.max(buf.width, w), Math.max(buf.height, h), false)
-    const mode: Light = v.scene.night ? 'night' : v.scene.dusk || v.dark() ? 'dusk' : 'day'
-    if (!this.envs.has(mode)) {
-      this.r.setScissorTest(false)
-      this.envs.set(mode, environment(this.r, mode))
-      this.r.setScissorTest(true)
-    }
-    const world = this.world(v)
-    world.setLight(mode, this.envs.get(mode)!)
+    const mode = this.mode(v)
+    this.light(world, mode)
     world.setPaint(getPaint())
-    world.update(Math.min(1, Math.max(0, v.t())), time, w / h)
-    this.r.toneMappingExposure = mode === 'day' ? 0.92 : 1.1
+    world.update(v.clock.t(now), now / 1000, w / h)
+    this.r.toneMappingExposure = EXPOSURE[mode]
     this.r.setViewport(0, 0, w, h)
     this.r.setScissor(0, 0, w, h)
     this.r.render(world.scene, world.camera)
     const g = v.canvas.getContext('2d')!
     g.drawImage(buf, 0, buf.height - h, w, h, 0, 0, w, h)
+    v.canvas.classList.add('live')
+    v.clock.waiting = false
 
     // Picture-in-picture: what the car's own cameras see.
     const p = world.pip
@@ -189,6 +247,13 @@ class Engine {
       g.textBaseline = 'middle'
       g.fillText(p.label, x + s / 2, ly + 9.5 * k)
       g.restore()
+    }
+    const veil = v.clock.veil()
+    if (veil > 0) {
+      g.globalAlpha = veil
+      g.fillStyle = v.dark() ? '#070a10' : '#e9eef6'
+      g.fillRect(0, 0, w, h)
+      g.globalAlpha = 1
     }
   }
 }

@@ -1,51 +1,51 @@
 // The non-ADAS parts of the showcase: gearboxes, what the (A) trim adds,
 // the HTX cabin, and why all this matters in Bangalore traffic.
 
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { SceneClock, useSceneTime } from './clock'
 import { Hud } from './Scenario'
 import { Scene3D } from './Scene3D'
 import { byId } from './features'
 import { SCENES, type Scene } from './scenes'
-import { reducedMotion, scrollToId, useProgress } from './scroll'
+import { reducedMotion, scrollToId, useScrollFrame } from './scroll'
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 
-/** Plays a scene on a loop while it is on screen (for cards). */
+/** A looping scene inside a card. */
+function LoopScene({ id, scene, ms = 9000, hud = false }: { id: string; scene: Scene; ms?: number; hud?: boolean }) {
+  const clock = useMemo(() => new SceneClock(ms), [ms])
+  const [shown, setShown] = useState(false)
+  return (
+    <div className="loop">
+      <Scene3D id={id} scene={scene} clock={clock} small onVisible={setShown} />
+      {hud && <LoopHud scene={scene} clock={clock} active={shown} />}
+    </div>
+  )
+}
+
+function LoopHud({ scene, clock, active }: { scene: Scene; clock: SceneClock; active: boolean }) {
+  return <Hud scene={scene} t={useSceneTime(clock, active)} />
+}
+
+/** 0 → 1 over and over while the element is on screen, about 20 times a second. */
 function useLoop(ms: number) {
   const ref = useRef<HTMLDivElement>(null)
   const [t, setT] = useState(0.5)
   useEffect(() => {
-    if (reducedMotion()) return
-    let raf = 0
-    let vis = false
-    const io = new IntersectionObserver(([e]) => (vis = e.isIntersecting))
-    if (ref.current) io.observe(ref.current)
+    if (reducedMotion() || !ref.current) return
+    let id = 0
     const start = performance.now()
-    const go = (now: number) => {
-      raf = requestAnimationFrame(go)
-      if (vis) setT(((now - start) % ms) / ms)
-    }
-    raf = requestAnimationFrame(go)
+    const io = new IntersectionObserver(([e]) => {
+      window.clearInterval(id)
+      if (e.isIntersecting) id = window.setInterval(() => setT(((performance.now() - start) % ms) / ms), 50)
+    })
+    io.observe(ref.current)
     return () => {
-      cancelAnimationFrame(raf)
+      window.clearInterval(id)
       io.disconnect()
     }
   }, [ms])
   return { ref, t }
-}
-
-function LoopScene({ id, scene, ms = 9000, hud = false }: { id: string; scene: Scene; ms?: number; hud?: boolean }) {
-  const { ref, t } = useLoop(ms)
-  const time = useRef(0.5)
-  useEffect(() => {
-    time.current = t
-  }, [t])
-  return (
-    <div className="loop" ref={ref}>
-      <Scene3D id={id} scene={scene} time={time} small />
-      {hud && <Hud scene={scene} t={t} />}
-    </div>
-  )
 }
 
 // ----------------------------------------------------------------- powertrain
@@ -100,7 +100,7 @@ const ENGINES = [
   },
 ]
 
-export function Powertrain() {
+export const Powertrain = memo(function Powertrain() {
   const ref = useRef<HTMLElement>(null)
   const [pick, setPick] = useState(0)
   const e = ENGINES[pick]
@@ -172,7 +172,7 @@ export function Powertrain() {
       </div>
     </section>
   )
-}
+})
 
 // ----------------------------------------------------------------- the (A) extras
 
@@ -190,7 +190,7 @@ const SIDE_SENSORS: Scene = {
   stepAt: [0.3, 0.6],
 }
 
-export function OnlyA() {
+export const OnlyA = memo(function OnlyA() {
   return (
     <section className="only-a" id="only-a">
       <div className="only-head rv">
@@ -241,7 +241,7 @@ export function OnlyA() {
       </div>
     </section>
   )
-}
+})
 
 /** The 12.3″ cluster, drawn live: speed sweep, lanes, the car ahead, a warning. */
 function Cluster() {
@@ -316,16 +316,25 @@ const CABIN = [
   { icon: '▤', title: '60:40 rear seat with recline', text: 'Comfortable for the family, folds for luggage.' },
 ]
 
-export function Interior() {
+export const Interior = memo(function Interior() {
   const ref = useRef<HTMLElement>(null)
-  const p = useProgress(ref, 0.003)
+  const cabin = useRef<HTMLDivElement>(null)
   const [hue, setHue] = useState(36)
   const color = AMBIENT[hue]
-  const zoom = 1 + clamp(p * 1.4) * 0.18
+  // The layers of the drawing move at different speeds, which gives it depth.
+  useScrollFrame(ref, (p) => {
+    const el = cabin.current
+    if (!el) return
+    el.style.transform = `scale(${1 + clamp(p * 1.4) * 0.18})`
+    const move = (name: string, v: string) => el.querySelector(`[data-layer="${name}"]`)?.setAttribute('transform', v)
+    move('skyline', `translate(${-p * 160} ${p * 30})`)
+    move('dash', `translate(0 ${(0.5 - p) * 20})`)
+    move('wheel', `translate(${330 + (0.5 - p) * 30} ${520 + (0.5 - p) * 60}) rotate(${Math.sin(p * 6) * 8})`)
+  })
   return (
     <section ref={ref} className="interior" id="interior" style={{ ['--amb' as string]: color }}>
       <div className="interior-sticky">
-        <div className="cabin" style={{ transform: `scale(${zoom})` }}>
+        <div className="cabin" ref={cabin}>
           <svg viewBox="0 0 1200 640" className="cabin-svg" preserveAspectRatio="xMidYMid slice">
             <defs>
               <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
@@ -346,7 +355,7 @@ export function Interior() {
             </defs>
             {/* View through the windscreen: a Bangalore skyline that drifts as you scroll. */}
             <rect width="1200" height="640" fill="url(#sky)" />
-            <g transform={`translate(${-p * 160} ${p * 30})`} className="skyline">
+            <g data-layer="skyline" className="skyline">
               {Array.from({ length: 26 }, (_, i) => {
                 const h = 60 + ((i * 53) % 110)
                 return <rect key={i} x={i * 60 - 40} y={300 - h} width={46 + ((i * 7) % 20)} height={h} />
@@ -358,7 +367,7 @@ export function Interior() {
             <path d="M0 0 H1200 V120 Q600 40 0 120 Z" fill="#0d0c0b" />
             <path d="M0 0 L140 0 L40 420 L0 420 Z M1200 0 L1060 0 L1160 420 L1200 420 Z" fill="#100f0e" />
             {/* Dashboard with ambient strip */}
-            <g transform={`translate(0 ${(0.5 - p) * 20})`}>
+            <g data-layer="dash">
               <path d="M0 330 Q600 250 1200 330 L1200 640 L0 640 Z" fill="url(#dash)" />
               <path d="M40 400 Q600 330 1160 400" stroke="var(--amb)" strokeWidth="5" fill="none" filter="url(#glow)" />
               <path d="M40 400 Q600 330 1160 400" stroke="var(--amb)" strokeWidth="2.5" fill="none" />
@@ -391,7 +400,7 @@ export function Interior() {
               <text x="600" y="526" textAnchor="middle" fill="var(--amb)" fontSize="12">⚡ charging</text>
             </g>
             {/* Steering wheel: D-cut, moves faster for parallax */}
-            <g transform={`translate(${330 + (0.5 - p) * 30} ${520 + (0.5 - p) * 60}) rotate(${Math.sin(p * 6) * 8})`}>
+            <g data-layer="wheel" transform="translate(345 550)">
               <path d="M-150 0 A150 150 0 0 1 150 0 L140 70 Q0 110 -140 70 Z" fill="none" stroke="#34302c" strokeWidth="30" />
               <path d="M-140 20 Q0 60 140 20" stroke="#3d3833" strokeWidth="26" fill="none" />
               <path d="M-150 0 A150 150 0 0 1 150 0" fill="none" stroke="#ffffff" strokeOpacity="0.12" strokeWidth="3" transform="translate(0 -12)" />
@@ -420,7 +429,7 @@ export function Interior() {
       </div>
     </section>
   )
-}
+})
 
 // ----------------------------------------------------------------- Bangalore
 
@@ -443,9 +452,14 @@ const STORIES = [
   { scene: 'hba', title: 'Weekend highway runs', text: 'Mysuru expressway, NICE road, a night drive back. Lane following, auto high beam and the break reminder earn their keep.', tags: ['lfa', 'hba', 'daw'] },
 ]
 
-export function Bangalore() {
+export const Bangalore = memo(function Bangalore() {
   const ref = useRef<HTMLElement>(null)
-  const p = useProgress(ref, 0.002)
+  const track = useRef<HTMLDivElement>(null)
+  const bar = useRef<HTMLSpanElement>(null)
+  useScrollFrame(ref, (p) => {
+    if (track.current) track.current.style.transform = `translate3d(calc(${-p} * (100% - 100vw + 8vw)), 0, 0)`
+    if (bar.current) bar.current.style.transform = `scaleX(${p})`
+  })
   // Tag tooltip. It is drawn outside the sideways-moving track (which would clip
   // it and shift fixed positioning), placed above the hovered tag.
   const [tip, setTip] = useState<(TagInfo & { x: number; y: number }) | null>(null)
@@ -470,7 +484,7 @@ export function Bangalore() {
             Built for <em>Bengaluru</em> chaos.
           </h2>
         </div>
-        <div className="blr-track" style={{ transform: `translateX(calc(${-p} * (100% - 100vw + 8vw)))` }}>
+        <div className="blr-track" ref={track}>
           {STORIES.map((s, i) => (
             <article key={s.title} className="blr-card" style={{ ['--i' as string]: i }}>
               <LoopScene id={s.scene} scene={SCENES[s.scene]} ms={9000 + i * 500} hud />
@@ -491,7 +505,7 @@ export function Bangalore() {
                         onBlur={() => setTip(null)}
                         onClick={() => {
                           setTip(null)
-                          scrollToId(t.target, t.target === 'only-a' ? 0 : 0.08)
+                          scrollToId(t.target)
                         }}
                       >
                         {t.code}
@@ -524,9 +538,9 @@ export function Bangalore() {
           </div>
         )}
         <div className="blr-progress">
-          <span style={{ transform: `scaleX(${p})` }} />
+          <span ref={bar} />
         </div>
       </div>
     </section>
   )
-}
+})

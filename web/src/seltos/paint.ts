@@ -20,7 +20,7 @@ export interface Paint {
 
 export const PAINTS: Paint[] = [
   { id: 'morning-haze', name: 'Morning Haze', swatch: '#a4b1ae', base: '#aebdb6', flop: '#6f827c', metalness: 0.5, flake: 0.55 },
-  { id: 'gravity-gray', name: 'Gravity Gray', swatch: '#42474c', base: '#474b4f', flop: '#1d2125', metalness: 0.68, flake: 0.8 },
+  { id: 'gravity-gray', name: 'Gravity Gray', swatch: '#42474c', base: '#555b60', flop: '#1f2428', metalness: 0.62, flake: 0.8 },
   { id: 'glacier-white', name: 'Glacier White Pearl', swatch: '#eceded', base: '#eef0f0', flop: '#c9d2d8', metalness: 0.12, flake: 0.35 },
   { id: 'aurora-black', name: 'Aurora Black Pearl', swatch: '#141517', base: '#0c0d10', flop: '#050609', metalness: 0.5, flake: 0.7 },
   { id: 'magma-red', name: 'Magma Red', swatch: '#7c1d22', base: '#8d1319', flop: '#3a0407', metalness: 0.55, flake: 0.6 },

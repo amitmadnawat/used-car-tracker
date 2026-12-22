@@ -2,7 +2,7 @@
 // feature labelled by a line to the sensor that powers it. Click a label to
 // jump to that feature's section. Drag the car to spin it yourself.
 
-import { useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { ANCHORS, buildSeltos } from './carModel'
 import { quality, webgl } from './engine'
@@ -11,25 +11,44 @@ import { contact } from './fx'
 import { getPaint, usePaint, type Paint } from './paint'
 import { PaintPicker } from './PaintPicker'
 import { makeStage } from './stage'
-import { reducedMotion, scrollToId, useProgress, useProgressRef } from './scroll'
+import { reducedMotion, scrollToId, useScrollFrame } from './scroll'
 
 const LEFT = numbered.filter((f) => f.category === 'daily')
 const RIGHT = numbered.filter((f) => f.category !== 'daily')
 
-export function Hero({ dark }: { dark: boolean }) {
+export const Hero = memo(function Hero({ dark }: { dark: boolean }) {
   const section = useRef<HTMLElement>(null)
   const stageEl = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const svg = useRef<SVGSVGElement>(null)
-  const progress = useProgressRef(section)
-  const p = useProgress(section, 0.004)
+  const progress = useRef(0)
   const paint = usePaint()
-  const [hover, setHover] = useState<string | null>(null)
   const api = useRef<{ setPaint: (p: Paint) => void; setTheme: (d: boolean) => void } | null>(null)
-  const hoverRef = useRef<string | null>(null)
-  useEffect(() => {
-    hoverRef.current = hover
-  }, [hover])
+  const hover = useRef<string | null>(null)
+  const setHover = useCallback((id: string | null) => {
+    hover.current = id
+  }, [])
+
+  // The words, labels and numbers slide and fade as you scroll.
+  useScrollFrame(section, (p) => {
+    progress.current = p
+    const box = stageEl.current
+    if (!box) return
+    const intro = Math.min(1, p / 0.35)
+    const outro = Math.max(0, (p - 0.45) / 0.4)
+    const set = (cls: string, opacity: number, transform?: string) =>
+      box.querySelectorAll<HTMLElement>(cls).forEach((el) => {
+        el.style.opacity = String(Math.max(0, Math.min(1, opacity)))
+        if (transform !== undefined) el.style.transform = transform
+        el.style.visibility = opacity <= 0 ? 'hidden' : ''
+      })
+    set('.hero-word', 1, `translate3d(${-p * 18}%, ${p * 30}vh, 0) scale(${1 + p * 0.4})`)
+    set('.hero-copy', 1 - intro * 1.4, `translate3d(0, ${-intro * 60}px, 0)`)
+    set('.hero-lines', 1 - outro * 1.6)
+    set('.hero-col', 1 - outro * 1.6)
+    set('.hero-stats', outro, `translate3d(0, ${(1 - Math.min(1, outro)) * 60}px, 0)`)
+    set('.scroll-hint', 1 - intro * 2)
+  })
 
   useEffect(() => {
     if (!webgl()) return // very old browser: the page still works, without the 3D car
@@ -42,12 +61,45 @@ export function Hero({ dark }: { dark: boolean }) {
     holder.add(car)
     holder.add(shadow)
     stage.scene.add(holder)
+    // A lighter copy of the car is what the floor mirrors.
+    const twin = buildSeltos(getPaint(), { detail: 0.35 })
+    stage.mirrorOnly(twin.car)
+    holder.add(twin.car)
     const setTheme = (d: boolean) => {
       stage.setTheme(d)
-      seltos.setLights({ head: d ? 0.9 : 0.35 })
+      for (const c of [seltos, twin]) c.setLights({ head: d ? 0.9 : 0.35 })
     }
-    api.current = { setPaint: paintCar, setTheme }
+    const setPaint = (p: Paint) => {
+      paintCar(p)
+      twin.setPaint(p)
+    }
+    api.current = { setPaint, setTheme }
     setTheme(dark)
+
+    // Where each label's line starts. Noted once and after a resize, not on every frame.
+    let W = 1
+    let H = 1
+    const starts = new Map<string, { x: number; y: number; left: boolean } | null>()
+    const note = () => {
+      const box = stageEl.current
+      if (!box) return
+      const b = box.getBoundingClientRect()
+      W = b.width
+      H = b.height
+      for (const f of numbered) {
+        const el = box.querySelector<HTMLElement>(`[data-label="${f.id}"]`)
+        const left = f.category === 'daily'
+        const q = el && el.offsetParent !== null ? el.getBoundingClientRect() : null
+        starts.set(f.id, q ? { x: (left ? q.right : q.left) - b.left, y: q.top + q.height / 2 - b.top, left } : null)
+      }
+    }
+    note()
+    const watch = new ResizeObserver(note)
+    watch.observe(stageEl.current!)
+    void document.fonts?.ready.then(note)
+    const paths = [...svg.current!.querySelectorAll<SVGPathElement>('path[data-f]')].map((path) => ({ path, f: numbered.find((x) => x.id === path.dataset.f)! }))
+    const dots = [...svg.current!.querySelectorAll<SVGGElement>('g[data-a]')]
+    const to = new THREE.Vector3()
 
     // Drag to spin, with a little inertia.
     let yaw = 0.9 // start with a three-quarter side view
@@ -76,7 +128,7 @@ export function Hero({ dark }: { dark: boolean }) {
     const tmp = new THREE.Vector3()
     const nrm = new THREE.Vector3()
     const camPos = new THREE.Vector3()
-    stage.onFrame((time, dt) => {
+    stage.onFrame((_, dt) => {
       const sp = progress.current
       if (!dragging) {
         spin *= 0.94
@@ -84,8 +136,8 @@ export function Hero({ dark }: { dark: boolean }) {
       }
       holder.rotation.y = yaw + sp * Math.PI * 0.9
       // Camera glides closer and lower as you scroll.
-      const vw = el.clientWidth
-      const vh = el.clientHeight
+      const vw = W
+      const vh = H
       const flat = vh <= 520 && vw > vh // a phone held sideways
       const narrow = vw < 900 && !flat
       // Tall phone screens see less width, so pull the camera back until the car fits.
@@ -103,47 +155,37 @@ export function Hero({ dark }: { dark: boolean }) {
       camPos.copy(stage.camera.position)
 
       // Project every sensor anchor and redraw the label lines.
-      const s = svg.current
-      const box = stageEl.current
-      if (!s || !box) return
-      const W = box.clientWidth
-      const H = box.clientHeight
-      const boxRect = box.getBoundingClientRect()
+      if (sp > 0.85) return // the lines have faded out by now
       const pts = {} as Record<AnchorId, { x: number; y: number; vis: number }>
       for (const id of Object.keys(ANCHORS) as AnchorId[]) {
         const a = ANCHORS[id]
         tmp.copy(a.pos).applyMatrix4(holder.matrixWorld)
         nrm.copy(a.normal).applyQuaternion(holder.quaternion).normalize()
-        const facing = nrm.dot(camPos.clone().sub(tmp).normalize())
-        const v = tmp.clone().project(stage.camera)
+        const facing = nrm.dot(to.copy(camPos).sub(tmp).normalize())
+        const v = tmp.project(stage.camera)
         pts[id] = { x: ((v.x + 1) / 2) * W, y: ((1 - v.y) / 2) * H, vis: facing > -0.05 ? 1 : 0.18 }
       }
-      s.querySelectorAll<SVGPathElement>('path[data-f]').forEach((path) => {
-        const f = numbered.find((x) => x.id === path.dataset.f)!
-        const label = box.querySelector<HTMLElement>(`[data-label="${f.id}"]`)
+      for (const { path, f } of paths) {
+        const at = starts.get(f.id)
         const a = pts[f.anchor]
-        if (!label || label.offsetParent === null) {
+        if (!at) {
           path.setAttribute('d', '')
-          return
+          continue
         }
-        const lr = label.getBoundingClientRect()
-        const left = f.category === 'daily'
-        const lx = (left ? lr.right : lr.left) - boxRect.left
-        const ly = lr.top + lr.height / 2 - boxRect.top
-        const elbow = lx + (left ? 26 : -26)
-        path.setAttribute('d', `M${lx} ${ly} H${elbow} L${a.x} ${a.y}`)
-        const hot = hoverRef.current === f.id
-        path.style.opacity = String(hoverRef.current ? (hot ? 1 : 0.08) : a.vis * 0.75)
+        const hot = hover.current === f.id
+        path.setAttribute('d', `M${at.x.toFixed(1)} ${at.y.toFixed(1)} H${(at.x + (at.left ? 26 : -26)).toFixed(1)} L${a.x.toFixed(1)} ${a.y.toFixed(1)}`)
+        path.style.opacity = String(hover.current ? (hot ? 1 : 0.08) : a.vis * 0.75)
         path.classList.toggle('hot', hot)
-      })
-      s.querySelectorAll<SVGGElement>('g[data-a]').forEach((g) => {
+      }
+      for (const g of dots) {
         const a = pts[g.dataset.a as AnchorId]
-        g.setAttribute('transform', `translate(${a.x} ${a.y})`)
+        g.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`)
         g.style.opacity = String(a.vis)
-      })
-      void time
+      }
     })
+    void stage.start()
     return () => {
+      watch.disconnect()
       el.removeEventListener('pointerdown', down)
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerup', up)
@@ -157,20 +199,18 @@ export function Hero({ dark }: { dark: boolean }) {
   useEffect(() => api.current?.setPaint(paint), [paint])
   useEffect(() => api.current?.setTheme(dark), [dark])
 
-  const intro = Math.min(1, p / 0.35)
-  const outro = Math.max(0, (p - 0.5) / 0.4)
   const anchorsUsed = [...new Set(numbered.map((f) => f.anchor))]
 
   return (
-    <section ref={section} className="hero" id="top" style={{ ['--p' as string]: p }}>
+    <section ref={section} className="hero" id="top">
       <div className="hero-sticky" ref={stageEl}>
         <div className="hero-aurora" aria-hidden="true" />
-        <div className="hero-word" aria-hidden="true" style={{ transform: `translate3d(${-p * 18}%, ${p * 30}vh, 0) scale(${1 + p * 0.4})` }}>
+        <div className="hero-word" aria-hidden="true">
           SELTOS
         </div>
         <canvas ref={canvas} className="hero-canvas" aria-label="3D model of the Kia Seltos. Drag to rotate." />
 
-        <svg ref={svg} className="hero-lines" style={{ opacity: 1 - outro * 1.6 }}>
+        <svg ref={svg} className="hero-lines">
           {numbered.map((f) => (
             <path key={f.id} data-f={f.id} className={`ln ${f.category}`} />
           ))}
@@ -182,7 +222,7 @@ export function Hero({ dark }: { dark: boolean }) {
           ))}
         </svg>
 
-        <div className="hero-copy" style={{ opacity: 1 - intro * 1.4, transform: `translateY(${-intro * 60}px)` }}>
+        <div className="hero-copy">
           <span className="eyebrow">2026 Kia Seltos · HTX(A) · IVT &amp; Turbo DCT</span>
           <h1>
             21 ways it <em>watches</em> your back.
@@ -190,7 +230,7 @@ export function Hero({ dark }: { dark: boolean }) {
           <p>Level 2 ADAS, a 360° camera and a cockpit of screens, explained for Bangalore traffic. Pick a feature to dive in, or drag the car to spin it.</p>
         </div>
 
-        <div className="hero-col left" style={{ opacity: 1 - outro * 1.6 }}>
+        <div className="hero-col left">
           <h3>
             <i className="dot daily" /> {CATEGORIES.daily.title}
           </h3>
@@ -198,7 +238,7 @@ export function Hero({ dark }: { dark: boolean }) {
             <Label key={f.id} f={f} setHover={setHover} />
           ))}
         </div>
-        <div className="hero-col right" style={{ opacity: 1 - outro * 1.6 }}>
+        <div className="hero-col right">
           <h3>
             <i className="dot sometimes" /> {CATEGORIES.sometimes.title}
           </h3>
@@ -213,7 +253,7 @@ export function Hero({ dark }: { dark: boolean }) {
           ))}
         </div>
 
-        <div className="hero-stats" style={{ opacity: outro, transform: `translateY(${(1 - outro) * 60}px)` }}>
+        <div className="hero-stats">
           <div>
             <b>21</b>
             <span>ADAS features</span>
@@ -241,14 +281,14 @@ export function Hero({ dark }: { dark: boolean }) {
             </button>
           ))}
         </div>
-        <div className="scroll-hint" style={{ opacity: 1 - intro * 2 }}>
+        <div className="scroll-hint">
           <span />
           Scroll
         </div>
       </div>
     </section>
   )
-}
+})
 
 function Label({ f, setHover }: { f: (typeof numbered)[number]; setHover: (id: string | null) => void }) {
   return (

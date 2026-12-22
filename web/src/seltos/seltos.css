@@ -144,35 +144,24 @@ body {
 /* Film grain on top of everything for a cinematic feel. */
 .grain {
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
 }
 .light .grain {
   opacity: 0.035;
 }
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-1%, 3%); }
-  80% { transform: translate(3%, 1%); }
-}
-
 /* Entrance animation for .rv elements (class "in" added on scroll). */
 .rv {
   opacity: 0;
-  transform: translateY(50px) scale(0.98);
-  filter: blur(6px);
-  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease;
+  transform: translate3d(0, 36px, 0);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .rv.in {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 /* ---------------------------------------------------------------- nav */
@@ -200,9 +189,7 @@ body {
   padding: 8px 10px 8px 16px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 62%, transparent);
-  backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
 }
 .snav-brand {
   display: flex;
@@ -351,7 +338,7 @@ body {
 /* ---------------------------------------------------------------- hero */
 .hero {
   position: relative;
-  height: 280vh;
+  height: 190vh;
 }
 .hero-sticky {
   position: sticky;
@@ -366,7 +353,7 @@ body {
     radial-gradient(35% 30% at 30% 40%, rgba(55, 212, 255, 0.22), transparent 70%),
     radial-gradient(30% 30% at 70% 60%, rgba(124, 92, 255, 0.25), transparent 70%),
     radial-gradient(25% 25% at 55% 20%, rgba(255, 61, 129, 0.15), transparent 70%);
-  filter: blur(30px);
+  will-change: transform;
   animation: aurora 16s ease-in-out infinite alternate;
 }
 .light .hero-aurora {
@@ -389,6 +376,7 @@ body {
   color: transparent;
   -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ink) 18%, transparent);
   translate: 0 -50%;
+  will-change: transform;
   user-select: none;
   pointer-events: none;
 }
@@ -463,6 +451,7 @@ body {
   letter-spacing: -0.05em;
 }
 .hero-copy p {
+  text-wrap: balance;
   margin: 14px auto 0;
   max-width: 520px;
   color: var(--ink2);
@@ -511,8 +500,7 @@ body {
   padding: 5px 12px 5px 6px !important;
   border-radius: 999px !important;
   border: 1px solid var(--line) !important;
-  background: color-mix(in srgb, var(--bg) 55%, transparent) !important;
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent) !important;
   font-size: 12.5px;
   font-weight: 600;
   text-align: left;
@@ -567,8 +555,7 @@ body {
   padding: 16px 20px;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 50%, transparent);
-  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
   text-align: center;
 }
 .hero-stats b {
@@ -608,9 +595,7 @@ body {
   padding: 5px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 66%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
 }
 .paints button {
   display: flex;
@@ -721,7 +706,7 @@ body {
 /* ---------------------------------------------------------------- sensors */
 .sensors {
   position: relative;
-  height: 420vh;
+  height: 240vh;
 }
 .sensors-sticky {
   position: sticky;
@@ -758,8 +743,7 @@ body {
   padding: 12px 16px;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 60%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   opacity: 0.4;
   transition: opacity 0.4s, transform 0.4s, border-color 0.4s;
 }
@@ -1044,7 +1028,7 @@ body {
 /* ---------------------------------------------------------------- tier intros */
 .tier-intro {
   position: relative;
-  height: 180vh;
+  height: 125vh;
 }
 .tier-sticky {
   position: sticky;
@@ -1067,7 +1051,7 @@ body {
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 2px color-mix(in srgb, var(--tc) 55%, transparent);
-  filter: drop-shadow(0 0 30px color-mix(in srgb, var(--tc) 30%, transparent));
+  will-change: transform;
 }
 .tier-copy {
   position: relative;
@@ -1077,7 +1061,7 @@ body {
   text-align: center;
 }
 @media (max-height: 800px) and (min-width: 901px) and (min-height: 521px) {
-  .tier-copy { margin-top: -9vh; }
+  .tier-copy { margin-top: -10vh; }
 }
 .tier-copy .eyebrow {
   color: var(--tc);
@@ -1105,6 +1089,7 @@ body {
   display: flex;
   gap: 50px;
   width: max-content;
+  will-change: transform;
   font-size: 90px;
   font-weight: 900;
   white-space: nowrap;
@@ -1126,7 +1111,7 @@ body {
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   font-size: 13px;
   font-weight: 600;
   transition: border-color 0.2s, transform 0.2s;
@@ -1143,8 +1128,11 @@ body {
 /* ---------------------------------------------------------------- feature folds */
 .fold {
   position: relative;
-  height: 260vh;
   --tc: var(--daily);
+}
+/* Looping scenes need one screen each; scroll-driven ones a little travel. */
+.fold.play-scroll {
+  height: 170vh;
 }
 .fold.sometimes { --tc: var(--sometimes); }
 .fold.rarely { --tc: var(--rarely); }
@@ -1182,6 +1170,19 @@ body {
 .fold-text {
   position: relative;
   z-index: 2;
+}
+.fold-text > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.6s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.fold-text > :nth-child(2) { transition-delay: 0.05s; }
+.fold-text > :nth-child(3) { transition-delay: 0.1s; }
+.fold-text > :nth-child(4) { transition-delay: 0.15s; }
+.fold-text > :nth-child(n + 5) { transition-delay: 0.2s; }
+.fold.seen .fold-text > * {
+  opacity: 1;
+  transform: none;
 }
 .fold-meta {
   display: flex;
@@ -1244,7 +1245,6 @@ body {
   border-radius: 18px;
   border: 1px solid var(--line);
   background: var(--panel);
-  backdrop-filter: blur(8px);
 }
 .fold-cards h4 {
   font-size: 12px;
@@ -1298,6 +1298,17 @@ body {
   height: 100%;
   display: block;
 }
+.hero-canvas,
+.sensors-canvas,
+.scene3d {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.hero-canvas.live,
+.sensors-canvas.live,
+.scene3d.live {
+  opacity: 1;
+}
 .stage-frame .scenario {
   position: absolute;
   inset: 0;
@@ -1306,16 +1317,21 @@ body {
 }
 .stage-scan {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 220px;
   background: linear-gradient(180deg, transparent 0, rgba(55, 212, 255, 0.05) 50%, transparent 100%);
-  background-size: 100% 220px;
-  animation: scan 3.5s linear infinite;
-  mix-blend-mode: screen;
+  transform: translate3d(0, -220px, 0);
+  animation: scan 4.5s linear infinite;
+  animation-play-state: paused;
   pointer-events: none;
 }
+.fold.shown .stage-scan {
+  animation-play-state: running;
+}
 @keyframes scan {
-  from { background-position: 0 -220px; }
-  to { background-position: 0 calc(100% + 220px); }
+  to { transform: translate3d(0, 760px, 0); }
 }
 .stage-chrome {
   position: absolute;
@@ -1364,8 +1380,7 @@ body {
   padding: 10px 12px !important;
   border-radius: 14px !important;
   border: 1px solid var(--line) !important;
-  background: color-mix(in srgb, var(--bg) 70%, transparent) !important;
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent) !important;
   font-size: 13px;
   font-weight: 600;
   text-align: left;
@@ -1400,6 +1415,42 @@ body {
   color: #05060a;
 }
 
+/* Fills up while its part of the scene plays. */
+.step-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--tc);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.1s linear;
+}
+
+/* Auto-play or on scroll */
+.play-switch {
+  display: flex;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.play-switch button {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.play-switch button[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
 /* Cluster HUD over each scene */
 .hud {
   position: absolute;
@@ -1410,9 +1461,8 @@ body {
   gap: 12px;
   padding: 10px 18px 10px 10px;
   border-radius: 999px;
-  background: rgba(5, 8, 14, 0.82);
+  background: rgba(5, 8, 14, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
   color: #fff;
   z-index: 3;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
@@ -1643,7 +1693,6 @@ body {
   border-radius: 18px;
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px);
   text-shadow: none;
 }
 .amb-picker span {
@@ -1694,7 +1743,6 @@ body {
   border-radius: 22px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg2) 82%, transparent);
-  backdrop-filter: blur(16px);
 }
 .cabin-card .ic {
   display: grid;
@@ -1723,7 +1771,7 @@ body {
 /* ---------------------------------------------------------------- Bangalore */
 .blr {
   position: relative;
-  height: 500vh;
+  height: 300vh;
 }
 .blr-sticky {
   position: sticky;
@@ -1958,7 +2006,7 @@ body {
   .snav-back { padding: 7px 11px; font-size: 12px; }
   .rail { display: none; }
 
-  .hero { height: 220vh; }
+  .hero { height: 170vh; }
   .hero-col { display: none; }
   .seltos .eyebrow { font-size: 11px; letter-spacing: 0.13em; }
   .hero-copy { top: 78px; }
@@ -1992,7 +2040,7 @@ body {
     padding: 7px 12px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
@@ -2014,7 +2062,7 @@ body {
   .scroll-hint { display: none; }
   .ticker span { font-size: 20px; padding: 14px 18px; }
 
-  .sensors { height: 360vh; }
+  .sensors { height: 230vh; }
   .sensors-copy {
     left: 16px;
     right: 16px;
@@ -2039,7 +2087,7 @@ body {
   .tile.big { grid-column: auto; grid-row: span 1; }
   .cluster { padding: 18px 18px 0; }
 
-  .tier-intro { height: 150vh; }
+  .tier-intro { height: 118vh; }
   .tier-count { font-size: 60vh; }
   .tier-copy { align-self: start; margin-top: 13vh; padding: 0 16px; }
   .tier-copy h2 { font-size: 46px; margin: 10px 0 14px; }
@@ -2048,7 +2096,7 @@ body {
   .tier-list button { padding: 5px 10px; font-size: clamp(10.5px, 1.35vh, 12.5px); }
   .tier-marquee div { font-size: 54px; }
 
-  .fold { height: 240vh; }
+  .fold.play-scroll { height: 165vh; }
   .fold-sticky {
     display: flex;
     flex-direction: column;
@@ -2068,13 +2116,14 @@ body {
   .stage-3d { inset: 30px 0 22%; transform: none !important; }
   .stage-frame { border-radius: 20px; }
   .stage-chrome { left: 0; right: 0; font-size: 10px; }
+  .stage-name { display: none; }
   .hud { left: 6px; bottom: 54px; padding: 6px 12px 6px 6px; gap: 8px; }
   .hud-dial { width: 44px; height: 44px; }
   .hud-speed b { font-size: 14px; }
   .hud-text { font-size: 12.5px; }
   .hud-label { font-size: 9px; }
   .steps { left: 0; right: 0; gap: 5px; }
-  .steps button { padding: 6px 8px !important; font-size: 11px; gap: 6px; border-radius: 10px !important; line-height: 1.2; }
+  .steps button { height: 100%; padding: 6px 8px !important; font-size: 11px; gap: 6px; border-radius: 10px !important; line-height: 1.2; }
   .steps b { width: 18px; height: 18px; font-size: 10px; }
   .fold-meta { margin-bottom: 8px; gap: 5px; }
   .fold-meta span { font-size: 10.5px; padding: 3px 8px; }
@@ -2117,7 +2166,7 @@ body {
   .cabin-card h4 { font-size: 14px; }
   .cabin-card p { font-size: 12.5px; }
 
-  .blr { height: 600vh; }
+  .blr { height: 340vh; }
   .blr-head { padding: 0 16px; }
   .blr-head h2 { font-size: 40px; }
   .blr-track { padding: 0 16px; gap: 14px; }
@@ -2148,7 +2197,7 @@ body {
   .paints i { width: 20px; height: 20px; }
   .paints.compact i { width: 16px; height: 16px; }
 
-  .hero { height: 260vh; }
+  .hero { height: 180vh; }
   .hero-col { display: none; }
   .hero-word { font-size: 24vw; }
   .hero-copy {
@@ -2179,7 +2228,7 @@ body {
     padding: 6px 11px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
     font-size: 11.5px;
     font-weight: 700;
     white-space: nowrap;
@@ -2204,7 +2253,7 @@ body {
   .ticker { margin: 24px 0; }
   .ticker span { font-size: 18px; padding: 12px 16px; }
 
-  .sensors { height: 460vh; }
+  .sensors { height: 270vh; }
   .sensors-copy { top: calc(50% + 14px - var(--bars) / 2); width: 38%; }
   .sensors-copy h2 { font-size: 26px; margin: 6px 0 12px; }
   .sensors-copy ol { gap: 5px; }
@@ -2242,7 +2291,7 @@ body {
   .tile-copy p { font-size: 12.5px; }
   .adas-art span { font-size: 80px; }
 
-  .tier-intro { height: 170vh; }
+  .tier-intro { height: 125vh; }
   .tier-copy { margin-top: -20px; }
   .tier-copy h2 { font-size: clamp(34px, 11vh, 48px); margin: 8px 0; }
   .tier-copy p { font-size: 13px; line-height: 1.45; }
@@ -2251,7 +2300,7 @@ body {
   .tier-list { bottom: calc(10px + var(--bars) + var(--bottom)); width: calc(100% - 2 * var(--gx)); gap: 5px; }
   .tier-list button { padding: 4px 9px; font-size: 10.5px; }
 
-  .fold { height: 280vh; }
+  .fold.play-scroll { height: 185vh; }
   .fold-sticky {
     height: 100svh;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -2288,6 +2337,8 @@ body {
   .stage-3d { inset: 28px 0 36px; transform: none !important; }
   .stage-frame { border-radius: 18px; }
   .stage-chrome { left: 4px; right: 4px; font-size: 9.5px; }
+  .stage-name { display: none; }
+  .play-switch button { padding: 2px 9px; font-size: 10px; }
   /* Steps: numbers only, with the words for the one that is playing. */
   .steps { left: 0; right: 0; display: flex; gap: 5px; }
   .steps li.on { flex: 1; min-width: 0; }
@@ -2295,6 +2346,8 @@ body {
   .steps li:not(.on) span { display: none; }
   .steps b { width: 20px; height: 20px; font-size: 10px; }
   .hud { left: 6px; bottom: 42px; padding: 4px 11px 4px 4px; gap: 7px; }
+  /* In the feature scenes at the top, over buildings and sky: lower down it would cover the car. */
+  .fold-stage .hud { top: 34px; bottom: auto; }
   .hud-dial { width: 36px; height: 36px; }
   .hud-speed b { font-size: 12px; }
   .hud-speed span { font-size: 6px; }
@@ -2311,7 +2364,7 @@ body {
   .cabin-card h4 { font-size: 13.5px; margin-top: 9px; }
   .cabin-card p { font-size: 12px; }
 
-  .blr { height: 640vh; }
+  .blr { height: 380vh; }
   .blr-sticky { height: 100svh; justify-content: flex-start; gap: 8px; padding: 50px 0 calc(8px + var(--bottom)); }
   .blr-head { display: flex; align-items: baseline; gap: 14px; }
   .blr-head h2 { margin: 0; font-size: 22px; }
@@ -2372,6 +2425,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain, .ticker > div, .hero-aurora, .mark, .stage-scan { animation: none; }
-  .rv { transition: none; opacity: 1; transform: none; filter: none; }
+  .ticker > div, .hero-aurora, .mark, .stage-scan { animation: none; }
+  .rv, .fold-text > * { transition: none; opacity: 1; transform: none; }
 }

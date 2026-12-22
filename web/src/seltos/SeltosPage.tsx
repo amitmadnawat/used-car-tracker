@@ -8,7 +8,7 @@ import { FeatureFold, TierIntro } from './Features'
 import { CATEGORIES, numbered, type Category } from './features'
 import { Hero } from './Hero'
 import { Sensors } from './Sensors'
-import { scrollToId, subscribe, useReveal } from './scroll'
+import { scrollToId, usePageScroll, useReveal } from './scroll'
 import './seltos.css'
 
 const THEME_KEY = 'seltos-theme'
@@ -37,31 +37,14 @@ function useTheme(): [boolean, () => void] {
 export default function SeltosPage() {
   const [dark, toggle] = useTheme()
   const root = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState<string | null>(null)
-  const [bar, setBar] = useState(0)
+  const bar = useRef<HTMLDivElement>(null)
   useReveal(root)
+  usePageScroll((p) => {
+    if (bar.current) bar.current.style.transform = `scaleX(${p})`
+  })
 
   useEffect(() => {
     document.title = 'Kia Seltos 2026 HTX(A) · ADAS showcase'
-    // Which feature is on screen (for the side rail), and overall page progress.
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          const id = e.target.id.replace(/^f-/, '')
-          if (e.isIntersecting) setActive(id)
-          else setActive((a) => (a === id ? null : a))
-        }),
-      { rootMargin: '-45% 0px -45% 0px' },
-    )
-    document.querySelectorAll('.fold').forEach((f) => io.observe(f))
-    const off = subscribe(() => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setBar(max > 0 ? window.scrollY / max : 0)
-    })
-    return () => {
-      io.disconnect()
-      off()
-    }
   }, [])
 
   const tiers: Category[] = ['daily', 'sometimes', 'rarely']
@@ -69,7 +52,7 @@ export default function SeltosPage() {
   return (
     <div ref={root} className={`seltos ${dark ? 'dark' : 'light'}`}>
       <div className="grain" aria-hidden="true" />
-      <div className="topbar-progress" style={{ transform: `scaleX(${bar})` }} />
+      <div className="topbar-progress" ref={bar} />
       <nav className="snav">
         <a className="snav-brand" href="#top" onClick={(e) => (e.preventDefault(), scrollToId('top', 0))}>
           <span className="mark">
@@ -96,16 +79,7 @@ export default function SeltosPage() {
         </div>
       </nav>
 
-      <aside className="rail" aria-label="ADAS features">
-        {numbered.map((f) => (
-          <button key={f.id} className={`${f.category} ${active === f.id ? 'on' : ''}`} onClick={() => scrollToId(`f-${f.id}`)} title={f.name}>
-            <span className="tick" />
-            <span className="rail-tip">
-              {String(f.n).padStart(2, '0')} · {f.code}
-            </span>
-          </button>
-        ))}
-      </aside>
+      <Rail />
 
       <Hero dark={dark} />
 
@@ -172,5 +146,35 @@ export default function SeltosPage() {
         </div>
       </footer>
     </div>
+  )
+}
+
+/** The column of ticks on the right edge; the one for the feature on screen lights up. */
+function Rail() {
+  const [active, setActive] = useState<string | null>(null)
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const id = e.target.id.replace(/^f-/, '')
+          if (e.isIntersecting) setActive(id)
+          else setActive((a) => (a === id ? null : a))
+        }),
+      { rootMargin: '-45% 0px -45% 0px' },
+    )
+    document.querySelectorAll('.fold').forEach((f) => io.observe(f))
+    return () => io.disconnect()
+  }, [])
+  return (
+    <aside className="rail" aria-label="ADAS features">
+      {numbered.map((f) => (
+        <button key={f.id} className={`${f.category} ${active === f.id ? 'on' : ''}`} onClick={() => scrollToId(`f-${f.id}`)} title={f.name}>
+          <span className="tick" />
+          <span className="rail-tip">
+            {String(f.n).padStart(2, '0')} · {f.code}
+          </span>
+        </button>
+      ))}
+    </aside>
   )
 }

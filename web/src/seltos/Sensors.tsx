@@ -2,7 +2,7 @@
 // road. Scrolling flies the camera from a low side view up to a bird's-eye
 // view while each sensor's field lights up in turn.
 
-import { useEffect, useRef } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { buildSeltos } from './carModel'
 import { quality, webgl } from './engine'
@@ -10,7 +10,7 @@ import { clock, contact, fan, glowMat, setFan } from './fx'
 import { getPaint, usePaint, type Paint } from './paint'
 import { PaintPicker } from './PaintPicker'
 import { makeStage } from './stage'
-import { useProgress, useProgressRef } from './scroll'
+import { useScrollFrame } from './scroll'
 
 const STEPS = [
   { key: 'camera', title: 'Front camera', text: 'Behind the windscreen. Reads lane lines, recognises people, cyclists and vehicles, and watches for headlights at night.', color: '#37d4ff' },
@@ -74,11 +74,15 @@ function buildCoverage() {
   return { all, setLevel }
 }
 
-export function Sensors({ dark }: { dark: boolean }) {
+export const Sensors = memo(function Sensors({ dark }: { dark: boolean }) {
   const section = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const pref = useProgressRef(section)
-  const p = useProgress(section, 0.01)
+  const progress = useRef(0)
+  const [active, setActive] = useState(0)
+  useScrollFrame(section, (p) => {
+    progress.current = p
+    setActive(Math.min(STEPS.length - 1, Math.floor(p * 5.4)))
+  })
   const api = useRef<{ setTheme: (d: boolean) => void; setPaint: (p: Paint) => void } | null>(null)
   const paint = usePaint()
 
@@ -96,12 +100,17 @@ export function Sensors({ dark }: { dark: boolean }) {
     }
     api.current = { setTheme, setPaint: seltos.setPaint }
     setTheme(dark)
+    let vw = 1
+    let vh = 1
     const el = canvas.current!
+    const watch = new ResizeObserver(() => {
+      vw = el.clientWidth
+      vh = el.clientHeight
+    })
+    watch.observe(el)
     stage.onFrame((time) => {
-      const sp = pref.current
+      const sp = progress.current
       clock.value = time
-      const vw = el.clientWidth
-      const vh = el.clientHeight
       const tall = vh > vw
       // Camera path: low three-quarter → high bird's-eye.
       const a = -0.9 + sp * 2.2
@@ -113,18 +122,23 @@ export function Sensors({ dark }: { dark: boolean }) {
       stage.camera.setViewOffset(vw, vh, tall ? 0 : -vw * 0.17, tall ? vh * 0.03 : 0, vw, vh)
       // Each sensor set fades in over its fifth of the scroll and stays lit.
       STEPS.forEach((s, i) => {
-        const v = Math.min(1, Math.max(0, (sp * 5.6 - i) * 1.6))
+        const v = Math.min(1, Math.max(0, (sp * 5.4 - i) * 2 + 0.25))
         const pulse = 0.85 + Math.sin(time * 3 + i) * 0.15
         sensors.setLevel(s.key, v * pulse)
       })
     })
-    return () => stage.dispose()
+    // Started after the opening section has settled, so the two don't compete.
+    const wait = window.setTimeout(() => void stage.start(), 1200)
+    return () => {
+      window.clearTimeout(wait)
+      watch.disconnect()
+      stage.dispose()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   useEffect(() => api.current?.setTheme(dark), [dark])
   useEffect(() => api.current?.setPaint(paint), [paint])
 
-  const active = Math.min(STEPS.length - 1, Math.floor(p * 5.6))
   return (
     <section ref={section} className="sensors" id="sensors">
       <div className="sensors-sticky">
@@ -145,5 +159,4 @@ export function Sensors({ dark }: { dark: boolean }) {
       </div>
     </section>
   )
-}
-
+})

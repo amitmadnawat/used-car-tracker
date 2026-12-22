@@ -4,7 +4,8 @@
 
 import * as THREE from 'three'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
-import { environment, type Mood } from './light'
+import { EXPOSURE, TONE, environment, photos, type Mood } from './light'
+import { Pace, pixelRatio } from './pace'
 
 export interface Stage {
   scene: THREE.Scene
@@ -14,30 +15,38 @@ export interface Stage {
   setTheme: (dark: boolean) => void
   /** Called every frame with elapsed seconds, before drawing. */
   onFrame: (fn: (time: number, dt: number) => void) => void
+  /** Starts drawing, once the shaders are compiled in the background. */
+  start: () => Promise<void>
+  /** Only shown in the floor's mirror, where a simpler model is enough. */
+  mirrorOnly: (o: THREE.Object3D) => void
   dispose: () => void
 }
 
+/** Objects on this layer appear in the floor's mirror but not in the picture itself. */
+const MIRROR_LAYER = 3
+
 export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; particles?: boolean; mirror?: boolean } = {}): Stage {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-  renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.05
+  renderer.toneMapping = TONE
+  renderer.debug.checkShaderErrors = import.meta.env.DEV
   renderer.outputColorSpace = THREE.SRGBColorSpace
 
+  const phone = window.matchMedia('(pointer: coarse)').matches
+  const pace = new Pace(0.5)
   const scene = new THREE.Scene()
   // One reflection map per theme, baked the first time it is needed.
   const envs = new Map<Mood, THREE.Texture>()
   const applyEnv = (mood: Mood) => {
-    if (!envs.has(mood)) envs.set(mood, environment(renderer, mood))
+    if (!envs.has(mood)) envs.set(mood, environment(renderer, mood, phone ? 256 : 512))
     scene.environment = envs.get(mood)!
   }
 
   const camera = new THREE.PerspectiveCamera(opts.fov ?? 30, 1, 0.1, 400)
-  scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x202028, 0.6))
-  const key = new THREE.DirectionalLight(0xffffff, 1.6)
+  scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x202028, 0.35))
+  const key = new THREE.DirectionalLight(0xffffff, 0.8)
   key.position.set(5, 8, 4)
   scene.add(key)
-  const rim = new THREE.DirectionalLight(0x6fd8ff, 1.2)
+  const rim = new THREE.DirectionalLight(0xa9e4ff, 0.35)
   rim.position.set(-6, 3, -5)
   scene.add(rim)
 
@@ -107,6 +116,8 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
     mirror.rotation.x = -Math.PI / 2
     mirror.position.y = 0.002
     mirror.renderOrder = -1
+    mirror.getReflectionCamera(camera).layers.set(MIRROR_LAYER)
+    scene.traverse((o) => o instanceof THREE.Light && o.layers.enable(MIRROR_LAYER))
     scene.add(mirror)
   }
 
@@ -126,6 +137,8 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
     scene.add(dust)
   }
 
+  let mood: Mood = 'studioDark'
+  let running = false
   const setTheme = (dark: boolean) => {
     const c = dark ? 0x37d4ff : 0x2563eb
     gridMat.uniforms.color.value.set(c)
@@ -143,38 +156,39 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
       m.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending
       m.needsUpdate = true
     })
-    applyEnv(dark ? 'studioDark' : 'studioLight')
-    renderer.toneMappingExposure = 1.0
+    mood = dark ? 'studioDark' : 'studioLight'
+    if (running) applyEnv(mood)
+    renderer.toneMappingExposure = EXPOSURE[mood]
   }
 
   const frameFns: ((time: number, dt: number) => void)[] = []
   let visible = true
-  let slow = 0
+  let gone = false
   let raf = 0
-  let last = performance.now()
-  const start = last
+  let last = 0
+  const start = performance.now()
+  // The canvas size is noted when it changes, so drawing never asks for the layout.
+  let w = canvas.clientWidth
+  let h = canvas.clientHeight
+  const watch = new ResizeObserver(() => {
+    w = canvas.clientWidth
+    h = canvas.clientHeight
+  })
+  watch.observe(canvas)
   const resize = () => {
-    const w = canvas.clientWidth
-    const h = canvas.clientHeight
     if (!w || !h) return
-    if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
+    const k = pixelRatio(w, h, phone) * pace.scale
+    if (Math.abs(renderer.getPixelRatio() - k) > 0.01 || canvas.width !== Math.floor(w * k) || canvas.height !== Math.floor(h * k)) {
+      renderer.setPixelRatio(k)
       renderer.setSize(w, h, false)
       camera.aspect = w / h
       camera.updateProjectionMatrix()
     }
   }
-  const loop = (now: number) => {
-    raf = requestAnimationFrame(loop)
-    if (!visible) return
-    const dt = Math.min(0.05, (now - last) / 1000)
+  const step = (now: number) => {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016
     last = now
     const time = (now - start) / 1000
-    // If the device can't hold about 35 frames a second, draw fewer pixels.
-    slow = slow * 0.95 + dt * 0.05
-    if (slow > 0.028 && renderer.getPixelRatio() > 1) {
-      renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() * 0.8))
-      slow = 0
-    }
     resize()
     rings.forEach((r, i) => {
       const k = (time * 0.35 + i / 3) % 1
@@ -188,9 +202,26 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
     frameFns.forEach((fn) => fn(time, dt))
     renderer.render(scene, camera)
   }
-  raf = requestAnimationFrame(loop)
-  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '100px' })
+  const loop = (now: number) => {
+    raf = requestAnimationFrame(loop)
+    if (!visible || !pace.tick(now)) return
+    step(now)
+    pace.measure(now)
+  }
+  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
   io.observe(canvas)
+
+  const begin = async () => {
+    await photos
+    if (gone) return
+    running = true
+    applyEnv(mood)
+    await renderer.compileAsync(scene, camera)
+    if (gone) return
+    step(performance.now())
+    canvas.classList.add('live')
+    raf = requestAnimationFrame(loop)
+  }
 
   return {
     scene,
@@ -199,7 +230,11 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
     floor,
     setTheme,
     onFrame: (fn) => frameFns.push(fn),
+    start: begin,
+    mirrorOnly: (o) => o.traverse((x) => x.layers.set(MIRROR_LAYER)),
     dispose: () => {
+      gone = true
+      watch.disconnect()
       cancelAnimationFrame(raf)
       io.disconnect()
       envs.forEach((t) => t.dispose())

@@ -6,13 +6,13 @@
 // z (negative = forward), and 3D y is height.
 
 import * as THREE from 'three'
-import { buildSeltos, glowTexture, once, type Seltos } from './carModel'
+import { buildSeltos, glowTexture, label, once, type Seltos } from './carModel'
 import { C, Tag, brackets, clock, contact, fan, glowMat, setFan } from './fx'
 import { SKY } from './light'
 import { SIZE, fade, on, pose, smooth, speed } from './motion'
 import type { Paint } from './paint'
 import { curveOffset, type Actor, type Fx, type Scene } from './scenes'
-import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { block, join } from './shell'
 import { buildTraffic, type Vehicle } from './traffic'
 
@@ -112,17 +112,49 @@ const facade = (lit: boolean) =>
     return t
   })
 
+/** Soft 3D noise that reads as clumps of leaves. */
+const LEAF = /* glsl */ `
+  varying vec3 vLeaf;
+  float h3(vec3 p){ return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.55); }
+  float leaves(vec3 p){
+    vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+    return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+      mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);
+  }`
+
 /** Dissolves anything that comes between the camera and the car (trees, lamp posts). */
 function seeThrough<T extends THREE.Material>(m: T): T {
+  const leafy = !!m.userData.leafy
   m.onBeforeCompile = (s) => {
+    if (leafy) {
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLeaf;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLeaf=position+vec3(instanceMatrix[3].x,0.,instanceMatrix[3].z);')
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + LEAF).replace(
+        '#include <roughnessmap_fragment>',
+        `#include <roughnessmap_fragment>
+        float far_=smoothstep(60.,18.,length(vViewPosition));
+        float leaf=leaves(vLeaf*7.)*.6+leaves(vLeaf*17.)*.4*far_+.2*(1.-far_);
+        diffuseColor.rgb*=.35+1.35*leaf; diffuseColor.rgb+=vec3(.05,.06,.0)*smoothstep(.6,.9,leaf);`,
+      )
+    }
     s.fragmentShader = s.fragmentShader.replace(
       '#include <color_fragment>',
       `#include <color_fragment>
-      float grain_=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453);
-      if(length(vViewPosition)<mix(9.,13.,grain_)) discard;`,
+      ${
+        leafy
+          ? // Crowns thin out leaf clump by leaf clump. The pattern sticks to the tree, so it doesn't flicker.
+            'if(length(vViewPosition)<mix(9.5,13.,smoothstep(.2,.8,leaves(vLeaf*6.)))) discard;'
+          : 'if(length(vViewPosition)<11.) discard;'
+      }`,
     )
   }
-  m.customProgramCacheKey = () => 'see-through'
+  m.customProgramCacheKey = () => (leafy ? 'see-through-leafy' : 'see-through')
+  return m
+}
+
+/** Leaves: the smooth crown gets its leafy light and dark from the shader. */
+const leafMat = () => {
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.95 })
+  m.userData.leafy = true
   return m
 }
 
@@ -130,7 +162,7 @@ const treeGeo = () =>
   once('tree', () => {
     const blob = (r: number, x: number, y: number, z: number, n: number) => {
       // Shared corners give smooth shading instead of flat facets.
-      const raw = new THREE.IcosahedronGeometry(r, 5)
+      const raw = new THREE.IcosahedronGeometry(r, 3)
       raw.deleteAttribute('normal')
       raw.deleteAttribute('uv')
       const g = mergeVertices(raw)
@@ -146,6 +178,8 @@ const treeGeo = () =>
     }
     return {
       leaves: join([blob(1.7, 0, 5.3, 0, 1), blob(1.25, 1.2, 4.6, 0.5, 2), blob(1.3, -1.1, 4.7, -0.4, 3), blob(1.1, 0.1, 4.5, 1.2, 4), blob(1.05, 0.1, 6.3, -0.3, 5), blob(1.0, -0.2, 4.4, -1.3, 6)]),
+      // A few rough balls and a stick are enough for the shadow on the ground.
+      caster: join([...([[1.75, 0, 5.3, 0], [1.3, 1.2, 4.6, 0.5], [1.3, -1.1, 4.7, -0.4], [1.1, 0.1, 4.5, 1.2]] as const).map(([r, x, y, z]) => new THREE.IcosahedronGeometry(r, 1).translate(x, y, z)), new THREE.CylinderGeometry(0.16, 0.22, 4, 5).translate(0, 2, 0)]),
       trunk: join([
         new THREE.CylinderGeometry(0.14, 0.24, 3.8, 12).translate(0, 1.9, 0),
         new THREE.CylinderGeometry(0.06, 0.1, 1.7, 8).rotateZ(-0.7).translate(0.55, 4.0, 0),
@@ -154,18 +188,62 @@ const treeGeo = () =>
     }
   })
 
+/** Kerb stone with a sloping top edge. */
+function kerbStone() {
+  const s = new THREE.Shape([new THREE.Vector2(-0.31, 0), new THREE.Vector2(0.31, 0), new THREE.Vector2(0.31, 0.26), new THREE.Vector2(0.25, 0.32), new THREE.Vector2(-0.25, 0.32), new THREE.Vector2(-0.31, 0.26)])
+  return new THREE.ExtrudeGeometry(s, { depth: 0.96, bevelEnabled: false }).translate(0, 0, -0.48)
+}
+
 /** One metre of clipped hedge; the leafy bumps repeat, so pieces join up. */
 function hedgeGeo() {
-  const g = new THREE.BoxGeometry(0.44, 0.5, 1.02, 10, 10, 22).translate(0, 0.5, 0)
+  const g = new THREE.BoxGeometry(0.44, 0.5, 1.02, 4, 4, 11).translate(0, 0.5, 0)
   const p = g.attributes.position
   for (let i = 0; i < p.count; i++) {
-    const z = ((Math.round((p.getZ(i) + 0.51) * 21.57) % 22) + 22) % 22
+    const z = ((Math.round((p.getZ(i) + 0.51) * 10.78) % 11) + 11) % 11
     const j = (k: number) => rand(Math.round(p.getX(i) * 50) * 3 + Math.round(p.getY(i) * 50) * 11 + z * 17 + k) - 0.5
     p.setXYZ(i, p.getX(i) + j(1) * 0.07, p.getY(i) + j(2) * 0.08, p.getZ(i))
   }
   g.computeVertexNormals()
   return g
 }
+
+/** Things that only exist to cast a shadow live on this layer, hidden from the camera. */
+export const SHADOW_LAYER = 2
+
+/**
+ * Many copies of one shape along the road, in groups by distance so the parts
+ * outside the picture are skipped. "caster" is a simpler shape for the shadow.
+ */
+function scatter(scene: THREE.Scene, geo: THREE.BufferGeometry, mat: THREE.Material, places: { m: THREE.Matrix4; color?: THREE.Color }[], shadow?: { caster: THREE.BufferGeometry; receive?: boolean }) {
+  const groups = new Map<number, typeof places>()
+  for (const p of places) {
+    const k = Math.floor(p.m.elements[14] / 32)
+    groups.set(k, [...(groups.get(k) ?? []), p])
+  }
+  const make = (g: THREE.BufferGeometry, m: THREE.Material, list: typeof places) => {
+    const x = new THREE.InstancedMesh(g, m, list.length)
+    list.forEach((p, i) => {
+      x.setMatrixAt(i, p.m)
+      if (p.color) x.setColorAt(i, p.color)
+    })
+    x.computeBoundingSphere()
+    scene.add(x)
+    return x
+  }
+  const meshes: THREE.InstancedMesh[] = []
+  for (const list of groups.values()) {
+    const x = make(geo, mat, list)
+    x.receiveShadow = !!shadow?.receive
+    meshes.push(x)
+    if (shadow) {
+      const c = make(shadow.caster, casterMat(), list)
+      c.castShadow = true
+      c.layers.set(SHADOW_LAYER)
+    }
+  }
+  return meshes
+}
+const casterMat = () => once('caster', () => new THREE.MeshBasicMaterial())
 
 const lampGeo = () =>
   once('lamp', () => ({
@@ -209,6 +287,8 @@ export class World {
     Object.assign(this.sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 90 })
     this.sun.shadow.bias = -0.0004
     this.sun.shadow.normalBias = 0.03
+    // Shadows are cast only by what is on the shadow layer (see SHADOW_LAYER).
+    this.sun.shadow.camera.layers.set(SHADOW_LAYER)
 
     this.ego = buildSeltos(paint, { detail: quality.detail, shadows, door: def.fx.some((f) => f.type === 'door') })
     this.ego.car.rotation.y = Math.PI / 2
@@ -239,6 +319,7 @@ export class World {
     }
     this.buildPlace(shadows)
     for (const f of def.fx) this.buildFx(f)
+    S.traverse((o) => o.castShadow && o.layers.enable(SHADOW_LAYER))
 
     if (def.feed) this.pip = { camera: new THREE.PerspectiveCamera(62, 1, 0.1, 420), label: 'LEFT CAMERA', round: true, on: false }
     if (id === 'cam360') this.pip = { camera: new THREE.OrthographicCamera(-4.6, 4.6, 4.6, -4.6, 0.1, 60), label: '360° VIEW', round: false, on: true }
@@ -344,20 +425,14 @@ export class World {
       const med = road.lines?.find((l) => l.kind === 'median')
       if (med) {
         const n = Math.floor(z1 - z0)
-        const stones = new THREE.InstancedMesh(block(0.62, 0.32, 0.96, 0.05, 0, 0.16, 0, 5), new THREE.MeshStandardMaterial({ roughness: 0.75 }), n)
-        const hedge = new THREE.InstancedMesh(once('hedge', () => hedgeGeo()), new THREE.MeshStandardMaterial({ color: 0x4a6e3a, roughness: 1 }), n)
-        const M = new THREE.Matrix4()
-        for (let i = 0; i < n; i++) {
+        const at = Array.from({ length: n }, (_, i) => {
           const z = z0 + i + 0.5
-          M.makeTranslation(med.x + off(z), 0, z)
-          stones.setMatrixAt(i, M)
-          stones.setColorAt(i, new THREE.Color(Math.floor(i / 2) % 2 ? 0xd6a91c : 0x1d1e20))
-          hedge.setMatrixAt(i, M)
-        }
-        stones.castShadow = hedge.castShadow = shadows
-        stones.receiveShadow = hedge.receiveShadow = shadows
-        stones.frustumCulled = hedge.frustumCulled = false
-        S.add(stones, hedge)
+          return { m: new THREE.Matrix4().makeTranslation(med.x + off(z), 0, z), color: new THREE.Color(Math.floor(i / 2) % 2 ? 0xd6a91c : 0x1d1e20) }
+        })
+        const box = once('median-caster', () => new THREE.BoxGeometry(0.55, 0.74, 1).translate(0, 0.37, 0))
+        const cast = { caster: box, receive: shadows }
+        scatter(S, once('stone', kerbStone), new THREE.MeshStandardMaterial({ roughness: 0.75 }), at, shadows ? cast : undefined)
+        scatter(S, once('hedge', hedgeGeo), new THREE.MeshStandardMaterial({ color: 0x4a6e3a, roughness: 1 }), at.map(({ m }) => ({ m }))).forEach((x) => (x.receiveShadow = shadows))
       }
       for (const z of road.zebra ?? []) {
         const s: THREE.BufferGeometry[] = []
@@ -419,7 +494,6 @@ export class World {
     const S = this.scene
     const cross = this.def.road.cross
     const clear = (z: number, m = 7) => !cross || Math.abs(z - cross.y) > cross.half + m
-    const M = new THREE.Matrix4()
     const Q = new THREE.Quaternion()
     const V = new THREE.Vector3()
     const K = new THREE.Vector3()
@@ -433,17 +507,12 @@ export class World {
         if (clear(zz, cross ? 16 : 0)) spots.push([x + off(zz), zz, 0.75 + rand(i * 7 + s * 2) * 0.5])
       }
     const T = treeGeo()
-    const leaves = new THREE.InstancedMesh(T.leaves, seeThrough(new THREE.MeshStandardMaterial({ roughness: 0.95 })), spots.length)
-    const trunks = new THREE.InstancedMesh(T.trunk, seeThrough(new THREE.MeshStandardMaterial({ color: 0x5b4634, roughness: 1 })), spots.length)
-    spots.forEach(([x, z, s], i) => {
-      M.compose(V.set(x, 0, z), Q.setFromAxisAngle(UP, i * 2.4), K.setScalar(s))
-      leaves.setMatrixAt(i, M)
-      trunks.setMatrixAt(i, M)
-      leaves.setColorAt(i, new THREE.Color().setHSL(0.27 + rand(i) * 0.06, 0.42, 0.24 + rand(i + 9) * 0.1))
-    })
-    leaves.castShadow = trunks.castShadow = shadows
-    leaves.frustumCulled = trunks.frustumCulled = false
-    S.add(leaves, trunks)
+    const trees = spots.map(([x, z, s], i) => ({
+      m: new THREE.Matrix4().compose(V.set(x, 0, z), Q.setFromAxisAngle(UP, i * 2.4), K.setScalar(s)),
+      color: new THREE.Color().setHSL(0.27 + rand(i) * 0.06, 0.42, 0.24 + rand(i + 9) * 0.1),
+    }))
+    scatter(S, T.leaves, seeThrough(leafMat()), trees, shadows ? { caster: T.caster } : undefined)
+    scatter(S, T.trunk, seeThrough(new THREE.MeshStandardMaterial({ color: 0x5b4634, roughness: 1 })), trees.map(({ m }) => ({ m })))
 
     if (rural) return
     // Buildings.
@@ -457,7 +526,6 @@ export class World {
         z += d + 1.2
       }
     const wall = new THREE.MeshStandardMaterial({ map: facade(false), emissiveMap: facade(true), emissive: 0xffffff, roughness: 0.9 })
-    this.themed.push((m) => (wall.emissiveIntensity = m === 'day' ? 0 : 0.85))
     const tones = [0xd9cdb8, 0xc9a98a, 0xb7c4c9, 0xd8d8d2, 0xbf9a86, 0xa9b79f]
     const geos = new Map<number, THREE.BufferGeometry[]>()
     list.forEach((b, i) => {
@@ -473,68 +541,46 @@ export class World {
       const tone = i % tones.length
       geos.set(tone, [...(geos.get(tone) ?? []), g])
     })
-    for (const [tone, gs] of geos)
-      for (const g of gs) {
-        const m = once(`wall-${this.id}-${tone}`, () => {
-          const c = wall.clone()
-          c.color.set(tones[tone])
-          return c
-        })
-        S.add(new THREE.Mesh(g, m))
-        this.themed.push((mode) => (m.emissiveIntensity = mode === 'day' ? 0 : 0.85))
-      }
+    for (const [tone, gs] of geos) {
+      const m = wall.clone()
+      m.color.set(tones[tone])
+      S.add(new THREE.Mesh(mergeGeometries(gs), m))
+      this.themed.push((mode) => (m.emissiveIntensity = mode === 'day' ? 0 : 0.85))
+    }
     // Shop signs at street level.
     const names = ['FILTER COFFEE', 'SRI SAGAR', 'MEDICALS', 'BAKERY', 'MOBILE WORLD', 'DARSHINI']
     const cols = ['#b3261e', '#0f6b3c', '#1b4fa0', '#a85a00', '#5b2a86', '#0d6b75']
-    list.forEach((b, i) => {
-      const k = i % names.length
-      const tex = once(`shop${k}`, () => {
-        const c = document.createElement('canvas')
-        c.width = 512
-        c.height = 96
-        const g = c.getContext('2d')!
-        g.fillStyle = cols[k]
-        g.fillRect(0, 0, 512, 96)
-        g.fillStyle = '#fff6df'
-        g.font = '800 60px Arial'
-        g.textAlign = 'center'
-        g.fillText(names[k], 256, 69, 480)
-        const t = new THREE.CanvasTexture(c)
-        t.colorSpace = THREE.SRGBColorSpace
-        return t
-      })
-      const m = once(`shopm${this.id}${k}`, () => new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, roughness: 0.6 }))
+    names.forEach((text, k) => {
+      const mine = list.filter((_, i) => i % names.length === k)
+      if (!mine.length) return
+      const tex = once(`shop${k}`, () => label(text, 512, 96, cols[k], '#fff6df', '800 58px Arial'))
+      const m = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, roughness: 0.6 })
       this.themed.push((mode) => (m.emissiveIntensity = mode === 'day' ? 0.05 : 1.1))
-      const s = new THREE.Mesh(once('shopg', () => new THREE.PlaneGeometry(5.2, 0.98)), m)
-      const left = b.x < 0
-      s.position.set(b.x + (left ? 1 : -1) * (b.w / 2 + 0.06), 3.0, b.z)
-      s.rotation.y = left ? Math.PI / 2 : -Math.PI / 2
-      S.add(s)
+      const signs = mine.map((b) => {
+        const left = b.x < 0
+        return new THREE.PlaneGeometry(5.2, 0.98).rotateY(left ? Math.PI / 2 : -Math.PI / 2).translate(b.x + (left ? 1 : -1) * (b.w / 2 + 0.06), 3, b.z)
+      })
+      S.add(new THREE.Mesh(mergeGeometries(signs), m))
     })
     // Street lamps, with pools of light on the road after dark.
     const posts: [number, number, number][] = []
     for (let z = z0 + 6; z < z1; z += 24) for (const s of [-1, 1]) if (clear(z, 3)) posts.push([s < 0 ? L - 0.7 : R + 0.7, z + (s > 0 ? 12 : 0), s])
     const G = lampGeo()
-    const pole = new THREE.InstancedMesh(G.pole, seeThrough(new THREE.MeshStandardMaterial({ color: 0x4b5057, roughness: 0.5, metalness: 0.7 })), posts.length)
     const hm = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, emissive: 0xffd9a0 })
-    const heads = new THREE.InstancedMesh(G.head, hm, posts.length)
-    const pm = new THREE.MeshBasicMaterial({ map: glowTexture(), color: 0xffb45e, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
-    const pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(13, 13).rotateX(-Math.PI / 2), pm, posts.length)
-    posts.forEach(([x, z, s], i) => {
-      M.compose(V.set(x, 0, z), Q.setFromAxisAngle(UP, s < 0 ? 0 : Math.PI), K.setScalar(1))
-      pole.setMatrixAt(i, M)
-      heads.setMatrixAt(i, M)
-      M.makeTranslation(x - s * 2.4, 0.02, z)
-      pools.setMatrixAt(i, M)
-    })
-    pole.castShadow = shadows
-    pole.frustumCulled = heads.frustumCulled = pools.frustumCulled = false
+    const pm = new THREE.MeshBasicMaterial({ map: glowTexture(), color: 0xffb45e, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.34 })
+    const at = posts.map(([x, z, s]) => ({ m: new THREE.Matrix4().compose(V.set(x, 0, z), Q.setFromAxisAngle(UP, s < 0 ? 0 : Math.PI), K.setScalar(1)) }))
+    scatter(S, G.pole, seeThrough(new THREE.MeshStandardMaterial({ color: 0x4b5057, roughness: 0.5, metalness: 0.7 })), at)
+    scatter(S, G.head, hm, at)
+    const pools = scatter(
+      S,
+      once('pool', () => new THREE.PlaneGeometry(13, 13).rotateX(-Math.PI / 2)),
+      pm,
+      posts.map(([x, z, s]) => ({ m: new THREE.Matrix4().makeTranslation(x - s * 2.4, 0.02, z) })),
+    )
     this.themed.push((m) => {
       hm.emissiveIntensity = m === 'day' ? 0 : 6
-      pools.visible = m !== 'day'
-      pm.opacity = 0.34
+      pools.forEach((p) => (p.visible = m !== 'day'))
     })
-    S.add(pole, heads, pools)
   }
 
   private lotWalls(shadows: boolean) {
@@ -1007,10 +1053,17 @@ export class World {
     }
   }
 
+  /** All worlds draw into one shared shadow picture instead of keeping one each. */
+  shareShadow(map: THREE.WebGLRenderTarget | null) {
+    if (map) this.sun.shadow.map = map
+  }
+  shadowMap = () => this.sun.shadow.map as THREE.WebGLRenderTarget | null
+
   dispose() {
-    this.sun.dispose()
+    this.sun.shadow.map = null // shared, so it must survive
     this.scene.traverse((o) => {
       if (o instanceof THREE.InstancedMesh) o.dispose()
+      if (o instanceof THREE.Mesh && !o.geometry.userData.shared) o.geometry.dispose()
       if (o instanceof THREE.Mesh || o instanceof THREE.Sprite) [o.material].flat().forEach((m: THREE.Material) => m.dispose())
     })
   }
