@@ -267,17 +267,17 @@ def refresh_features(store, fetcher: Fetcher, group: ModelGroup) -> None:
         return
     fetched = store.features_fetched_at(group.make, group.model)
     fresh = fetched and (datetime.now(timezone.utc) - datetime.fromisoformat(fetched.replace("Z", "+00:00"))).days < features.MAX_AGE_DAYS
-    if fresh and store.has_model_colours(group.make, group.model):
+    if fresh and store.has_generations(group.make, group.model):
         return
     try:
         versions = features.read_model(fetcher, group.make, slug)
-        colours = features.read_colours(fetcher, group.make, slug)
+        generations = features.read_generations(fetcher, group.make, slug)
     except Exception as exc:  # nice to have: never fail a run over it
         log.warning("features %s %s: %s", group.make, group.model, exc)
         return
     if versions:
-        store.save_model_features(group.make, group.model, versions, colours)
-        log.info("features %s %s: %d versions, %d colours", group.make, group.model, len(versions), len(colours))
+        store.save_model_features(group.make, group.model, versions, generations)
+        log.info("features %s %s: %d versions, %d generations", group.make, group.model, len(versions), len(generations))
 
 
 def run(

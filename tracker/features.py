@@ -8,9 +8,10 @@ the feature items (not engine numbers) per version, so the website can show
 what a trim adds over the one below it and what it misses compared with the
 one above.
 
-The model's colours page (e.g. /kia-cars/sonet/colours/) gives a stock
-picture of the car in each paint colour. The website shows one, clearly
-labelled, when a listing has no photo of its own.
+Each model generation's page (e.g. /kia-cars/sonet-2020-2022/) gives its
+dates on sale and a stock picture in each paint colour. The website shows the
+one for the car's model year and colour, clearly labelled, when a listing has
+no photo of its own.
 
 Only models someone is watching are read, at most once a week.
 """
@@ -75,8 +76,27 @@ def read_model(fetcher: Fetcher, make: str, carwale_slug: str) -> list[dict]:
     return parse_versions(page.text, model_part) if page.status_code == 200 else []
 
 
+# CarWale image paths are often relative to its image server.
+IMAGE_BASE = "https://imgd.aeplcdn.com/664x374"
+MAX_GENERATIONS = 8
+
+
+def _image(path: str | None) -> str | None:
+    if not path:
+        return None
+    if path.startswith("https://"):
+        return path
+    return IMAGE_BASE + (path if path.startswith("/") else "/" + path)
+
+
+def _date(text: str | None) -> str | None:
+    """CarWale's "04/05/2022 00:00:00" (month first) -> "2022-04-05"."""
+    m = re.match(r"(\d{2})/(\d{2})/(\d{4})", text or "")
+    return f"{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else None
+
+
 def parse_colours(html: str) -> list[dict]:
-    """Paint colours on a CarWale colours page: name, hex code and stock picture."""
+    """Paint colours on a CarWale model or colours page: name, hex code and stock picture."""
     colours: list[dict] = []
     for m in re.finditer(r'"colors":\[\{', html):
         try:
@@ -85,16 +105,66 @@ def parse_colours(html: str) -> list[dict]:
         except ValueError:
             continue
         for c in obj.get("colors") or []:
-            name, image = (c.get("name") or "").strip(), c.get("imagePath") or ""
-            if name and image.startswith("https://") and all(x["name"] != name for x in colours):
+            name, image = (c.get("name") or "").strip(), _image(c.get("imagePath"))
+            if name and image and all(x["name"] != name for x in colours):
                 colours.append({"name": name, "hex": (c.get("hexCode") or "").strip() or None, "image": image})
         if colours:
             break
     return colours
 
 
-def read_colours(fetcher: Fetcher, make: str, carwale_slug: str) -> list[dict]:
-    """Fetch and read the model's colours page ([] if there is none)."""
-    url = f"{new_car_url(make, carwale_slug)}colours/"
-    resp = fetcher.get(url)
-    return parse_colours(resp.text) if resp.status_code == 200 else []
+def parse_generation(html: str, slug: str) -> dict | None:
+    """
+    One generation's model page (e.g. /kia-cars/sonet-2020-2022/): when it was
+    on sale, its stock pictures, and which page covers the generation before it.
+    """
+    gen = None
+    for m in re.finditer(r'"launchedOn":"', html):
+        try:
+            obj = enclosing_object(html, m.start())
+        except ValueError:
+            continue
+        if obj.get("modelMaskingName") == slug:
+            gen = obj
+            break
+    if gen is None:
+        return None
+    previous = None
+    i = html.find('"replacedModelDetails":{')
+    if i >= 0:
+        try:
+            previous = (enclosing_object(html, i + len('"replacedModelDetails":')) or {}).get("modelMaskingName")
+        except ValueError:
+            previous = None
+    return {
+        "slug": slug,
+        "name": (gen.get("modelName") or "").strip(),
+        "from": _date(gen.get("launchedOn")),
+        "to": _date(gen.get("discontinuedOn")),
+        "image": _image(gen.get("imagePath")),
+        "colours": parse_colours(html),
+        "previous": previous if previous and previous != slug else None,
+    }
+
+
+def read_generations(fetcher: Fetcher, make: str, carwale_slug: str) -> list[dict]:
+    """
+    The model's generations, newest first, each with its own stock pictures,
+    so a 2021 car gets a picture of the 2021 model rather than today's.
+    """
+    model_url = new_car_url(make, carwale_slug)
+    make_url = model_url.rstrip("/").rsplit("/", 1)[0] + "/"
+    slug: str | None = model_url.rstrip("/").rsplit("/", 1)[-1]
+    out: list[dict] = []
+    while slug and len(out) < MAX_GENERATIONS and all(g["slug"] != slug for g in out):
+        resp = fetcher.get(f"{make_url}{slug}/")
+        gen = parse_generation(resp.text, slug) if resp.status_code == 200 else None
+        if gen is None:
+            break
+        if not out and not gen["colours"]:
+            # The current model's pictures are on its colours page.
+            page = fetcher.get(f"{make_url}{slug}/colours/")
+            gen["colours"] = parse_colours(page.text) if page.status_code == 200 else []
+        out.append(gen)
+        slug = gen.pop("previous")
+    return out

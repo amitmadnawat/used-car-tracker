@@ -129,12 +129,12 @@ class MemoryStore:
                 return r["fetched_at"]
         return None
 
-    def has_model_colours(self, make: str, model: str) -> bool:
-        return any(r["make"] == make and r["model"] == model and r.get("colours") for r in self.t["model_features"])
+    def has_generations(self, make: str, model: str) -> bool:
+        return any(r["make"] == make and r["model"] == model and r.get("generations") for r in self.t["model_features"])
 
-    def save_model_features(self, make: str, model: str, versions: list[dict], colours: list[dict] | None = None) -> None:
+    def save_model_features(self, make: str, model: str, versions: list[dict], generations: list[dict] | None = None) -> None:
         self.t["model_features"] = [r for r in self.t["model_features"] if (r["make"], r["model"]) != (make, model)]
-        self.t["model_features"].append({"make": make, "model": model, "versions": versions, "colours": colours or [], "fetched_at": now_iso()})
+        self.t["model_features"].append({"make": make, "model": model, "versions": versions, "generations": generations or [], "fetched_at": now_iso()})
 
     # --- health -----------------------------------------------------------
     def record_runs(self, rows: list[dict]) -> None:
@@ -275,12 +275,12 @@ class SupabaseStore(MemoryStore):
         rows = self._get("model_features", {"make": f"eq.{make}", "model": f"eq.{model}", "select": "fetched_at"})
         return rows[0]["fetched_at"] if rows else None
 
-    def has_model_colours(self, make: str, model: str) -> bool:
-        rows = self._get("model_features", {"make": f"eq.{make}", "model": f"eq.{model}", "select": "colours"})
-        return bool(rows and rows[0].get("colours"))
+    def has_generations(self, make: str, model: str) -> bool:
+        rows = self._get("model_features", {"make": f"eq.{make}", "model": f"eq.{model}", "select": "generations"})
+        return bool(rows and rows[0].get("generations"))
 
-    def save_model_features(self, make: str, model: str, versions: list[dict], colours: list[dict] | None = None) -> None:
-        self._post("model_features", [{"make": make, "model": model, "versions": versions, "colours": colours or [], "fetched_at": now_iso()}], upsert_on="make,model")
+    def save_model_features(self, make: str, model: str, versions: list[dict], generations: list[dict] | None = None) -> None:
+        self._post("model_features", [{"make": make, "model": model, "versions": versions, "generations": generations or [], "fetched_at": now_iso()}], upsert_on="make,model")
 
     # --- health -----------------------------------------------------------
     def record_runs(self, rows: list[dict]) -> None:

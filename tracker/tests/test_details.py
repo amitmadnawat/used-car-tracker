@@ -73,31 +73,35 @@ def test_trim_features():
     assert "Fuel Type" not in by_trim["HTE"]["features"]
 
 
-def test_stock_colours_from_carwale():
-    from tracker.features import parse_colours
+def test_generations_with_their_own_pictures():
+    from tracker.features import parse_generation
 
-    colours = parse_colours((FIXTURES / "carwale_colours.html").read_text(encoding="utf-8"))
-    names = [c["name"] for c in colours]
-    assert len(colours) == 10 and "Glacier White Pearl" in names and "Aurora Black Pearl" in names
-    assert all(c["image"].startswith("https://imgd.aeplcdn.com/") for c in colours)
+    now = parse_generation((FIXTURES / "carwale_gen_sonet.html").read_text(encoding="utf-8"), "sonet")
+    assert now["from"] == "2024-04-03" and now["to"] is None and now["previous"] == "sonet-2024-2024"
+    assert "Glacier White Pearl" in [c["name"] for c in now["colours"]]
+    old = parse_generation((FIXTURES / "carwale_gen_sonet_2020_2022.html").read_text(encoding="utf-8"), "sonet-2020-2022")
+    assert (old["from"], old["to"], old["previous"]) == ("2020-09-18", "2022-04-05", None)
+    assert all(c["image"].startswith("https://imgd.aeplcdn.com/664x374/n/") for c in old["colours"])  # relative paths made absolute
 
 
-def test_colours_are_fetched_once_even_when_features_are_fresh():
+def test_generations_are_fetched_once_even_when_features_are_fresh():
     from tracker import run as tracker_run
     from tracker.collect import ModelGroup
     from tracker.store import MemoryStore
     from tracker.tests.conftest import FakeFetcher
 
     store = MemoryStore()
-    store.save_model_features("Kia", "Sonet", [{"name": "HTX"}])  # read today, before colours existed
+    store.save_model_features("Kia", "Sonet", [{"name": "HTX"}])  # read today, before generations existed
+    gen_now = (FIXTURES / "carwale_gen_sonet.html").read_text(encoding="utf-8").replace("sonet-2024-2024", "sonet-2020-2022")
     fetcher = FakeFetcher({
-        "/kia-cars/sonet/colours/": "carwale_colours.html",
+        "/kia-cars/sonet-2020-2022/": "carwale_gen_sonet_2020_2022.html",
         "/htk-plus/": "carwale_trim_page.html",
-        "/kia-cars/sonet/": '<html>"trimMaskingName":"htk-plus"</html>',  # model page; checked last
+        "/kia-cars/sonet/": gen_now.replace("<html>", '<html>"trimMaskingName":"htk-plus"', 1),  # model page; checked last
     })
     group = ModelGroup("Bangalore", "Kia", "Sonet", {"carwale": "kia-sonet"}, set())
     tracker_run.refresh_features(store, fetcher, group)
-    assert store.has_model_colours("Kia", "Sonet")
+    gens = store.t["model_features"][0]["generations"]
+    assert [g["slug"] for g in gens] == ["sonet", "sonet-2020-2022"]
     asked = len(fetcher.requested)
     tracker_run.refresh_features(store, fetcher, group)
     assert len(fetcher.requested) == asked  # fresh and complete: nothing fetched

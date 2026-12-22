@@ -11,7 +11,7 @@
 
 import './index.css'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { Catalogue, Flag, Listing, Profile, StockColour, Watch } from './types'
+import type { Catalogue, Flag, Listing, ModelGeneration, Profile, Watch } from './types'
 import { createStore } from './lib/store'
 import type { StockPhoto } from './lib/stock'
 import { WatchEditor } from './components/WatchEditor'
@@ -50,8 +50,8 @@ export default function App() {
   const [watches, setWatches] = useState<Watch[]>([])
   const [listings, setListings] = useState<Listing[]>([])
   const [flags, setFlags] = useState<Flag[]>([])
-  // Maker's pictures per paint colour, for listings without a photo.
-  const [colours, setColours] = useState<Record<string, StockColour[]>>({})
+  // Maker's pictures per model generation and paint colour, for listings without a photo.
+  const [generations, setGenerations] = useState<Record<string, ModelGeneration[]>>({})
   const [editing, setEditing] = useState<Watch | 'new' | null>(null)
   const [error, setError] = useState<string | null>(null)
   // The car open in the detail window, and the watch flag it was opened from.
@@ -82,7 +82,7 @@ export default function App() {
       setWatches(ws)
       setListings(ls)
       setFlags(await store.listFlags(ws, ls))
-      store.modelColours(ws).then(setColours, () => {})
+      store.modelGenerations(ws).then(setGenerations, () => {})
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     }
@@ -113,7 +113,7 @@ export default function App() {
   }
   // Copies of the same car (on two sites, or relisted) count and show as one car.
   const cars = copiesByCar(listings)
-  const stockFor = (l: Listing) => stockPhoto(l, colours[`${l.make}|${l.model}`])
+  const stockFor = (l: Listing) => stockPhoto(l, generations[`${l.make}|${l.model}`])
   const keyOfId = new Map(listings.map((l) => [l.id, carKey(l)]))
   const flaggedCars = new Set(flags.map((f) => keyOfId.get(f.listingId) ?? f.listingId)).size
   const openCar = (l: Listing, flag?: Flag) => setOpened({ id: l.id, flag, snapshot: l })

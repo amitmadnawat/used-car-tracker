@@ -145,3 +145,15 @@ export interface StockColour {
   hex: string | null
   image: string
 }
+
+/** One generation (or facelift) of a model, with the dates it was sold and its stock pictures. */
+export interface ModelGeneration {
+  slug: string
+  name: string
+  /** "YYYY-MM-DD" launch date. */
+  from: string | null
+  /** "YYYY-MM-DD" end date; null while still on sale. */
+  to: string | null
+  image: string | null
+  colours: StockColour[]
+}

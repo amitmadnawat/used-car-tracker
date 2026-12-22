@@ -1,0 +1,294 @@
+{
+ "Kia|Sonet": [
+  {
+   "slug": "sonet",
+   "name": "Sonet",
+   "from": "2024-04-03",
+   "to": null,
+   "image": "https://imgd.aeplcdn.com/664x374/n/cw/ec/174423/sonet-exterior-right-front-three-quarter-12.png?isig=0",
+   "colours": [
+    {
+     "name": "Pewter Olive",
+     "hex": "282a1d",
+     "image": "https://imgd.aeplcdn.com/664x374/n/ltan3cb_1726711.png"
+    },
+    {
+     "name": "Glacier White Pearl",
+     "hex": "F4FBFD",
+     "image": "https://imgd.aeplcdn.com/664x374/n/v9cn3cb_1726713.png"
+    },
+    {
+     "name": "Gravity Grey",
+     "hex": "36373C",
+     "image": "https://imgd.aeplcdn.com/664x374/n/34fn3cb_1726717.png"
+    },
+    {
+     "name": "Aurora Black Pearl",
+     "hex": "151718",
+     "image": "https://imgd.aeplcdn.com/664x374/n/v4hn3cb_1726719.png"
+    },
+    {
+     "name": "Magma Red",
+     "hex": "791113",
+     "image": "https://imgd.aeplcdn.com/664x374/n/5ibei8b_1926152.jpg"
+    },
+    {
+     "name": "Imperial Blue",
+     "hex": "2b2c71",
+     "image": "https://imgd.aeplcdn.com/664x374/n/qkkn3cb_1726723.png"
+    },
+    {
+     "name": "Magma Red with Aurora Black Pearl",
+     "hex": "791113,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/lu7n3cb_1726725.png"
+    },
+    {
+     "name": "Glacier White Pearl with Aurora Black Pearl",
+     "hex": "F4F8F9,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/5d6n3cb_1726729.png"
+    },
+    {
+     "name": "Matte Graphite",
+     "hex": "3b3d3e",
+     "image": "https://imgd.aeplcdn.com/664x374/n/5dqn3cb_1726731.png"
+    },
+    {
+     "name": "Clear White",
+     "hex": "EFF5F5",
+     "image": "https://imgd.aeplcdn.com/664x374/n/sc5n3cb_1726733.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "sonet-2024-2024",
+   "name": "Sonet [2024-2024]",
+   "from": "2024-01-12",
+   "to": "2024-04-05",
+   "image": "https://imgd.aeplcdn.com/664x374/n/cw/ec/141383/sonet-facelift-exterior-right-front-three-quarter-8.jpeg?isig=0",
+   "colours": [
+    {
+     "name": "Pewter Olive",
+     "hex": "282a1d",
+     "image": "https://imgd.aeplcdn.com/664x374/n/3c6ghcb_1709359.png"
+    },
+    {
+     "name": "Glacier white Pearl",
+     "hex": "F4FBFD",
+     "image": "https://imgd.aeplcdn.com/664x374/n/cqnghcb_1709357.png"
+    },
+    {
+     "name": "Sparkling Silver",
+     "hex": "B1B1B3",
+     "image": "https://imgd.aeplcdn.com/664x374/n/xa7ghcb_1709355.png"
+    },
+    {
+     "name": "Gravity Grey",
+     "hex": "36373C",
+     "image": "https://imgd.aeplcdn.com/664x374/n/lxkghcb_1709353.png"
+    },
+    {
+     "name": "Aurora Black Pearl",
+     "hex": "151718",
+     "image": "https://imgd.aeplcdn.com/664x374/n/s98ghcb_1709351.png"
+    },
+    {
+     "name": "Intense Red",
+     "hex": "B2001E",
+     "image": "https://imgd.aeplcdn.com/664x374/n/xmhghcb_1709349.png"
+    },
+    {
+     "name": "Imperial Blue",
+     "hex": "2b2c71",
+     "image": "https://imgd.aeplcdn.com/664x374/n/m2fghcb_1709347.png"
+    },
+    {
+     "name": "Intense Red with Aurora Black Pearl",
+     "hex": "B2001D,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/6cqghcb_1709361.png"
+    },
+    {
+     "name": "Glacier White Pearl with Aurora Black Pearl",
+     "hex": "F4F8F9,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/q3nn3cb_1726727.png"
+    },
+    {
+     "name": "Xclusive Matte Graphite",
+     "hex": "3b3d3e",
+     "image": "https://imgd.aeplcdn.com/664x374/n/bccghcb_1709343.png"
+    },
+    {
+     "name": "Clear White",
+     "hex": "EFF5F5",
+     "image": "https://imgd.aeplcdn.com/664x374/n/3v5ticb_1710773.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "sonet-2023-2024",
+   "name": "Sonet [2023-2024]",
+   "from": "2023-03-15",
+   "to": "2024-01-12",
+   "image": "https://imgd.aeplcdn.com/664x374/n/cw/ec/144185/sonet-exterior-right-front-three-quarter-3.jpeg?isig=0",
+   "colours": [
+    {
+     "name": "Intense Red/ Aurora Black Pearl",
+     "hex": "B2001D,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/hkt8dab_1650955.jpg"
+    },
+    {
+     "name": "Glacier White Pearl/ Aurora Black Pearl",
+     "hex": "F4F8F9,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/wwu8dab_1650957.jpg"
+    },
+    {
+     "name": "Glacier White Pearl",
+     "hex": "F4FBFD",
+     "image": "https://imgd.aeplcdn.com/664x374/n/h8v8dab_1650959.jpg"
+    },
+    {
+     "name": "Gravity Grey",
+     "hex": "36373C",
+     "image": "https://imgd.aeplcdn.com/664x374/n/h2ajdab_1650961.jpg"
+    },
+    {
+     "name": "Intense Red",
+     "hex": "B2001E",
+     "image": "https://imgd.aeplcdn.com/664x374/n/76cjdab_1650963.jpg"
+    },
+    {
+     "name": "Aurora Black Pearl",
+     "hex": "151718",
+     "image": "https://imgd.aeplcdn.com/664x374/n/16ejdab_1650965.jpg"
+    },
+    {
+     "name": "Imperial Blue",
+     "hex": "2b2c71",
+     "image": "https://imgd.aeplcdn.com/664x374/n/uyfjdab_1650967.jpg"
+    },
+    {
+     "name": "Sparkling Silver",
+     "hex": "B1B1B3",
+     "image": "https://imgd.aeplcdn.com/664x374/n/jwhjdab_1650969.jpg"
+    },
+    {
+     "name": "Clear White",
+     "hex": "d6d8d9",
+     "image": "https://imgd.aeplcdn.com/664x374/n/w58jdab_1650971.jpg"
+    },
+    {
+     "name": "Matte Graphite",
+     "hex": "3b3d3e",
+     "image": "https://imgd.aeplcdn.com/664x374/n/qmkjdab_1650973.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "sonet-2022-2023",
+   "name": "Sonet [2022-2023]",
+   "from": "2022-04-05",
+   "to": "2023-03-15",
+   "image": "https://imgd.aeplcdn.com/664x374/n/cw/ec/115451/sonet-exterior-right-front-three-quarter.jpeg?isig=0",
+   "colours": [
+    {
+     "name": "Intense Red/ Aurora Black Pearl",
+     "hex": "B2001D,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/hgtpe3a_1571125.jpg"
+    },
+    {
+     "name": "Glacier White Pearl/ Aurora Black Pearl",
+     "hex": "F4F8F9,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/ho5pe3a_1571123.jpg"
+    },
+    {
+     "name": "Glacier White Pearl",
+     "hex": "F4FBFD",
+     "image": "https://imgd.aeplcdn.com/664x374/n/cn8pe3a_1571111.jpg"
+    },
+    {
+     "name": "Gravity Grey",
+     "hex": "36373C",
+     "image": "https://imgd.aeplcdn.com/664x374/n/gvqpe3a_1571121.jpg"
+    },
+    {
+     "name": "Intense Red",
+     "hex": "B2001E",
+     "image": "https://imgd.aeplcdn.com/664x374/n/zxfe93a_1571557.jpg"
+    },
+    {
+     "name": "Aurora Black Pearl",
+     "hex": "151718",
+     "image": "https://imgd.aeplcdn.com/664x374/n/vlnpe3a_1571117.jpg"
+    },
+    {
+     "name": "Imperial Blue",
+     "hex": "2b2c71",
+     "image": "https://imgd.aeplcdn.com/664x374/n/5m7pe3a_1571115.jpg"
+    },
+    {
+     "name": "Sparkling Silver",
+     "hex": "B1B1B3",
+     "image": "https://imgd.aeplcdn.com/664x374/n/trkpe3a_1571113.jpg"
+    },
+    {
+     "name": "Clear White",
+     "hex": "d6d8d9",
+     "image": "https://imgd.aeplcdn.com/664x374/n/48hpe3a_1571109.jpg"
+    },
+    {
+     "name": "Matte Graphite",
+     "hex": "3b3d3e",
+     "image": "https://imgd.aeplcdn.com/664x374/n/3tfu9va_1599217.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "sonet-2020-2022",
+   "name": "Sonet [2020-2022]",
+   "from": "2020-09-18",
+   "to": "2022-04-05",
+   "image": "https://imgd.aeplcdn.com/664x374/n/cw/ec/41523/sonet-exterior-right-front-three-quarter-110.jpeg",
+   "colours": [
+    {
+     "name": "Clear White",
+     "hex": "eff3f3",
+     "image": "https://imgd.aeplcdn.com/664x374/n/9dff94a_1517617.jpg"
+    },
+    {
+     "name": "Gravity Grey",
+     "hex": "36373C",
+     "image": "https://imgd.aeplcdn.com/664x374/n/gg6gcta_1487959.jpg"
+    },
+    {
+     "name": "Intense Red/ Aurora Black Pearl",
+     "hex": "B2001D,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/mz8gcta_1487951.jpg"
+    },
+    {
+     "name": "Steel Silver",
+     "hex": "ADADAD",
+     "image": "https://imgd.aeplcdn.com/664x374/n/1xogcta_1487958.jpg"
+    },
+    {
+     "name": "Glacier White Pearl",
+     "hex": "F4FBFD",
+     "image": "https://imgd.aeplcdn.com/664x374/n/fzngcta_1487957.jpg"
+    },
+    {
+     "name": "Glacier White Pearl/ Aurora Black Pearl",
+     "hex": "F4F8F9,151616",
+     "image": "https://imgd.aeplcdn.com/664x374/n/1nlgcta_1487954.jpg"
+    },
+    {
+     "name": "Intense Red",
+     "hex": "B2001E",
+     "image": "https://imgd.aeplcdn.com/664x374/n/95pgcta_1487960.jpg"
+    },
+    {
+     "name": "Aurora Black Pearl",
+     "hex": "151718",
+     "image": "https://imgd.aeplcdn.com/664x374/n/1kqgcta_1487961.jpg"
+    }
+   ]
+  }
+ ]
+}

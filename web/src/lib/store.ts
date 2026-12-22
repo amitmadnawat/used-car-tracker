@@ -7,7 +7,7 @@
 //    trying the app before the database exists.
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import type { Flag, Listing, ModelVersion, PricePoint, StockColour, Profile, Watch } from '../types'
+import type { Flag, Listing, ModelGeneration, ModelVersion, PricePoint, Profile, Watch } from '../types'
 import { flagFor } from './flags'
 
 export interface DataStore {
@@ -27,8 +27,8 @@ export interface DataStore {
   listFlags(watches: Watch[], listings: Listing[]): Promise<Flag[]>
   /** Current versions of a model with their equipment (empty if not read yet). */
   modelVersions(make: string, model: string): Promise<ModelVersion[]>
-  /** Stock pictures per paint colour for these models, keyed "Make|Model". */
-  modelColours(watches: Watch[]): Promise<Record<string, StockColour[]>>
+  /** Generations with stock pictures for these models, keyed "Make|Model", newest first. */
+  modelGenerations(watches: Watch[]): Promise<Record<string, ModelGeneration[]>>
   /**
    * Ask for fresh data now: these cars only, or (no ids) all of the person's
    * watches. Returns when the request was accepted; the data arrives a minute
@@ -191,9 +191,9 @@ class DemoStore implements DataStore {
     return this.versions?.[`${make}|${model}`] ?? []
   }
 
-  async modelColours() {
-    const res = await fetch(`${import.meta.env.BASE_URL}demo/model_colours.json`)
-    return res.ok ? ((await res.json()) as Record<string, StockColour[]>) : {}
+  async modelGenerations() {
+    const res = await fetch(`${import.meta.env.BASE_URL}demo/model_generations.json`)
+    return res.ok ? ((await res.json()) as Record<string, ModelGeneration[]>) : {}
   }
 
   // Preview mode has no tracker behind it: pretend the refresh took a few seconds.
@@ -458,11 +458,11 @@ class SupabaseStore implements DataStore {
     return (data?.versions ?? []) as ModelVersion[]
   }
 
-  async modelColours(watches: Watch[]) {
+  async modelGenerations(watches: Watch[]) {
     const models = [...new Set(watches.map((w) => w.model))]
     if (!models.length) return {}
-    const { data } = await this.db.from('model_features').select('make, model, colours').in('model', models)
-    return Object.fromEntries((data ?? []).map((r: any) => [`${r.make}|${r.model}`, (r.colours ?? []) as StockColour[]]))
+    const { data } = await this.db.from('model_features').select('make, model, generations').in('model', models)
+    return Object.fromEntries((data ?? []).map((r: any) => [`${r.make}|${r.model}`, (r.generations ?? []) as ModelGeneration[]]))
   }
 
   async requestRefresh(listingIds?: string[]) {
