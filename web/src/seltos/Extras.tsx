@@ -2,7 +2,8 @@
 // the HTX cabin, and why all this matters in Bangalore traffic.
 
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { Hud, Scenario } from './Scenario'
+import { Hud } from './Scenario'
+import { Scene3D } from './Scene3D'
 import { byId } from './features'
 import { SCENES, type Scene } from './scenes'
 import { reducedMotion, scrollToId, useProgress } from './scroll'
@@ -33,13 +34,15 @@ function useLoop(ms: number) {
   return { ref, t }
 }
 
-function LoopScene({ scene, ms = 9000, hud = false }: { scene: Scene; ms?: number; hud?: boolean }) {
+function LoopScene({ id, scene, ms = 9000, hud = false }: { id: string; scene: Scene; ms?: number; hud?: boolean }) {
   const { ref, t } = useLoop(ms)
+  const time = useRef(0.5)
+  useEffect(() => {
+    time.current = t
+  }, [t])
   return (
     <div className="loop" ref={ref}>
-      <div className="loop-3d">
-        <Scenario scene={scene} t={t} />
-      </div>
+      <Scene3D id={id} scene={scene} time={time} small />
       {hud && <Hud scene={scene} t={t} />}
     </div>
   )
@@ -215,21 +218,21 @@ export function OnlyA() {
           </div>
         </button>
         <button className="tile rv" onClick={() => scrollToId('f-cam360')}>
-          <LoopScene scene={SCENES.cam360} ms={10000} />
+          <LoopScene id="cam360" scene={SCENES.cam360} ms={10000} />
           <div className="tile-copy">
             <h3>360° camera</h3>
             <p>Four cameras, one bird's-eye view.</p>
           </div>
         </button>
         <button className="tile rv" onClick={() => scrollToId('f-bvm')}>
-          <LoopScene scene={SCENES.bvm} ms={9000} />
+          <LoopScene id="bvm" scene={SCENES.bvm} ms={9000} />
           <div className="tile-copy">
             <h3>Blind View Monitor</h3>
             <p>Live side camera inside the cluster.</p>
           </div>
         </button>
         <div className="tile rv">
-          <LoopScene scene={SIDE_SENSORS} ms={8000} />
+          <LoopScene id="side" scene={SIDE_SENSORS} ms={8000} />
           <div className="tile-copy">
             <h3>Side parking sensors</h3>
             <p>Two on each side, for pillars and walls you cannot see.</p>
@@ -470,7 +473,7 @@ export function Bangalore() {
         <div className="blr-track" style={{ transform: `translateX(calc(${-p} * (100% - 100vw + 8vw)))` }}>
           {STORIES.map((s, i) => (
             <article key={s.title} className="blr-card" style={{ ['--i' as string]: i }}>
-              <LoopScene scene={SCENES[s.scene]} ms={9000 + i * 500} hud />
+              <LoopScene id={s.scene} scene={SCENES[s.scene]} ms={9000 + i * 500} hud />
               <div className="blr-copy">
                 <span className="blr-n">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{s.title}</h3>

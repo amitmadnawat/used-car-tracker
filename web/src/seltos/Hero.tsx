@@ -4,8 +4,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
-import { ANCHORS, PAINTS, buildSeltos, contactShadow } from './carModel'
+import { ANCHORS, buildSeltos } from './carModel'
+import { quality, webgl } from './engine'
 import { CATEGORIES, numbered, type AnchorId } from './features'
+import { contact } from './fx'
+import { getPaint, usePaint, type Paint } from './paint'
+import { PaintPicker } from './PaintPicker'
 import { makeStage } from './stage'
 import { reducedMotion, scrollToId, useProgress, useProgressRef } from './scroll'
 
@@ -19,23 +23,31 @@ export function Hero({ dark }: { dark: boolean }) {
   const svg = useRef<SVGSVGElement>(null)
   const progress = useProgressRef(section)
   const p = useProgress(section, 0.004)
-  const [paint, setPaint] = useState(PAINTS[2].color)
+  const paint = usePaint()
   const [hover, setHover] = useState<string | null>(null)
-  const api = useRef<{ setPaint: (c: string) => void; setTheme: (d: boolean) => void } | null>(null)
+  const api = useRef<{ setPaint: (p: Paint) => void; setTheme: (d: boolean) => void } | null>(null)
   const hoverRef = useRef<string | null>(null)
   useEffect(() => {
     hoverRef.current = hover
   }, [hover])
 
   useEffect(() => {
-    const stage = makeStage(canvas.current!, { fov: 28 })
-    const { car, setPaint: paintCar } = buildSeltos(paint)
+    if (!webgl()) return // very old browser: the page still works, without the 3D car
+    const stage = makeStage(canvas.current!, { fov: 28, mirror: true })
+    const seltos = buildSeltos(getPaint(), { detail: quality().phone ? 0.65 : 1 })
+    const { car, setPaint: paintCar } = seltos
+    const shadow = contact(3.1, 5.9)
+    shadow.rotation.y = Math.PI / 2
     const holder = new THREE.Group()
     holder.add(car)
-    holder.add(contactShadow())
+    holder.add(shadow)
     stage.scene.add(holder)
-    api.current = { setPaint: paintCar, setTheme: stage.setTheme }
-    stage.setTheme(dark)
+    const setTheme = (d: boolean) => {
+      stage.setTheme(d)
+      seltos.setLights({ head: d ? 0.9 : 0.35 })
+    }
+    api.current = { setPaint: paintCar, setTheme }
+    setTheme(dark)
 
     // Drag to spin, with a little inertia.
     let yaw = 0.9 // start with a three-quarter side view
@@ -72,14 +84,20 @@ export function Hero({ dark }: { dark: boolean }) {
       }
       holder.rotation.y = yaw + sp * Math.PI * 0.9
       // Camera glides closer and lower as you scroll.
-      const narrow = el.clientWidth < 900
+      const vw = el.clientWidth
+      const vh = el.clientHeight
+      const flat = vh <= 520 && vw > vh // a phone held sideways
+      const narrow = vw < 900 && !flat
       // Tall phone screens see less width, so pull the camera back until the car fits.
-      const fit = Math.max(1, 0.95 / stage.camera.aspect)
+      const fit = flat ? 0.98 : Math.max(1, 0.95 / stage.camera.aspect)
       const r = (13.2 - sp * 2.2) * fit
       const h = (3.4 - sp * 1.8) * (narrow ? 1.6 : 1)
       stage.camera.position.set(r * 0.92, h, r * 0.4)
       // Looking above the car's middle places it lower on screen, under the headline.
-      stage.camera.lookAt(0, (narrow ? 0.9 : 1.45) - sp * 0.5, 0)
+      stage.camera.lookAt(0, (flat ? 0.75 : narrow ? 0.9 : 1.45) - sp * (flat ? 0.1 : 0.5), 0)
+      // Sideways phones show the text on the left, so the car moves to the right.
+      if (flat) stage.camera.setViewOffset(vw, vh, -vw * 0.2, 0, vw, vh)
+      else if (stage.camera.view?.enabled) stage.camera.clearViewOffset()
       stage.camera.updateMatrixWorld()
       holder.updateMatrixWorld()
       camPos.copy(stage.camera.position)
@@ -169,7 +187,7 @@ export function Hero({ dark }: { dark: boolean }) {
           <h1>
             21 ways it <em>watches</em> your back.
           </h1>
-          <p>Level 2 ADAS, a 360° camera and a cockpit of screens, explained for Bangalore traffic. Hover a label, tap to dive in, or drag the car.</p>
+          <p>Level 2 ADAS, a 360° camera and a cockpit of screens, explained for Bangalore traffic. Pick a feature to dive in, or drag the car to spin it.</p>
         </div>
 
         <div className="hero-col left" style={{ opacity: 1 - outro * 1.6 }}>
@@ -214,11 +232,7 @@ export function Hero({ dark }: { dark: boolean }) {
           </div>
         </div>
 
-        <div className="hero-paint" role="radiogroup" aria-label="Paint">
-          {PAINTS.map((c) => (
-            <button key={c.color} role="radio" aria-checked={paint === c.color} title={c.name} style={{ background: c.color }} onClick={() => setPaint(c.color)} />
-          ))}
-        </div>
+        <PaintPicker className="hero-paint" />
 
         <div className="hero-chips">
           {numbered.map((f) => (

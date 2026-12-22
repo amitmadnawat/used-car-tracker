@@ -1,9 +1,11 @@
 // One full-screen "fold" per ADAS feature, plus the big title card that opens
 // each usefulness tier. The animation on the right plays as you scroll.
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES, numbered, type AnchorId, type Category } from './features'
-import { Hud, Scenario } from './Scenario'
+import { PaintPicker } from './PaintPicker'
+import { Hud } from './Scenario'
+import { Scene3D } from './Scene3D'
 import { SCENES } from './scenes'
 import { scrollToId, useProgress } from './scroll'
 
@@ -30,9 +32,14 @@ export function FeatureFold({ f }: { f: (typeof numbered)[number] }) {
   const t = clamp((p - 0.04) / 0.86)
   const step = t < scene.stepAt[0] ? 0 : t < scene.stepAt[1] ? 1 : 2
 
-  // 3D tilt of the stage: it lies back like a road at the start and lifts as you scroll.
-  const tilt = 46 - Math.sin(Math.min(1, p * 1.4) * Math.PI * 0.5) * 22
-  const spin = -10 + p * 16
+  // The 3D scene reads the time from here, so it can redraw without re-rendering React.
+  const time = useRef(0)
+  useEffect(() => {
+    time.current = t
+  }, [t])
+
+  // The stage swings in slightly as it arrives, like a turning display case.
+  const turn = (0.5 - p) * 7
   const enter = clamp(p * 8)
 
   const jump = (i: number) => {
@@ -80,16 +87,16 @@ export function FeatureFold({ f }: { f: (typeof numbered)[number] }) {
         </div>
 
         <div className="fold-stage">
-          <div className="stage-3d" style={{ transform: `rotateX(${tilt}deg) rotateZ(${spin}deg) translateZ(0)` }}>
+          <div className="stage-3d" style={{ transform: `rotateY(${turn}deg) rotateX(${2 - p * 3}deg)` }}>
             <div className="stage-frame">
-              <Scenario scene={scene} t={t} />
+              <Scene3D id={f.id} scene={scene} time={time} />
               <div className="stage-scan" />
             </div>
           </div>
           <div className="stage-chrome">
             <span className="rec">● SIM</span>
             <span>{f.code} · rendered reference</span>
-            <span className="mono">t={t.toFixed(2)}</span>
+            <PaintPicker compact />
           </div>
           <Hud scene={scene} t={t} />
           <ol className="steps">
@@ -97,7 +104,7 @@ export function FeatureFold({ f }: { f: (typeof numbered)[number] }) {
               <li key={i} className={i === step ? 'on' : i < step ? 'done' : ''}>
                 <button onClick={() => jump(i)}>
                   <b>{i + 1}</b>
-                  {s}
+                  <span>{s}</span>
                 </button>
               </li>
             ))}

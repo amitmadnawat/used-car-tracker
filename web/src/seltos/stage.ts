@@ -1,9 +1,10 @@
-// Shared three.js setup for the 3D sections: renderer, lighting, a studio
-// reflection map, a neon floor grid, floating particles and a render loop
-// that only runs while the canvas is on screen.
+// Shared three.js setup for the big 3D sections: renderer, studio lighting, a
+// polished floor that mirrors the car, a neon grid, floating particles and a
+// render loop that only runs while the canvas is on screen.
 
 import * as THREE from 'three'
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
+import { environment, type Mood } from './light'
 
 export interface Stage {
   scene: THREE.Scene
@@ -16,7 +17,7 @@ export interface Stage {
   dispose: () => void
 }
 
-export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; particles?: boolean } = {}): Stage {
+export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; particles?: boolean; mirror?: boolean } = {}): Stage {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -24,8 +25,12 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
   renderer.outputColorSpace = THREE.SRGBColorSpace
 
   const scene = new THREE.Scene()
-  const pmrem = new THREE.PMREMGenerator(renderer)
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+  // One reflection map per theme, baked the first time it is needed.
+  const envs = new Map<Mood, THREE.Texture>()
+  const applyEnv = (mood: Mood) => {
+    if (!envs.has(mood)) envs.set(mood, environment(renderer, mood))
+    scene.environment = envs.get(mood)!
+  }
 
   const camera = new THREE.PerspectiveCamera(opts.fov ?? 30, 1, 0.1, 400)
   scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x202028, 0.6))
@@ -38,11 +43,23 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
 
   // Neon floor: a grid plus glowing rings that pulse outwards like a radar wave.
   const floor = new THREE.Group()
-  const grid = new THREE.GridHelper(60, 60, 0x37d4ff, 0x37d4ff)
-  const gridMat = grid.material as THREE.LineBasicMaterial
-  gridMat.transparent = true
-  gridMat.opacity = 0.12
-  gridMat.depthWrite = false
+  const gridMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: { color: { value: new THREE.Color(0x37d4ff) }, opacity: { value: 0.2 } },
+    vertexShader: 'varying vec2 p; void main(){ p=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    // One-metre squares with even, smooth lines that fade out towards the horizon.
+    fragmentShader: /* glsl */ `
+      varying vec2 p; uniform vec3 color; uniform float opacity;
+      void main(){
+        vec2 w=fwidth(p); vec2 d=abs(fract(p-.5)-.5);
+        vec2 l=(1.-smoothstep(w*.4,w*1.4,d))*(1.-smoothstep(.25,.7,w));
+        gl_FragColor=vec4(color,max(l.x,l.y)*opacity*(1.-smoothstep(8.,30.,length(p))));
+        #include <colorspace_fragment>
+      }`,
+  })
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), gridMat)
+  grid.rotation.x = -Math.PI / 2
   floor.add(grid)
   const rings: THREE.Mesh[] = []
   for (let i = 0; i < 3; i++) {
@@ -56,6 +73,42 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
     rings.push(ring)
   }
   scene.add(floor)
+
+  // The car mirrored in the floor, softer and fainter further from the wheels.
+  if (opts.mirror) {
+    const mirror = new Reflector(new THREE.CircleGeometry(7, 64), {
+      textureWidth: 1024,
+      textureHeight: 1024,
+      shader: {
+        name: 'FloorMirror',
+        uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null } },
+        vertexShader: 'uniform mat4 textureMatrix; varying vec4 vUv; varying vec2 vP; void main(){ vP=position.xy; vUv=textureMatrix*vec4(position,1.); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+        fragmentShader: /* glsl */ `
+          uniform sampler2D tDiffuse; varying vec4 vUv; varying vec2 vP;
+          void main(){
+            vec2 uv=vUv.xy/vUv.w; vec4 sum=vec4(0.);
+            float out_=max(0.,max(abs(vP.x)-2.2,(abs(vP.y)-.9)));
+            // Smaller copies of the picture (mipmaps) give a smooth blur that grows with distance.
+            float lod=1.+min(out_*2.2,3.5); float px=exp2(lod)/1024.*.7;
+            for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) sum+=textureLod(tDiffuse,uv+vec2(float(i),float(j))*px,lod);
+            sum/=9.;
+            gl_FragColor=vec4(sum.rgb/max(sum.a,.001),sum.a*.42*(1.-smoothstep(.2,2.6,out_)));
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`,
+      },
+    })
+    const picture = mirror.getRenderTarget().texture
+    picture.generateMipmaps = true
+    picture.minFilter = THREE.LinearMipmapLinearFilter
+    const mm = mirror.material as THREE.ShaderMaterial
+    mm.transparent = true
+    mm.depthWrite = false
+    mirror.rotation.x = -Math.PI / 2
+    mirror.position.y = 0.002
+    mirror.renderOrder = -1
+    scene.add(mirror)
+  }
 
   // Dust-like particles drifting through the light.
   let dust: THREE.Points | null = null
@@ -75,8 +128,8 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
 
   const setTheme = (dark: boolean) => {
     const c = dark ? 0x37d4ff : 0x2563eb
-    gridMat.color.set(c)
-    gridMat.opacity = dark ? 0.13 : 0.16
+    gridMat.uniforms.color.value.set(c)
+    gridMat.uniforms.opacity.value = dark ? 0.15 : 0.18
     rings.forEach((r) => (r.material as THREE.MeshBasicMaterial).color.set(c))
     if (dust) {
       const m = dust.material as THREE.PointsMaterial
@@ -90,11 +143,13 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
       m.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending
       m.needsUpdate = true
     })
-    renderer.toneMappingExposure = dark ? 1.05 : 1.15
+    applyEnv(dark ? 'studioDark' : 'studioLight')
+    renderer.toneMappingExposure = 1.0
   }
 
   const frameFns: ((time: number, dt: number) => void)[] = []
   let visible = true
+  let slow = 0
   let raf = 0
   let last = performance.now()
   const start = last
@@ -114,6 +169,12 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
     const dt = Math.min(0.05, (now - last) / 1000)
     last = now
     const time = (now - start) / 1000
+    // If the device can't hold about 35 frames a second, draw fewer pixels.
+    slow = slow * 0.95 + dt * 0.05
+    if (slow > 0.028 && renderer.getPixelRatio() > 1) {
+      renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() * 0.8))
+      slow = 0
+    }
     resize()
     rings.forEach((r, i) => {
       const k = (time * 0.35 + i / 3) % 1
@@ -141,8 +202,8 @@ export function makeStage(canvas: HTMLCanvasElement, opts: { fov?: number; parti
     dispose: () => {
       cancelAnimationFrame(raf)
       io.disconnect()
+      envs.forEach((t) => t.dispose())
       renderer.dispose()
-      pmrem.dispose()
     },
   }
 }

@@ -1,97 +1,14 @@
-// Draws one scene from scenes.ts at time t (0–1) as an SVG "reference picture":
+// Fallback drawing for devices without WebGL (see Scene3D.tsx for the real one),
+// plus the digital cluster readout. Draws one scene at time t (0–1) as an SVG:
 // a top-down road with the Seltos, other traffic and the ADAS effects.
 // The parent decides what t is (scroll position, or a looping clock).
 
 import { useId } from 'react'
-import { curveOffset, type Actor, type Fx, type Key, type Kind, type Scene } from './scenes'
-
-// ----------------------------------------------------------------- motion
-
-/** Smooth curve through the keyframes for one coordinate (monotone cubic, no overshoot). */
-function smooth(ts: number[], vs: number[], t: number): number {
-  const n = ts.length
-  if (n === 1 || t <= ts[0]) return vs[0]
-  if (t >= ts[n - 1]) return vs[n - 1]
-  // Slopes between keys, then tangents at each key (Fritsch–Carlson).
-  const d: number[] = []
-  for (let i = 0; i < n - 1; i++) d.push((vs[i + 1] - vs[i]) / (ts[i + 1] - ts[i] || 1e-6))
-  const m: number[] = [d[0]]
-  for (let i = 1; i < n - 1; i++) m.push(d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2)
-  m.push(d[n - 2])
-  for (let i = 0; i < n - 1; i++) {
-    if (d[i] === 0) {
-      m[i] = 0
-      m[i + 1] = 0
-    } else {
-      const a = m[i] / d[i]
-      const b = m[i + 1] / d[i]
-      const s = a * a + b * b
-      if (s > 9) {
-        const k = 3 / Math.sqrt(s)
-        m[i] = k * a * d[i]
-        m[i + 1] = k * b * d[i]
-      }
-    }
-  }
-  let i = 0
-  while (t > ts[i + 1]) i++
-  const h = ts[i + 1] - ts[i]
-  const u = (t - ts[i]) / h
-  const u2 = u * u
-  const u3 = u2 * u
-  return (2 * u3 - 3 * u2 + 1) * vs[i] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * vs[i + 1] + (u3 - u2) * h * m[i + 1]
-}
-
-const xy = (keys: Key[], t: number) => ({
-  x: smooth(keys.map((k) => k[0]), keys.map((k) => k[1]), t),
-  y: smooth(keys.map((k) => k[0]), keys.map((k) => k[2]), t),
-})
-
-/** Position and heading of an actor at time t. */
-export function pose(a: Actor, t: number): { x: number; y: number; rot: number } {
-  const p = xy(a.keys, t)
-  if (a.keys.some((k) => k[3] !== undefined)) {
-    // Explicit rotations: blend between keys (used for reversing).
-    const rots = a.keys.map((k, i) => k[3] ?? a.keys.slice(0, i).reverse().find((q) => q[3] !== undefined)?.[3] ?? 0)
-    return { ...p, rot: smooth(a.keys.map((k) => k[0]), rots, t) }
-  }
-  // Otherwise face the direction of travel (look back/ahead if standing still).
-  for (const e of [0.01, 0.04, 0.12, 0.3, 1]) {
-    const a0 = xy(a.keys, Math.max(0, t - e))
-    const a1 = xy(a.keys, Math.min(1, t + e))
-    const dx = a1.x - a0.x
-    const dy = a1.y - a0.y
-    if (Math.hypot(dx, dy) > 0.05) return { ...p, rot: (Math.atan2(dx, -dy) * 180) / Math.PI }
-  }
-  return { ...p, rot: 0 }
-}
-
-/** Speed in metres per unit of t. */
-function speed(a: Actor, t: number) {
-  const e = 0.006
-  const p0 = xy(a.keys, Math.max(0, t - e))
-  const p1 = xy(a.keys, Math.min(1, t + e))
-  return Math.hypot(p1.x - p0.x, p1.y - p0.y) / (Math.min(1, t + e) - Math.max(0, t - e))
-}
-
-const on = (t: number, t0: number, t1: number) => t >= t0 && t <= t1
-/** 0 → 1 → 0 envelope for fading effects in and out. */
-const fade = (t: number, t0: number, t1: number, edge = 0.03) =>
-  t < t0 || t > t1 ? 0 : Math.min(1, (t - t0) / edge, (t1 - t) / edge)
+import { SIZE, fade, on, pose, smooth, speed } from './motion'
+import { curveOffset, type Actor, type Fx, type Kind, type Scene } from './scenes'
 
 // ----------------------------------------------------------------- sprites
 
-const SIZE: Record<Kind, [number, number]> = {
-  ego: [1.8, 4.4],
-  car: [1.75, 4.0],
-  suv: [1.85, 4.5],
-  truck: [2.4, 7.4],
-  bus: [2.6, 11],
-  auto: [1.35, 2.7],
-  scooter: [0.7, 1.8],
-  cyclist: [0.55, 1.7],
-  ped: [0.6, 0.4],
-}
 
 function Sprite({ kind, color = "#8a93a3", braking, lights }: { kind: Kind; color?: string; braking: number; lights?: boolean }) {
   const [w, l] = SIZE[kind]
@@ -622,20 +539,14 @@ export function Hud({ scene, t }: { scene: Scene; t: number }) {
   return (
     <div className={`hud hud-${msg.level}`}>
       <div className="hud-dial">
-        {feedOn ? (
-          <SideFeed scene={scene} t={t} />
-        ) : (
-          <>
-            <svg viewBox="0 0 100 100" className="hud-ring">
-              <circle cx="50" cy="50" r="42" className="hud-track" />
-              <circle cx="50" cy="50" r="42" className="hud-val" style={{ strokeDasharray: `${Math.min(1, kmh / 120) * 198} 264` }} />
-            </svg>
-            <div className="hud-speed">
-              <b>{kmh}</b>
-              <span>km/h</span>
-            </div>
-          </>
-        )}
+        <svg viewBox="0 0 100 100" className="hud-ring">
+          <circle cx="50" cy="50" r="42" className="hud-track" />
+          <circle cx="50" cy="50" r="42" className="hud-val" style={{ strokeDasharray: `${Math.min(1, kmh / 120) * 198} 264` }} />
+        </svg>
+        <div className="hud-speed">
+          <b>{kmh}</b>
+          <span>km/h</span>
+        </div>
       </div>
       <div className="hud-msg">
         <span className="hud-label">{feedOn ? 'Blind View Monitor' : 'ADAS'}</span>
@@ -644,33 +555,5 @@ export function Hud({ scene, t }: { scene: Scene; t: number }) {
         </span>
       </div>
     </div>
-  )
-}
-
-/** Blind View Monitor: the dial becomes a rear-facing camera on the left mirror. */
-function SideFeed({ scene, t }: { scene: Scene; t: number }) {
-  const ego = pose(scene.actors.find((a) => a.id === 'ego')!, t)
-  const sc = scene.actors.find((a) => a.kind === 'scooter')
-  const rel = sc ? pose(sc, t).y - ego.y : 99 // positive: behind us
-  const visible = rel > -1.5 && rel < 40
-  const scale = visible ? Math.min(2.2, 9 / (rel + 4)) : 0
-  return (
-    <svg viewBox="0 0 100 100" className="hud-feed">
-      <rect width="100" height="100" fill="#20242c" />
-      <path d="M0 62 L100 46 L100 100 L0 100 Z" fill="#33373f" />
-      <path d="M100 52 L0 82" stroke="#e9e9e9" strokeWidth="1.4" strokeDasharray="8 6" />
-      <path d="M100 60 L30 100" stroke="#f5c518" strokeWidth="1.2" />
-      <rect x="0" y="62" width="14" height="38" fill="#cfd5dd" opacity="0.6" />
-      {visible && (
-        <g transform={`translate(${62 - (scale - 0.4) * 10} ${62 + scale * 6}) scale(${scale})`}>
-          <rect x="-4" y="-12" width="8" height="12" rx="3" fill="#f43f5e" />
-          <circle cx="0" cy="-15" r="3.4" fill="#f8fafc" stroke="#111" strokeWidth="0.6" />
-          <rect x="-1.4" y="0" width="2.8" height="6" rx="1" fill="#111" />
-          <circle cx="0" cy="-4" r="1.2" fill="#fff6d6" />
-        </g>
-      )}
-      <text x="6" y="12" fontSize="8" fill="#fff" fontWeight="700">◀ LEFT</text>
-      <circle cx="90" cy="9" r="3" fill="#ff3344" className="sc-rec" />
-    </svg>
   )
 }
