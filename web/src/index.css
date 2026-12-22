@@ -603,3 +603,32 @@ a.button.primary { background: linear-gradient(135deg, var(--brand), var(--brand
 .avail.available .dot { background: var(--good); }
 /* The window body scrolls; its sections keep their natural height instead of shrinking. */
 .modal-body > * { flex-shrink: 0; }
+
+/* Watch card with a Share bar underneath */
+.watch-item { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden; }
+.watch-item:hover { box-shadow: var(--shadow); border-color: var(--line-strong); }
+.watch-item .watch-card { border: 0; border-radius: 0; box-shadow: none; flex: 1; }
+.watch-share { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.watch-share:hover { background: var(--subtle); color: var(--ink); }
+
+/* Small dialogs (share and import) */
+.dialog-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.dialog { width: min(520px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; background: var(--surface); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dialog-head h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+.icon-button { width: 36px; min-height: 36px; padding: 0; border-color: transparent; background: transparent; color: var(--ink-2); }
+.icon-button:hover { background: var(--subtle); }
+.dialog p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+.dialog .error { color: var(--brand-ink); }
+.dialog-lead { font-size: 15px; }
+.share-row { display: flex; gap: 8px; }
+.share-row input { flex: 1; min-width: 0; font-size: 14px; }
+.share-native { align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; }
+.share-preview { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--subtle); }
+.share-preview > strong { font-size: 17px; }
+.share-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+@media (max-width: 899px) {
+  .dialog-backdrop { align-items: flex-end; padding: 0; }
+  .dialog { width: 100%; border-radius: var(--radius) var(--radius) 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+}

@@ -35,6 +35,27 @@ export interface DataStore {
   requestRefresh(listingIds?: string[]): Promise<string>
   /** True once the refresh started at `since` has saved its results. */
   refreshDone(since: string, listingIds?: string[]): Promise<boolean>
+  /** A link that lets someone else add a copy of this watch (and its results) to their account. */
+  shareLink(w: Watch): Promise<string>
+  /** What a share link holds, or null if it no longer works. */
+  previewShare(code: string): Promise<SharedWatch | null>
+  /** Add a copy of a shared watch, with its current results, to the signed-in person. */
+  importShare(code: string): Promise<void>
+}
+
+export interface SharedWatch {
+  watch: Watch
+  /** First name of the person who shared it. */
+  sharedBy: string
+  /** Cars the watch has found so far. */
+  results: number
+  /** True when it is the signed-in person's own watch. */
+  own: boolean
+}
+
+/** The address someone opens to add a shared watch. */
+function shareUrl(code: string): string {
+  return `${window.location.origin}/?share=${encodeURIComponent(code)}`
 }
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
@@ -119,6 +140,30 @@ class DemoStore implements DataStore {
   async deleteWatch(id: string) {
     const s = this.load()
     if (s) this.save({ ...s, watches: s.watches.filter((w) => w.id !== id) })
+  }
+
+  // Preview mode keeps watches in this browser only, so the link carries the
+  // watch itself. Its results are worked out again on the other side.
+  async shareLink(w: Watch) {
+    const { id: _id, createdAt: _c, ...rest } = w
+    return shareUrl(`d.${toBase64Url(JSON.stringify(rest))}`)
+  }
+
+  async previewShare(code: string) {
+    try {
+      if (!code.startsWith('d.')) return null
+      const watch = { ...(JSON.parse(fromBase64Url(code.slice(2))) as Watch), id: '' }
+      const results = new Set(computeFlags([{ ...watch, id: 'preview' }], await this.listListings()).map((f) => f.listingId)).size
+      return { watch, sharedBy: '', results, own: false }
+    } catch {
+      return null
+    }
+  }
+
+  async importShare(code: string) {
+    const shared = await this.previewShare(code)
+    if (!shared) throw new Error('This share link no longer works')
+    await this.saveWatch({ ...shared.watch, id: newId(), createdAt: new Date().toISOString() })
   }
 
   async listListings() {
@@ -342,6 +387,27 @@ class SupabaseStore implements DataStore {
     if (error) throw error
   }
 
+  async shareLink(w: Watch) {
+    // One link per watch: reuse it if it already exists.
+    const { data: found, error } = await this.db.from('watch_shares').select('code').eq('watch_id', w.id).maybeSingle()
+    if (error) throw error
+    if (found) return shareUrl(found.code)
+    const { data, error: insertError } = await this.db.from('watch_shares').insert({ watch_id: w.id }).select('code').single()
+    if (insertError) throw insertError
+    return shareUrl(data.code)
+  }
+
+  async previewShare(code: string) {
+    const { data, error } = await this.db.rpc('preview_shared_watch', { share_code: code })
+    if (error || !data) return null
+    return { watch: rowToWatch({ ...data.watch, id: '' }), sharedBy: data.shared_by ?? '', results: Number(data.results ?? 0), own: !!data.own }
+  }
+
+  async importShare(code: string) {
+    const { error } = await this.db.rpc('import_shared_watch', { share_code: code })
+    if (error) throw new Error(error.message)
+  }
+
   async listListings(watches: Watch[]) {
     const models = [...new Set(watches.map((w) => w.model))]
     if (!models.length) return []
@@ -406,4 +472,17 @@ class SupabaseStore implements DataStore {
     const { data } = await this.db.from('watches').select('last_checked_at').eq('active', true)
     return (data ?? []).every((r: any) => r.last_checked_at && Date.parse(r.last_checked_at) >= Date.parse(since))
   }
+}
+
+// Unicode-safe base64url, for preview-mode share links.
+function toBase64Url(text: string): string {
+  const bytes = new TextEncoder().encode(text)
+  let bin = ''
+  bytes.forEach((b) => (bin += String.fromCharCode(b)))
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
+function fromBase64Url(code: string): string {
+  const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'))
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
 }

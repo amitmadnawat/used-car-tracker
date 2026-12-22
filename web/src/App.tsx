@@ -16,6 +16,8 @@ import { createStore } from './lib/store'
 import { WatchEditor } from './components/WatchEditor'
 import { CarCard } from './components/CarCard'
 import { ListingModal } from './components/ListingModal'
+import { ImportDialog, ShareDialog } from './components/Share'
+import { capturePendingShare, clearPendingShare, pendingShare } from './lib/share'
 import { bestFirst, carKey, copiesByCar, onePerCar } from './lib/groups'
 import { RefreshButton } from './components/RefreshButton'
 import { useRefresh } from './lib/refresh'
@@ -23,7 +25,7 @@ import { isDark, useTheme, type Theme } from './lib/theme'
 import { matchesFilters } from './lib/flags'
 import { PRIORITY_LABEL, rupees, lakh } from './lib/format'
 import { APP_NAME } from './lib/brand'
-import { IconBell, IconGrid, IconPlus, IconSpark, IconUser, IconMail, IconTelegram, Logo, IconCar, IconSun, IconMoon } from './components/Icons'
+import { IconBell, IconGrid, IconPlus, IconSpark, IconUser, IconMail, IconTelegram, Logo, IconCar, IconSun, IconMoon, IconShare } from './components/Icons'
 
 const store = createStore()
 type Tab = 'flagged' | 'watches' | 'all' | 'profile'
@@ -34,6 +36,9 @@ const TABS: { id: Tab; label: string; icon: typeof IconSpark }[] = [
   { id: 'all', label: 'All cars', icon: IconGrid },
   { id: 'profile', label: 'Profile', icon: IconUser },
 ]
+
+// A ?share=… link is kept until the person has signed in and answered it.
+capturePendingShare()
 
 export default function App() {
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null)
@@ -53,6 +58,9 @@ export default function App() {
     setPastState(p)
   }
   const [opened, setOpened] = useState<{ id: string; flag?: Flag; snapshot: Listing } | null>(null)
+  // Sharing: the watch being shared, and a share link waiting to be answered.
+  const [sharing, setSharing] = useState<Watch | null>(null)
+  const [importCode, setImportCode] = useState<string | null>(() => pendingShare())
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}catalogue.json`)
@@ -187,7 +195,7 @@ export default function App() {
         ) : tab === 'flagged' ? (
           <FlaggedView profile={profile} flags={flags} listings={listings} watches={watches} onNew={() => setEditing('new')} onOpen={openCar} cars={cars} reload={refresh} past={past} setPast={setPast} />
         ) : tab === 'watches' ? (
-          <WatchesView watches={watches} flags={flags} onEdit={setEditing} onNew={() => setEditing('new')} />
+          <WatchesView watches={watches} flags={flags} onEdit={setEditing} onNew={() => setEditing('new')} onShare={setSharing} />
         ) : tab === 'all' ? (
           <AllView listings={listings} watches={watches} onOpen={openCar} cars={cars} reload={refresh} past={past} setPast={setPast} />
         ) : (
@@ -204,6 +212,24 @@ export default function App() {
           />
         )}
       </main>
+
+      {sharing && <ShareDialog watch={sharing} store={store} onClose={() => setSharing(null)} />}
+      {importCode && (
+        <ImportDialog
+          code={importCode}
+          store={store}
+          onClose={() => {
+            clearPendingShare()
+            setImportCode(null)
+          }}
+          onDone={() => {
+            clearPendingShare()
+            setImportCode(null)
+            go('watches')
+            refresh()
+          }}
+        />
+      )}
 
       {openedCar && (
         <ListingModal
@@ -408,7 +434,7 @@ function FlaggedView({ profile, flags: allFlags, listings, watches, onNew, onOpe
   )
 }
 
-function WatchesView({ watches, flags, onEdit, onNew }: { watches: Watch[]; flags: Flag[]; onEdit: (w: Watch) => void; onNew: () => void }) {
+function WatchesView({ watches, flags, onEdit, onNew, onShare }: { watches: Watch[]; flags: Flag[]; onEdit: (w: Watch) => void; onNew: () => void; onShare: (w: Watch) => void }) {
   return (
     <>
       <PageHead title="Watches" sub="Saved searches. Tap one to change filters, price or priority.">
@@ -421,7 +447,8 @@ function WatchesView({ watches, flags, onEdit, onNew }: { watches: Watch[]; flag
         {watches.map((w) => {
           const n = new Set(flags.filter((f) => f.watchId === w.id).map((f) => f.listingId)).size
           return (
-            <button key={w.id} onClick={() => onEdit(w)} className={`watch-card ${w.active ? '' : 'paused'}`}>
+            <div key={w.id} className="watch-item">
+            <button onClick={() => onEdit(w)} className={`watch-card ${w.active ? '' : 'paused'}`}>
               <div className="watch-top">
                 <span className={`prio prio-${w.priority}`}>{w.active ? PRIORITY_LABEL[w.priority].split(' ·')[0] : 'Paused'}</span>
                 <span className={`count ${n ? 'hot' : ''}`}>{n ? `${n} match${n > 1 ? 'es' : ''}` : 'No matches'}</span>
@@ -437,6 +464,10 @@ function WatchesView({ watches, flags, onEdit, onNew }: { watches: Watch[]; flag
                 <span className="muted">+{w.closeBandPct}% close band</span>
               </div>
             </button>
+            <button type="button" className="watch-share" onClick={() => onShare(w)} aria-label={`Share ${w.name || `${w.make} ${w.model}`}`} title="Share this watch">
+              <IconShare width={16} height={16} /> Share
+            </button>
+            </div>
           )
         })}
       </div>
@@ -674,7 +705,9 @@ function SignIn({ onDone }: { onDone: () => void }) {
       <div className="auth-form">
         <form onSubmit={submit}>
           <h2>{mode === 'in' ? 'Welcome back' : 'Create your account'}</h2>
-          <p className="muted">{mode === 'in' ? 'Sign in to see your matches.' : 'It takes less than a minute.'}</p>
+          <p className="muted">
+            {pendingShare() ? 'Someone shared a car watch with you. Sign in or create an account to add it.' : mode === 'in' ? 'Sign in to see your matches.' : 'It takes less than a minute.'}
+          </p>
           {mode === 'up' && (
             <>
               <label>

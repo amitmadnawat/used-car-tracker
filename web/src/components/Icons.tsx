@@ -159,3 +159,10 @@ export const IconLayers = (p: P) => (
     <path d="M3 13l9 5 9-5" />
   </svg>
 )
+export const IconShare = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M12 3v12" />
+    <path d="M7 8l5-5 5 5" />
+    <path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6" />
+  </svg>
+)
