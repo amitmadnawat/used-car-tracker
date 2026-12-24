@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drum visualiser</title>
+<meta name="claude:search" content="A drum performance visualiser. Click or tap a ten-piece virtual drum kit to record a performance, then watch it play back as glowing circular notes travelling down a ten-lane perspective highway. Pick articulations such as open hi-hat, ghost snare, ride bell and cymbal chokes. Dark, cinematic, 5:4 picture, no scoring.">
+<meta name="theme-color" content="#0b0c10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage" id="stage" aria-label="Visualiser">
+    <canvas id="view" width="1080" height="864" role="img" aria-label="Drum kit above a ten-lane note highway. Click a drum or cymbal to play it."></canvas>
+    <p id="hint"><b>Press Record, then play the kit.</b><span>Click or tap the drums and cymbals<i>, or use the keys A to L and ;</i></span></p>
+    <p id="countIn" aria-live="polite"></p>
+  </section>
+
+  <section class="transport" aria-label="Recording and playback">
+    <button id="record" class="record"><i></i><span>Record</span></button>
+    <button id="play"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><span>Play</span></button>
+    <button id="restart"><svg viewBox="0 0 16 16"><path d="M3 2.5h2v11H3zM13 2.5v11L6 8z"/></svg><span>Restart</span></button>
+    <div class="time">
+      <output id="clock">0:00.0</output>
+      <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position">
+      <output id="total"></output>
+    </div>
+    <button id="undo">Undo</button>
+    <button id="clear">Clear</button>
+  </section>
+
+  <aside>
+    <h1>Drum visualiser</h1>
+    <section>
+      <h2>Articulation</h2>
+      <div id="articulations"></div>
+      <p class="note">Keys 1 to 0 switch lanes 1 to 10 while you play.</p>
+    </section>
+    <section class="settings">
+      <label>Scroll speed <output id="speedOut"></output><input id="speed" type="range" min="0.5" max="3" step="0.1"></label>
+      <label>Hit strength <output id="strengthOut"></output><input id="strength" type="range" min="20" max="127" step="1"></label>
+      <label>Click track <output id="bpmOut"></output><input id="bpm" type="range" min="50" max="220" step="1"></label>
+      <div class="switches">
+        <label><input id="click" type="checkbox"> Click while recording</label>
+        <label><input id="loop" type="checkbox"> Loop playback</label>
+        <label><input id="sound" type="checkbox"> Drum sounds</label>
+        <label><input id="clearBg" type="checkbox"> Transparent background</label>
+      </div>
+      <details>
+        <summary>Lane colours</summary>
+        <div id="colours"></div>
+        <button id="resetColours">Reset colours</button>
+      </details>
+    </section>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
